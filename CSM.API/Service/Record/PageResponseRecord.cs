@@ -1,0 +1,7 @@
+namespace CSM.Service.Record;
+
+public sealed record PageResponseRecord<T>
+    (
+        long Count,
+        IEnumerable<T> Data
+    );

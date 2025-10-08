@@ -1,0 +1,14 @@
+CSM.API/**/obj/
+CSM.API/**/bin/
+
+CSM.API/**/*.user
+CSM.UI/**/*.user
+
+CSM.UI/obj
+CSM.UI/.angular
+CSM.UI/.vscode
+CSM.UI/dist
+CSM.UI/node_modules
+CSM.UI/package-lock.json
+
+**/.vs
