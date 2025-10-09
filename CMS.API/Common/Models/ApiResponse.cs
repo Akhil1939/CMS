@@ -11,5 +11,4 @@ public sealed class ApiResponse
     public object? Data { get; set; }
 
     public int StatusCode { get; set; }
-
 }

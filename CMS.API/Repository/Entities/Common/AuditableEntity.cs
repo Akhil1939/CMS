@@ -9,5 +9,7 @@ public class AuditableEntity<T> : Entity<T> where T : struct
     public int? ModifiedBy { get; set; }
 
     public DateTime? ModifiedDate { get; set; }
+    
+    public bool IsDeleted { get; set; } = false;
 }
 

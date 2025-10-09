@@ -1,0 +1,90 @@
+using System.Net;
+using CMS.Common.Models;
+using CMS.Repository.Criteria;
+using CMS.Repository.Entities;
+using CMS.Repository.Interfaces;
+using CMS.Service.DTOs.Authentication;
+using CMS.Service.Interfaces;
+using Service.Common.Mappings;
+
+namespace CMS.Service.Implementations;
+
+public class AuthenticationService(IAuthenticationRepository repository, IJwtService jwtService) : GenericService<User, RegistrationDTO>(repository), IAuthenticationService
+{
+    public async Task<ApiResponse> RegisterAsync(RegistrationDTO dto, CancellationToken cancellationToken)
+    {
+        IEnumerable<User> users = await GetAllAsync(new Filters<User>()
+        {
+            Filter = x => x.Email.ToLower().Equals(dto.Email.ToLower()) && x.Phone!.Equals(dto.Phone)
+        }, cancellationToken);
+        if (users.Any())
+        {
+            return new ApiResponse { Message = "User with this credentials already exists", Success = false, StatusCode = (int)HttpStatusCode.BadRequest };
+        }
+        string hashPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+        dto.Email = dto.Email.ToLower();
+        User user = MapperlyMapper.Map<RegistrationDTO, User>(dto);
+        user.PasswordHash = hashPassword;
+        await AddAsync(user, false, cancellationToken);
+        return new ApiResponse { Message = "User registered successfully", Success = true, StatusCode = (int)HttpStatusCode.OK };
+    }
+
+    public async Task<ApiResponse> LoginAsync(LoginDTO dto, CancellationToken cancellationToken)
+    {
+        User? user = await GetFirstOrDefaultAsync(new Filters<User>() { Filter = x => x.Email.ToLower().Equals(x.Email.ToLower()) }, cancellationToken);
+
+        if (user is null)
+            return new ApiResponse { Message = "User with this email does'nt exists", Success = false, StatusCode = (int)HttpStatusCode.BadRequest };
+
+        if (!BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
+            return new ApiResponse { Message = "Invalid password", Success = false, StatusCode = (int)HttpStatusCode.BadRequest };
+
+        string accessToken = jwtService.GenerateJwtToken(user.Name, user.Id.ToString(), dto.RememberMe);
+        string refreshToken = jwtService.GenerateRefreshTokenJwt(user.Name, user.Id.ToString(), dto.RememberMe);
+
+        return new ApiResponse
+        {
+            Message = "Login successfully",
+            Success = true,
+            StatusCode = (int)HttpStatusCode.OK,
+            Data = new LoginResponseDTO { AccessToken = accessToken, RefreshToken = refreshToken, RememberMe = true }
+        };
+    }
+
+    public async Task<ApiResponse> RefreshTokenAsync(RefreshTokenDTO dto, CancellationToken cancellationToken)
+    {
+        if (String.IsNullOrEmpty(dto.RefreshToken))
+            return new ApiResponse { Message = "Refresh token is empty", Success = false, StatusCode = (int)HttpStatusCode.BadRequest };
+
+        if (jwtService.IsRefreshTokenValid(dto.RefreshToken))
+        {
+            int userId = Int32.Parse(jwtService.GetClaimValue(dto.RefreshToken, "UserID"));
+            User? user = await GetFirstOrDefaultAsync(new Filters<User>() { Filter = x => x.Id == userId }, cancellationToken);
+            if (user is not null)
+            {
+                string accessToken = jwtService.GenerateJwtToken(user.Name, user.Id.ToString(), dto.RememberMe);
+                string refreshToken = jwtService.GenerateRefreshTokenJwt(user.Name, user.Id.ToString(), dto.RememberMe);
+                return new ApiResponse
+                {
+                    Message = "Refresh token successfull",
+                    Success = true,
+                    StatusCode = (int)HttpStatusCode.OK,
+                    Data = new LoginResponseDTO { AccessToken = accessToken, RefreshToken = refreshToken, RememberMe = true }
+                };
+            }
+            return new ApiResponse { Message = "No user found", Success = false, StatusCode = (int)HttpStatusCode.Unauthorized };
+        }
+        return new ApiResponse { Message = "Invalid refresh token", Success = false, StatusCode = (int)HttpStatusCode.Unauthorized };
+    }
+
+    public ApiResponse ValidateToken(ValidateAccessTokenDTO dto, CancellationToken cancellationToken)
+    {
+        bool isRememberMe = dto.RefreshToken != null && Convert.ToBoolean(jwtService.GetClaimValue(dto.RefreshToken!, "RememberMe"));
+        (bool? isValid, bool? isExpired, _) = jwtService.ValidateToken(dto.AccessToken!);
+        if ((bool)!isValid! && isExpired == null)
+        {
+            return new ApiResponse { Message = "Access token is invalid", Success = false, StatusCode = (int)HttpStatusCode.Unauthorized };
+        }
+        return new ApiResponse { Message = "Access token is valid", Success = true, StatusCode = (int)HttpStatusCode.OK, Data = new { isValid, isExpired, isRememberMe}};
+    }
+}

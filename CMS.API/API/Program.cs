@@ -1,3 +1,4 @@
+using CMS.API.Extentions;
 using CMS.API.Middlewares;
 using CMS.Repository.Extensions;
 using CMS.Service.Extensions;
@@ -22,6 +23,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddSwaggerGen();
 
 WebApplication app = builder.Build();
+app.MigrateDatabase();
 app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseDefaultFiles();

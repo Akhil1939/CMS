@@ -41,6 +41,9 @@ namespace CMS.Repository.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
                     b.Property<int?>("ModifiedBy")
                         .HasColumnType("integer");
 
@@ -87,6 +90,9 @@ namespace CMS.Repository.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("character varying(300)");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("MenuId")
                         .HasColumnType("integer");
 
@@ -130,6 +136,9 @@ namespace CMS.Repository.Migrations
                     b.Property<string>("Description")
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("LogoURL")
                         .IsRequired()
@@ -194,6 +203,9 @@ namespace CMS.Repository.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
 
                     b.Property<int?>("ModifiedBy")
                         .HasColumnType("integer");
