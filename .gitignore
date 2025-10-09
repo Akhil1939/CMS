@@ -1,14 +1,14 @@
-CSM.API/**/obj/
-CSM.API/**/bin/
+CMS.API/**/obj/
+CMS.API/**/bin/
 
-CSM.API/**/*.user
-CSM.UI/**/*.user
+CMS.API/**/*.user
+CMS.UI/**/*.user
 
-CSM.UI/obj
-CSM.UI/.angular
-CSM.UI/.vscode
-CSM.UI/dist
-CSM.UI/node_modules
-CSM.UI/package-lock.json
+CMS.UI/obj
+CMS.UI/.angular
+CMS.UI/.vscode
+CMS.UI/dist
+CMS.UI/node_modules
+CMS.UI/package-lock.json
 
 **/.vs

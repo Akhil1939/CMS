@@ -1,0 +1,17 @@
+﻿using CMS.Repository.Extensions;
+using CMS.Service.Implementations;
+using CMS.Service.Interfaces;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace CMS.Service.Extensions;
+public static class DependencyInjection
+{
+    public static void RegisterServices(this IServiceCollection services)
+    {
+        services.RegisterRepositories();
+        //Registering Services
+        services.AddScoped(typeof(IGenericService<,>), typeof(GenericService<,>));
+        services.AddScoped<ICoverItemService, CoverItemService>();
+
+    }
+}
