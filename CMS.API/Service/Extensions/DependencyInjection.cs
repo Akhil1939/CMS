@@ -14,5 +14,7 @@ public static class DependencyInjection
         services.AddScoped<ICoverItemService, CoverItemService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IJwtService, JwtService>();
+        services.AddScoped<IMenuService, MenuService>();
+        services.AddScoped<IMenuItemService, MenuItemService>();
     }
 }

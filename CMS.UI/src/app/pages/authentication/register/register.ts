@@ -10,6 +10,8 @@ import { PasswordToggle } from '../../../shared/directives/password-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+import { ApiResponse } from '../../../shared/models/api-response.interface';
+import { REGISTER_FORM_CONTROL, REGISTER_LABEL, RegistrationFormInterface } from './models';
 
 @Component({
   selector: 'app-register',
@@ -20,6 +22,8 @@ import { HttpClient } from '@angular/common/http';
 export class Register implements OnInit {
   private fb = inject(FormBuilder);
   private http = inject(HttpClient);
+  registerLabel = REGISTER_LABEL;
+  registerControl = REGISTER_FORM_CONTROL;
   registerForm!: FormGroup;
 
   ngOnInit(): void {
@@ -27,13 +31,13 @@ export class Register implements OnInit {
   }
 
   initializeRegisterForm() {
-    this.registerForm = this.fb.group({
-      name: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      phone: ['', PhoneNumberValidator],
-      roleId: [1],
-      password: ['', [Validators.required, PasswordStrengthValidator]],
-      confirmPassword: ['', [Validators.required, PasswordStrengthValidator]]
+    this.registerForm = this.fb.group<RegistrationFormInterface>({
+      name: this.fb.control('', Validators.required),
+      email: this.fb.control('', [Validators.required, Validators.email]),
+      phone: this.fb.control('', PhoneNumberValidator),
+      roleId: this.fb.control(1),
+      password: this.fb.control('', [Validators.required, PasswordStrengthValidator]),
+      confirmPassword: this.fb.control('', [Validators.required, PasswordStrengthValidator])
     },
     { validators: this.passwordsMatchValidator });
   }
@@ -46,7 +50,7 @@ export class Register implements OnInit {
 
   submit(){
     console.log("Form Value - ", this.registerForm.value);
-    this.http.post<any>('/api/authentication/register', this.registerForm.value).subscribe({
+    this.http.post<ApiResponse<any>>('/api/authentication/register', this.registerForm.value).subscribe({
       next: (res) => console.log(res),
       error: (err) => console.log(err)
     })

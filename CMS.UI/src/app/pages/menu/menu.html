@@ -1,0 +1,47 @@
+<div class="px-3">
+  <div class="d-flex justify-content-between align-items-center">
+    <h1 class="mb-3">Menu</h1>
+    <div class="me-2">
+      <button matButton="filled"><mat-icon>add</mat-icon>Add Menu</button>
+    </div>
+  </div>
+  <div class="px-3">
+    @if(menuData){
+      @for (menu of menuData; track $index) {
+        <div class="d-flex justify-content-between align-items-center px-3">
+          <div class="fs-4 ">{{menu.menuName}}</div>
+          <div class="d-flex justify-content-center align-items-center">
+            <button matMiniFab aria-label="Example icon button with a menu icon" class="me-3">
+              <mat-icon>add</mat-icon>
+            </button>
+            <button matMiniFab aria-label="Example icon button with a menu icon"  class="me-3">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button matMiniFab aria-label="Example icon button with a menu icon"  class="me-3">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+        <div class="d-flex justify-content-start align-items-center flex-wrap-auto">
+        @for (menuItem of menu.menuItems; track $index) {
+            <mat-card class="example-card me-3" appearance="outlined" style="width: 20% !important; height: 20%;">
+              <mat-card-header>
+                <mat-card-title>{{menuItem.menuName}}</mat-card-title>
+              </mat-card-header>
+              <img mat-card-image src="https://material.angular.dev/assets/img/examples/shiba2.jpg" alt="Photo of a Shiba Inu" height="100px" width="100px">
+              <mat-card-content>
+                {{menuItem.menuDesc}}
+                Price - {{menuItem.price}}
+              </mat-card-content>
+              <mat-card-actions>
+                <button matButton>edit</button>
+                <button matButton>delete</button>
+              </mat-card-actions>
+            </mat-card>
+          }
+        </div>
+        <hr>
+      }
+    }
+  </div>
+</div>

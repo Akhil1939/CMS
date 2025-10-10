@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   max-width: 1200px;
-  min-height: 470px;
+  /* min-height: 470px; */
   margin: 3em;
   border-radius: 10px !important;
   background-size: cover;
@@ -36,7 +36,7 @@
 }
 
 .login_card_left {
-  min-height: 470px;
+  min-height: 400px;
   background: url('../../../assets/login-bg.jpg') no-repeat center center;
   background-size: cover;
   background-position: center;
@@ -59,43 +59,3 @@
   }
 }
 
-::ng-deep .owl-carousel .owl-item img {
-  object-fit: cover;
-}
-
-::ng-deep .login_card_left .owl-carousel,
-::ng-deep .login_card_left .owl-stage-outer,
-::ng-deep owl-stage,
-::ng-deep owl-stage div,
-::ng-deep .login_card_left .owl-stage,
-::ng-deep .login_card_left .owl-item,
-::ng-deep .login_card_left owl-carousel-o {
-  display: block !important;
-  height: 100% !important;
-  width: 100%;
-  object-fit: cover;
-}
-
-::ng-deep .login_card_left .owl-dots {
-  position: absolute !important;
-  left: 0; right: 0; bottom: 14px;
-  display: flex !important;
-  justify-content: center;
-  gap: 8px;
-  margin: 0 !important;
-  z-index: 5;
-  pointer-events: auto;
-}
-
-::ng-deep .login_card_left .owl-dots .owl-dot span {
-  width: 34px !important;
-  height: 4px !important;
-  border-radius: 2px !important;
-  background: rgba(255,255,255,0.5) !important;
-  margin: 0 !important;
-  transition: background .2s ease;
-}
-
-::ng-deep .login_card_left .owl-dots .owl-dot.active span {
-  background: #fff !important;
-}

@@ -21,7 +21,7 @@ public class CoverItemService(ICoverItemRepository repository) : GenericService<
     {
         (long count, IEnumerable<CoverItem> data) = await GetAllAsyncWithCount(new Filters<CoverItem>()
         {
-            Filter = x => x.Name.Trim().ToLower().Contains(request.Name.Trim().ToLower()),
+            Filter = x => x.Name.Trim().ToLower().Contains(request.Name!.Trim().ToLower()),
             Select = x => new()
             {
                 Id = x.Id,

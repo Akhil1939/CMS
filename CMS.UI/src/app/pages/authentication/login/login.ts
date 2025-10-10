@@ -9,6 +9,10 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
 import { Router, RouterLink } from '@angular/router';
 import { PasswordToggle } from "../../../shared/directives/password-toggle";
 import { HttpClient } from '@angular/common/http';
+import { ApiResponse } from '../../../shared/models/api-response.interface';
+import { LoginResponse } from './models/login-response.interface';
+import { UserService } from '../../../shared/services/user-service';
+import { LOGIN_FORM_CONTROL, LOGIN_LABEL, LoginFormInterface } from './models';
 
 @Component({
   selector: 'app-login',
@@ -20,6 +24,9 @@ export class Login implements OnInit {
   private fb = inject(FormBuilder);
   private http = inject(HttpClient);
   private router = inject(Router);
+  private userService = inject(UserService);
+  loginLabel = LOGIN_LABEL;
+  loginFormControl = LOGIN_FORM_CONTROL;
   loginForm!: FormGroup;
 
   ngOnInit(): void {
@@ -27,19 +34,20 @@ export class Login implements OnInit {
   }
 
   private initializeLoginForm() {
-    this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required],
-      rememberMe: [false]
+    this.loginForm = this.fb.group<LoginFormInterface>({
+      email: this.fb.control('', [Validators.required, Validators.email]),
+      password: this.fb.control('', Validators.required),
+      rememberMe: this.fb.control(false)
     });
   }
 
   submit() {
     console.log("Form Value - ",this.loginForm.value);
-    this.http.post<any>('/api/authentication/login', this.loginForm.value).subscribe({
+    this.http.post<ApiResponse<LoginResponse>>('/api/authentication/login', this.loginForm.value).subscribe({
       next: (res) => {
         console.log(res);
         if(res.success){
+          this.userService.setUser(res.data);
           this.router.navigate(['/dashboard']);
         }
       },

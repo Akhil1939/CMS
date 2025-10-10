@@ -48,16 +48,24 @@ public class AuthenticationController(IAuthenticationService authenticationServi
     }
 
     [HttpGet("validate-token")]
-    public IActionResult ValidateToken(CancellationToken cancellationToken)
+    public async Task<IActionResult> ValidateToken(CancellationToken cancellationToken)
     {
         ValidateAccessTokenDTO dto = new(){ AccessToken = Request.Cookies["AccessToken"], RefreshToken = Request.Cookies["RefreshToken"] };
-        ApiResponse response = authenticationService.ValidateToken(dto, cancellationToken);
+        ApiResponse response = await authenticationService.ValidateToken(dto, cancellationToken);
         if (response.StatusCode == (int)HttpStatusCode.Unauthorized)
         {
             RemoveCookie("AccessToken");
             RemoveCookie("RefreshToken");
         }
         return ResponseHandler(response);
+    }
+
+    [HttpGet("logout")]
+    public IActionResult Logout()
+    {
+        RemoveCookie("AccessToken");
+        RemoveCookie("RefreshToken");
+        return Ok();
     }
 
     private void SetCookie(string name, string value, DateTime expiryTime)

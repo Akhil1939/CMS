@@ -9,5 +9,5 @@ public interface IAuthenticationService: IGenericService<User, RegistrationDTO>
     Task<ApiResponse> RegisterAsync(RegistrationDTO dto, CancellationToken cancellationToken);
     Task<ApiResponse> LoginAsync(LoginDTO dto, CancellationToken cancellationToken);
     Task<ApiResponse> RefreshTokenAsync(RefreshTokenDTO dto, CancellationToken cancellationToken);
-    ApiResponse ValidateToken(ValidateAccessTokenDTO dto, CancellationToken cancellationToken);
+    Task<ApiResponse> ValidateToken(ValidateAccessTokenDTO dto, CancellationToken cancellationToken);
 }

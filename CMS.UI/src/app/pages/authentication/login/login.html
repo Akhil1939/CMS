@@ -9,30 +9,30 @@
     <form [formGroup]="loginForm" (ngSubmit)="submit()">
       <div>
         <mat-form-field appearance="outline" class="full-width w-100">
-          <mat-label>Email</mat-label>
-          <input matInput formControlName="email" placeholder="Enter your email" type="email" >
+          <mat-label>{{loginLabel.EMAIL}}</mat-label>
+          <input matInput formControlName="{{loginFormControl.EMAIL}}" placeholder="Enter your email" type="email" >
           <mat-icon matSuffix>email</mat-icon>
           <!-- Validation Messages -->
-          <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+          <mat-error *ngIf="loginForm.get(loginFormControl.EMAIL)?.hasError('required')">
             Email is required
           </mat-error>
-          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+          <mat-error *ngIf="loginForm.get(loginFormControl.EMAIL)?.hasError('email')">
             Please enter a valid email address
           </mat-error>
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width w-100" appPasswordToggle>
-          <mat-label>Password</mat-label>
-          <input matInput formControlName="password" placeholder="Enter your password" type="password">
+          <mat-label>{{loginLabel.PASSWORD}}</mat-label>
+          <input matInput formControlName="{{loginFormControl.PASSWORD}}" placeholder="Enter your password" type="password">
           <mat-icon matSuffix>visibility_off</mat-icon>
           <!-- Validation Messages -->
-          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+          <mat-error *ngIf="loginForm.get(loginFormControl.PASSWORD)?.hasError('required')">
             Password is required
           </mat-error>
         </mat-form-field>
 
-        <mat-checkbox formControlName="rememberMe">
-          Remember Me
+        <mat-checkbox formControlName="{{loginFormControl.REMEMBERME}}">
+          {{loginLabel.REMEMBERME}}
         </mat-checkbox>
       </div>
       <div class="row mt-2">

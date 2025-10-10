@@ -3,5 +3,5 @@
 namespace CMS.service.DTOs.CoverItem;
 public class CoverItemSearchDTO : PageRequestDTO
 {
-    public string Name { get; set; }
+    public string? Name { get; set; }
 }

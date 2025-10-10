@@ -16,7 +16,6 @@ public sealed class MenuItem: AuditableEntity<int>
     public string? Description { get; set; }
     [Required]
     public decimal Price { get; set; }
-    [Required]
     [MaxLength(300)]
     public string? ImageURL { get; set; }
     [ForeignKey("MenuId")]
