@@ -15,5 +15,6 @@ public sealed class Menu: AuditableEntity<int>
     public string? Description { get; set; }
     [ForeignKey("RestaurantId")]
     public Restaurant Restaurant { get; set; } = null!;
+    public bool IsActive { get; set; } = false;
     public ICollection<MenuItem> MenuItems { get; set; } = [];
 }

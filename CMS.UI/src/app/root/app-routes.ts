@@ -6,6 +6,7 @@ import { entryGuard } from '../core/guards/entry-guard';
 import { Dashboard } from '../pages/dashboard/dashboard';
 import { MainLayout } from '../layout/main-layout/main-layout';
 import { Menu } from '../pages/menu/menu';
+import { CustomerMenu } from '../pages/customer-menu/customer-menu';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full'},
@@ -23,9 +24,10 @@ export const routes: Routes = [
     component: MainLayout,
     children: [
       {path: 'dashboard', component: Dashboard},
-      {path: 'menu', component: Menu}
+      {path: 'menu', component: Menu},
     ]
-  }
+  },
+  {path: 'user-menu', component: CustomerMenu}
 ];
 
 

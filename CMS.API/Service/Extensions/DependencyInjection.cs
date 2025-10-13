@@ -16,5 +16,6 @@ public static class DependencyInjection
         services.AddScoped<IJwtService, JwtService>();
         services.AddScoped<IMenuService, MenuService>();
         services.AddScoped<IMenuItemService, MenuItemService>();
+        services.AddScoped<IUserMenuService, UserMenuService>();
     }
 }

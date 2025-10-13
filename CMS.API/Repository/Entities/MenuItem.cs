@@ -18,6 +18,7 @@ public sealed class MenuItem: AuditableEntity<int>
     public decimal Price { get; set; }
     [MaxLength(300)]
     public string? ImageURL { get; set; }
+    public bool IsActive { get; set; } = false;
     [ForeignKey("MenuId")]
     public Menu Menu { get; set; } = null!;
 }

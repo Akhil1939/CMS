@@ -1,0 +1,46 @@
+<div class="px-3 menu-background">
+  <div class="d-flex justify-content-between align-items-center">
+    <h1 class="mb-3 heading">Menu</h1>
+  </div>
+  <div class="px-3">
+    @if(menuData){
+    @for (menu of menuData; track $index) {
+    <div class="d-flex justify-content-between align-items-center px-3">
+      <div class="fs-3">{{menu.menuName}}</div>
+    </div>
+    <div class="d-flex justify-content-start align-items-center flex-wrap-auto">
+      @for (menuItem of menu.menuItems; track $index) {
+        <!-- Improved card component -->
+        <mat-card class="menu-card" appearance="outlined">
+          <mat-card-header class="card-header">
+            <mat-card-title class="card-title">{{menuItem.menuName}}</mat-card-title>
+            <div class="price-badge">
+              <span class="price">{{menuItem.price}} ₹</span>
+            </div>
+          </mat-card-header>
+
+          <div class="image-container">
+            <img mat-card-image [src]="menuItem.menuImgLink"
+              [alt]="'Photo of ' + menuItem.menuName" class="card-image">
+          </div>
+
+          <mat-card-content class="card-content">
+            <p class="description" [matTooltip]="menuItem.menuDesc" matTooltipPosition="below" matTooltipShowDelay="500">
+              {{menuItem.menuDesc}}
+            </p>
+          </mat-card-content>
+
+          <mat-card-actions class="card-actions">
+            <button mat-stroked-button color="primary" class="action-btn">
+              <mat-icon>star</mat-icon>
+              Rate
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+    <hr>
+    }
+    }
+  </div>
+</div>

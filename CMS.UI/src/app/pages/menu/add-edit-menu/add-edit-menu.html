@@ -1,0 +1,32 @@
+<h2 mat-dialog-title class="ms-3">
+  {{data?.menuId ? 'Edit Menu' : 'Add Menu'}}
+</h2>
+
+<form [formGroup]="menuForm" (ngSubmit)="submit()">
+  <mat-dialog-content>
+    <div>
+      <mat-form-field appearance="outline" class="full-width w-100">
+        <mat-label>{{menuLabel.MENU_NAME}}</mat-label>
+        <input matInput formControlName="{{menuFormControl.MENU_NAME}}" placeholder="Enter title" type="text">
+        <mat-error *ngIf="menuForm.get(menuFormControl.MENU_NAME)?.hasError('required')">
+          Title of the menu is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width w-100">
+        <mat-label>{{menuLabel.DESCRIPTION}}</mat-label>
+        <textarea matInput formControlName="{{menuFormControl.DESCRIPTION}}" placeholder="Enter menu description" rows="4"
+          cdkTextareaAutosize cdkAutosizeMinRows="3" cdkAutosizeMaxRows="6">
+        </textarea>
+        <mat-hint>Describe your menu in detail</mat-hint>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="menuForm.invalid">
+      {{data?.menuId ? 'Edit' : 'Add'}}
+    </button>
+  </mat-dialog-actions>
+</form>

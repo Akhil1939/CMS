@@ -5,5 +5,6 @@ export interface MenuInterface{
   restaurantId: number,
   menuName: string,
   description?: string,
+  isActive: boolean,
   menuItems: MenuItemInterface[]
 }

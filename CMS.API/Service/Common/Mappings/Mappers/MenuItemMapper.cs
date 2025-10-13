@@ -11,6 +11,5 @@ public partial class MapperlyMapper
     [MapProperty(nameof(MenuItemDTO.MenuName), nameof(MenuItem.Name))]
     [MapProperty(nameof(MenuItemDTO.MenuDesc), nameof(MenuItem.Description))]
     [MapProperty(nameof(MenuItemDTO.Price), nameof(MenuItem.Price))]
-    [MapProperty(nameof(MenuItemDTO.MenuImgLink), nameof(MenuItem.ImageURL))]
     public static partial MenuItem MapMenuItemDTOToMenuItem(MenuItemDTO dto);
 }

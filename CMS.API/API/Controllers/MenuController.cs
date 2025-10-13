@@ -17,6 +17,14 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     }
 
     [CustomAuthentication]
+    [HttpGet("menuList")]
+    public async Task<IActionResult> GetMenuList(CancellationToken cancellationToken)
+    {
+        ApiResponse response = await menuService.GetAllMenuAsync(Request.Cookies["RefreshToken"]!, cancellationToken);
+        return ResponseHandler(response);
+    }
+
+    [CustomAuthentication]
     [HttpPost("menuItem")]
     public async Task<IActionResult> AddMenuItem(MenuItemDTO dto, CancellationToken cancellationToken)
     {
@@ -61,6 +69,14 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     public async Task<IActionResult> DeleteMenu(int menuId, CancellationToken cancellationToken)
     {
         ApiResponse response = await menuService.DeleteMenuAsync(menuId, cancellationToken);
+        return ResponseHandler(response);
+    }
+
+    [CustomAuthentication]
+    [HttpPatch("isActive")]
+    public async Task<IActionResult> EditIsActive(int menuId, CancellationToken cancellationToken)
+    {
+        ApiResponse response = await menuService.ChangeMenuActive(menuId, cancellationToken);
         return ResponseHandler(response);
     }
 
