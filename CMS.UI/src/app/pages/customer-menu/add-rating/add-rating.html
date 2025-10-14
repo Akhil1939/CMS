@@ -1,0 +1,45 @@
+<h2 mat-dialog-title class="ms-3">
+  Feedback
+</h2>
+<form [formGroup]="ratingForm" (ngSubmit)="submit()">
+  <mat-dialog-content>
+    <div>
+      <mat-form-field appearance="outline" class="full-width w-100">
+        <mat-label>{{ratingLabel.CUSTOMER_NAME}}</mat-label>
+        <input matInput formControlName="{{ratingFormControl.CUSTOMER_NAME}}" placeholder="Enter your name" type="text">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width w-100">
+        <mat-label>{{ratingLabel.CUSTOMER_EMAIL}}</mat-label>
+        <input matInput formControlName="{{ratingFormControl.CUSTOMER_EMAIL}}" placeholder="Enter your email" type="email">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width w-100">
+        <mat-label>{{ratingLabel.COMMENT}}</mat-label>
+        <textarea matInput formControlName="{{ratingFormControl.COMMENT}}" placeholder="Enter comment" rows="2">
+        </textarea>
+        <mat-hint>Write the comment</mat-hint>
+      </mat-form-field>
+
+      <div class="my-3">
+        <label class="fw-semibold">{{ratingLabel.SCORE}}</label>
+        <ngx-stars
+          [size]="30"
+          [readonly]="false"
+          [maxStars]="5"
+          [initialStars]="ratingForm.get(ratingFormControl.SCORE)?.value"
+          (ratingOutput)="ratingForm.get(ratingFormControl.SCORE)?.setValue($event)">
+        </ngx-stars>
+      </div>
+
+
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="ratingForm.invalid || isSubmitting">
+      <span *ngIf="!isSubmitting">Submit</span>
+      <mat-progress-spinner *ngIf="isSubmitting" diameter="20" mode="indeterminate"></mat-progress-spinner>
+    </button>
+  </mat-dialog-actions>
+</form>
