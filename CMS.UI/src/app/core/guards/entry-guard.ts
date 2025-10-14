@@ -22,7 +22,6 @@ export const entryGuard: CanActivateFn = (route, state) => {
           resturantName: res.data.resturantName,
           resturantLogo: res.data.resturantLogo
         });
-        console.log("validate-token response - ", res);
         return of(false);
       }
       if(res.data.isExpired && res.data.isRememberMe) {

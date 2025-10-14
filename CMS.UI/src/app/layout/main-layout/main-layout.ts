@@ -4,10 +4,11 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { LoaderService } from '../../shared/services/loader-service';
 import { CommonModule } from '@angular/common';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-main-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule, MatProgressBarModule],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.css'
 })

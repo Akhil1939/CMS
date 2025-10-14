@@ -13,6 +13,7 @@ import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { LoginResponse } from './models/login-response.interface';
 import { UserService } from '../../../shared/services/user-service';
 import { LOGIN_FORM_CONTROL, LOGIN_LABEL, LoginFormInterface } from './models';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-login',
@@ -25,6 +26,7 @@ export class Login implements OnInit {
   private http = inject(HttpClient);
   private router = inject(Router);
   private userService = inject(UserService);
+  private toastrService = inject(ToastrService);
   loginLabel = LOGIN_LABEL;
   loginFormControl = LOGIN_FORM_CONTROL;
   loginForm!: FormGroup;
@@ -42,16 +44,15 @@ export class Login implements OnInit {
   }
 
   submit() {
-    console.log("Form Value - ",this.loginForm.value);
     this.http.post<ApiResponse<LoginResponse>>('/api/authentication/login', this.loginForm.value).subscribe({
       next: (res) => {
-        console.log(res);
         if(res.success){
+          this.toastrService.success(res.message);
           this.userService.setUser(res.data);
           this.router.navigate(['/dashboard']);
         }
       },
-      error: (err) => console.log(err)
+      error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')
     });
   }
 

@@ -48,14 +48,14 @@ public class CustomAuthenticationAttribute : Attribute, IAsyncAuthorizationFilte
             httpContext.Response.Cookies.Append("AccessToken", loginResponseDTO.AccessToken, new CookieOptions {
                 HttpOnly = false,
                 Secure = true,
-                SameSite = SameSiteMode.None,
+                SameSite = SameSiteMode.Strict,
                 Expires = expirationTime
             });
 
             httpContext.Response.Cookies.Append("RefreshToken", loginResponseDTO.RefreshToken, new CookieOptions {
                 HttpOnly = false,
                 Secure = true,
-                SameSite = SameSiteMode.None,
+                SameSite = SameSiteMode.Strict,
                 Expires = expirationTime
             });
         }

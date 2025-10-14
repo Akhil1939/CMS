@@ -4,5 +4,6 @@ export interface MenuItemInterface{
   menuName: string,
   menuDesc?: string,
   price: number,
-  menuImgLink?: string
+  menuImgLink?: string,
+  avgRating: number
 }

@@ -8,10 +8,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 import { PasswordToggle } from '../../../shared/directives/password-toggle';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { REGISTER_FORM_CONTROL, REGISTER_LABEL, RegistrationFormInterface } from './models';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-register',
@@ -22,6 +23,8 @@ import { REGISTER_FORM_CONTROL, REGISTER_LABEL, RegistrationFormInterface } from
 export class Register implements OnInit {
   private fb = inject(FormBuilder);
   private http = inject(HttpClient);
+  private toastrService = inject(ToastrService);
+  private router = inject(Router);
   registerLabel = REGISTER_LABEL;
   registerControl = REGISTER_FORM_CONTROL;
   registerForm!: FormGroup;
@@ -49,10 +52,14 @@ export class Register implements OnInit {
   };
 
   submit(){
-    console.log("Form Value - ", this.registerForm.value);
     this.http.post<ApiResponse<any>>('/api/authentication/register', this.registerForm.value).subscribe({
-      next: (res) => console.log(res),
-      error: (err) => console.log(err)
+      next: (res) => {
+        if(res.success){
+          this.toastrService.success(res.message);
+          this.router.navigate(['/login']);
+        }
+      },
+      error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')
     })
   }
 }

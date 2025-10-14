@@ -3,13 +3,14 @@ using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
 using CMS.Repository.Interfaces;
+using CMS.Service.DTOs.Dashboard;
 using CMS.Service.DTOs.Menu;
 using CMS.Service.Interfaces;
 using Service.Common.Mappings;
 
 namespace CMS.Service.Implementations;
 
-public class MenuItemService(IMenuItemRepository repository, IJwtService jwtService) : GenericService<MenuItem, MenuItemDTO>(repository), IMenuItemService
+public class MenuItemService(IMenuItemRepository repository) : GenericService<MenuItem, MenuItemDTO>(repository), IMenuItemService
 {
     public async Task<ApiResponse> AddMenuItemAsync(MenuItemDTO dto, CancellationToken cancellationToken)
     {
@@ -37,7 +38,7 @@ public class MenuItemService(IMenuItemRepository repository, IJwtService jwtServ
             }
             menuItem.ImageURL = fileName;
         }
-
+        menuItem.CreatedDate = DateTime.UtcNow;
         await AddAsync(menuItem, false, cancellationToken);
         return new ApiResponse()
         {
@@ -57,7 +58,6 @@ public class MenuItemService(IMenuItemRepository repository, IJwtService jwtServ
             cancellationToken
         );
     }
-
     public async Task<ApiResponse> EditMenuItemAsync(MenuItemDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => !x.IsDeleted && x.Name.ToLower().Equals(dto.MenuName.ToLower()) && x.Id != dto.MenuItemId, cancellationToken);
@@ -85,7 +85,7 @@ public class MenuItemService(IMenuItemRepository repository, IJwtService jwtServ
             }
             menuItem.ImageURL = fileName;
         }
-
+        menuItem.ModifiedDate = DateTime.UtcNow;
         await UpdateAsync(menuItem, false, cancellationToken);
         return new ApiResponse()
         {
@@ -115,4 +115,45 @@ public class MenuItemService(IMenuItemRepository repository, IJwtService jwtServ
             Message = "Menu item deleted succesfully"
         };
     }
+    
+    public async Task<long> GetTotalMenuItem(int restaurantId, CancellationToken cancellationToken)
+    {
+        return await GetCountAsync(new Filters<MenuItem>() {
+            Filter = x => !x.IsDeleted && x.Menu.RestaurantId == restaurantId
+        }, cancellationToken);
+    }
+
+    public async Task<long> GetAvailableMenuItem(int restaurantId, CancellationToken cancellationToken)
+    {
+        return await GetCountAsync(new Filters<MenuItem>() {
+            Filter = x => !x.IsDeleted && x.IsActive && x.Menu.RestaurantId == restaurantId
+        }, cancellationToken);
+    }
+
+    public async Task<List<TopRatedMenuItemDTO>> GetTopRatedMenuItems(int restaurantId, int count, CancellationToken cancellationToken)
+    {
+        IEnumerable<MenuItem> menuItems = await GetAllAsync(new Filters<MenuItem>()
+        {
+            PageNumber = 1,
+            PageSize = count,
+            IsPageRequest = true,
+            Filter = x => !x.IsDeleted && x.IsActive && x.Menu.RestaurantId == restaurantId,
+            OrderByDescending = [x => x.Rattings.Average(r => r.Score)],
+            Select = x => new MenuItem{
+                Name = x.Name,
+                Rattings = x.Rattings.Select(r => new Rating() {
+                    Score = r.Score
+                }).ToList()
+            }
+        }, cancellationToken);
+        menuItems = menuItems.ToList();
+
+        List<TopRatedMenuItemDTO> topRatedMenus = menuItems.Select(x => new TopRatedMenuItemDTO(){
+            Name = x.Name,
+            AverageRating = x.Rattings.Count != 0 ? x.Rattings.Average(r => r.Score) : 0
+        }).ToList();
+
+        return topRatedMenus;
+    }
+
 }

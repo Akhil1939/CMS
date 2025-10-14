@@ -67,6 +67,7 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             };
         }
         Menu menu = MapperlyMapper.Map<MenuItemListDTO, Menu>(dto);
+        menu.CreatedDate = DateTime.UtcNow;
         await AddAsync(menu, false, cancellationToken);
         return new ApiResponse()
         {
@@ -90,6 +91,7 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
         }
         Menu menu = MapperlyMapper.Map<MenuItemListDTO, Menu>(dto);
         menu.Id = dto.MenuId;
+        menu.ModifiedDate = DateTime.UtcNow;
         await UpdateAsync(dto.MenuId, dto, false, cancellationToken);
         return new ApiResponse()
         {

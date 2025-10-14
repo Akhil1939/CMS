@@ -28,4 +28,5 @@ public sealed class MenuItemDTO
     public string? MenuImgLink { get; set; }
     public IFormFile? ImgUrl { get; set; }
     public bool IsActive { get; set; }
+    public decimal AvgRating { get; set; }
 }   

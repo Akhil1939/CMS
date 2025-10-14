@@ -1,4 +1,5 @@
 ﻿using CMS.Repository.Extensions;
+using CMS.Service.DTOs.Dashboard;
 using CMS.Service.Implementations;
 using CMS.Service.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,5 +18,7 @@ public static class DependencyInjection
         services.AddScoped<IMenuService, MenuService>();
         services.AddScoped<IMenuItemService, MenuItemService>();
         services.AddScoped<IUserMenuService, UserMenuService>();
+        services.AddScoped<IRatingService, RatingService>();
+        services.AddScoped<IDashboardService, DahboardService>();
     }
 }

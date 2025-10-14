@@ -11,10 +11,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { MatSelectModule } from '@angular/material/select'
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-menu-item-add-edit',
-  imports: [CommonModule, ReactiveFormsModule, MatInputModule, MatFormFieldModule, MatDialogModule, MatButtonModule, MatSelectModule, MatSlideToggleModule],
+  imports: [CommonModule, ReactiveFormsModule, MatInputModule, MatFormFieldModule, MatDialogModule, MatButtonModule, MatSelectModule, MatSlideToggleModule, MatProgressSpinnerModule],
   templateUrl: './menu-item-add-edit.html',
   styleUrl: './menu-item-add-edit.css'
 })
@@ -30,6 +31,7 @@ export class MenuItemAddEdit implements OnInit {
   menuList!: MenuInterface[];
   previewUrl: string | ArrayBuffer | null = null;
   selectedFile: File | null = null;
+  isSubmitting = false;
 
   ngOnInit(): void {
     this.getMenuList();
@@ -47,8 +49,6 @@ export class MenuItemAddEdit implements OnInit {
       imgUrl: this.fb.control(null),
       isActive: this.fb.control(this.data?.isActive ?? false)
     });
-    console.log("Data - ", this.data);
-    console.log("menu item form - ", this.menuItemForm);
   }
 
   private getMenuList() {
@@ -87,35 +87,24 @@ export class MenuItemAddEdit implements OnInit {
 
   submit() {
     if (this.menuItemForm.invalid) return;
-    console.log(this.menuItemForm.value);
-    this.data?.menuItemId ? this.editMenuItem() : this.addMenuItem();
-  }
-
-  editMenuItem() {
-    const formData = this.getFormData();
-    this.http.patch<ApiResponse<any>>('/api/menu/menuItem', formData).subscribe({
+    this.isSubmitting = true;
+    const request$ = this.data?.menuItemId ? this.editMenuItem() : this.addMenuItem();
+    request$.subscribe({
       next: (res) => {
+        this.isSubmitting = false;
         res.success ? this.toastrService.success(res.message, 'Success') : null;
         this.dialogRef.close(true);
       },
       error: (err) => {
+        this.isSubmitting = false;
         this.toastrService.error(err.error?.message || 'Something went wrong');
       }
     })
   }
 
-  addMenuItem() {
-    const formData = this.getFormData();
-    this.http.post<ApiResponse<any>>('/api/menu/menuItem', formData).subscribe({
-      next: (res) => {
-        res.success ? this.toastrService.success(res.message, 'Success') : null;
-        this.dialogRef.close(true);
-      },
-      error: (err) => {
-        this.toastrService.error(err.error?.message || 'Something went wrong');
-      }
-    })
-  }
+  editMenuItem = () => this.http.patch<ApiResponse<any>>('/api/menu/menuItem', this.getFormData());
+
+  addMenuItem = () => this.http.post<ApiResponse<any>>('/api/menu/menuItem', this.getFormData());
 
   private getFormData(): FormData {
     const formData = new FormData();

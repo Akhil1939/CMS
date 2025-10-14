@@ -140,3 +140,11 @@
     box-shadow: 0 0 0 0 rgba(178, 212, 252, 0.7);
   }
 }
+
+.progress-under-navbar {
+  position: fixed; /* keeps it at top with navbar */
+  top: 60px; /* height of navbar if py-1 ~ 56px */
+  left: 0;
+  width: 100%;
+  z-index: 1050; /* above content but below modal/dialogs */
+}

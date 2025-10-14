@@ -7,6 +7,7 @@ import { Dashboard } from '../pages/dashboard/dashboard';
 import { MainLayout } from '../layout/main-layout/main-layout';
 import { Menu } from '../pages/menu/menu';
 import { CustomerMenu } from '../pages/customer-menu/customer-menu';
+import { UserMenuLayout } from '../layout/user-menu-layout/user-menu-layout';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full'},
@@ -27,7 +28,13 @@ export const routes: Routes = [
       {path: 'menu', component: Menu},
     ]
   },
-  {path: 'user-menu', component: CustomerMenu}
+  {
+    path: '',
+    component: UserMenuLayout,
+    children: [
+      {path: 'user-menu', component: CustomerMenu}
+    ]
+  },
 ];
 
 

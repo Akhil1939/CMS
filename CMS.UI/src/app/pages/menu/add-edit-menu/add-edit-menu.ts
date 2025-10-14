@@ -10,10 +10,11 @@ import { RESTURANTCONST } from '../../../shared/constants/resturant-detail-const
 import { HttpClient } from '@angular/common/http';
 import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { ToastrService } from 'ngx-toastr';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-add-edit-menu',
-  imports: [CommonModule, ReactiveFormsModule, MatInputModule, MatFormFieldModule, MatDialogModule, MatButtonModule],
+  imports: [CommonModule, ReactiveFormsModule, MatInputModule, MatFormFieldModule, MatDialogModule, MatButtonModule, MatProgressSpinnerModule],
   templateUrl: './add-edit-menu.html',
   styleUrl: './add-edit-menu.css'
 })
@@ -26,52 +27,41 @@ export class AddEditMenu implements OnInit {
   menuForm!: FormGroup;
   menuFormControl = MENU_FORM_CONTROL;
   menuLabel = MENU_LABLE;
+  isSubmitting = false;
 
   ngOnInit(): void {
     this.initializeMenuForm();
   }
 
   private initializeMenuForm() {
-    console.log("data - ",this.data);
     this.menuForm = this.fb.group<AddEditMenuFormInterface>({
       menuId: this.fb.control(this.data?.menuId ?? 0, this.data?.menuId ? Validators.required : null),
       restaurantId: this.fb.control(this.data?.resturantId ?? RESTURANTCONST.RESTURANT_ID, Validators.required),
       menuName: this.fb.control(this.data?.menuName ?? '', Validators.required),
       description: this.fb.control(this.data?.description ?? '')
     });
-    console.log("form value - ", this.menuForm);
   }
 
   submit() {
     if (this.menuForm.invalid) return;
-    console.log(this.menuForm.value);
-    this.data?.menuId ? this.EditMenu() : this.AddMenu();
-  }
-
-  private AddMenu() {
-    this.http.post<ApiResponse<any>>('/api/menu', this.menuForm.value).subscribe({
+    this.isSubmitting = true;
+    const request$ = this.data?.menuId ? this.EditMenu() : this.AddMenu();
+    request$.subscribe({
       next: (res) => {
+        this.isSubmitting = false;
         res.success ? this.toastrService.success(res.message, 'Success') : null;
         this.dialogRef.close(true);
       },
       error: (err) => {
-        debugger
+        this.isSubmitting = false;
         this.toastrService.error(err.error?.message || 'Something went wrong');
       }
     })
   }
 
-  private EditMenu() {
-    this.http.patch<ApiResponse<any>>('/api/menu', this.menuForm.value).subscribe({
-      next: (res) => {
-        res.success ? this.toastrService.success(res.message, 'Success') : null;
-        this.dialogRef.close(true);
-      },
-      error: (err) => {
-        this.toastrService.error(err.error?.message || 'Something went wrong');
-      }
-    })
-  }
+  private AddMenu = () => this.http.post<ApiResponse<any>>('/api/menu', this.menuForm.value);
+
+  private EditMenu = () => this.http.patch<ApiResponse<any>>('/api/menu', this.menuForm.value);
 
   cancel = (): void => this.dialogRef.close(null);
 }

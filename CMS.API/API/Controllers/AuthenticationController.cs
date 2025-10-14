@@ -36,6 +36,7 @@ public class AuthenticationController(IAuthenticationService authenticationServi
             RefreshToken = Request.Cookies["RefreshToken"],
             RememberMe = Convert.ToBoolean(jwtService.GetClaimValue(Request.Cookies["RefreshToken"]!, "RememberMe"))
         };
+        
         ApiResponse response = await authenticationService.RefreshTokenAsync(refreshTokenDTO, cancellationToken);
         if (response.StatusCode == 200)
         {
@@ -74,7 +75,7 @@ public class AuthenticationController(IAuthenticationService authenticationServi
         {
             HttpOnly = false,
             Secure = true,
-            SameSite = SameSiteMode.None,
+            SameSite = SameSiteMode.Strict,
             Expires = expiryTime
         });
     }
@@ -85,7 +86,7 @@ public class AuthenticationController(IAuthenticationService authenticationServi
         {
             Path = "/",
             Secure = true,
-            SameSite = SameSiteMode.None
+            SameSite = SameSiteMode.Strict
         });
     }
 }

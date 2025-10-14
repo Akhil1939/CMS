@@ -33,10 +33,10 @@
         </button>
       </div>
     </div>
-    <div class="d-flex justify-content-start align-items-center flex-wrap-auto">
+    <div class="d-flex justify-content-start align-items-center flex-wrap-auto" style="overflow-x: auto;">
       @for (menuItem of menu.menuItems; track $index) {
         <!-- Improved card component -->
-        <mat-card class="menu-card" appearance="outlined">
+        <mat-card class="menu-card me-2" appearance="outlined" style="min-width: 280px;">
           <mat-card-header class="card-header">
             <mat-card-title class="card-title">{{menuItem.menuName}}</mat-card-title>
             <div class="price-badge">

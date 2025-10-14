@@ -24,5 +24,7 @@ public static class DependencyInjection
         services.AddScoped<IAuthenticationRepository, AuthenticationRepository>();
         services.AddScoped<IMenuRepository, MenuRepository>();
         services.AddScoped<IMenuItemRepository, MenuItemRepository>();
+        services.AddScoped<IRatingRepository, RatingRepository>();
+        services.AddScoped<IDashboardRepository, DashboardRepository>();
     }
 }
