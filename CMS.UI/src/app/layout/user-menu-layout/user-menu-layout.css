@@ -1,0 +1,7 @@
+.progress-under-navbar {
+  position: fixed; /* keeps it at top with navbar */
+  top: 55px; /* height of navbar if py-1 ~ 56px */
+  left: 0;
+  width: 100%;
+  z-index: 10; /* above content but below modal/dialogs */
+}
