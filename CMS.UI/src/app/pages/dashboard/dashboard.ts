@@ -15,7 +15,7 @@ import { ChartConfiguration, ChartOptions } from 'chart.js';
 })
 export class Dashboard implements OnInit {
   private http = inject(HttpClient);
-  dashboardData!: DashboardResponseInterface;
+  dashboardData?: DashboardResponseInterface;
 
   public barChartOptions: ChartOptions<'bar'> = {
     responsive: true,

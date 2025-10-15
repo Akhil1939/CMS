@@ -20,5 +20,6 @@ public static class DependencyInjection
         services.AddScoped<IUserMenuService, UserMenuService>();
         services.AddScoped<IRatingService, RatingService>();
         services.AddScoped<IDashboardService, DahboardService>();
+        services.AddScoped<ITableService, TableService>();
     }
 }

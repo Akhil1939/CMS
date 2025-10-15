@@ -1,7 +1,7 @@
-<h2 mat-dialog-title class="ms-3">
+<div mat-dialog-title class="ms-3">
   {{data?.menuItemId ? 'Edit Menu Item' : 'Add Menu Item'}}
-</h2>
-
+  <mat-progress-bar mode="indeterminate" class="progress-under-navbar" *ngIf="loading"></mat-progress-bar>
+</div>
 <form [formGroup]="menuItemForm" (ngSubmit)="submit()">
   <mat-dialog-content>
 

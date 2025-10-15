@@ -9,7 +9,7 @@ public class PageRequestDTO
         set { _pageNumber = value <= 0 ? 1 : value; }
     }
 
-    private int _pageSize = 10;
+    private int _pageSize = 5;
     public int PageSize
     {
         get { return _pageSize; }

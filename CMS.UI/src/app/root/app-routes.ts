@@ -8,6 +8,7 @@ import { MainLayout } from '../layout/main-layout/main-layout';
 import { Menu } from '../pages/menu/menu';
 import { CustomerMenu } from '../pages/customer-menu/customer-menu';
 import { UserMenuLayout } from '../layout/user-menu-layout/user-menu-layout';
+import { Table } from '../pages/table/table';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full'},
@@ -26,6 +27,7 @@ export const routes: Routes = [
     children: [
       {path: 'dashboard', component: Dashboard},
       {path: 'menu', component: Menu},
+      {path: 'table', component: Table},
     ]
   },
   {

@@ -3,39 +3,58 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { ApiResponse } from '../../shared/models/api-response.interface';
-import { ValidateTokenResponse } from './models/validate-token-response.interface';
 import { RefreshTokenResponse } from './models/refresh-token-response.interface';
-import { UserService } from '../../shared/services/user-service';
+import { TokenService } from '../../shared/services/token-service';
 
 export const entryGuard: CanActivateFn = (route, state) => {
   const http = inject(HttpClient);
   const router = inject(Router);
-  const userService = inject(UserService);
+  const tokenService = inject(TokenService);
 
-  return http.get<ApiResponse<ValidateTokenResponse>>('/api/authentication/validate-token').pipe(
-    switchMap((res) => {
-      if(res.data.isValid && !res.data.isExpired) {
+  return tokenService.validateToken().pipe(
+    switchMap(result => {
+      if(result.isValid && !result.isExpired) {
         router.navigateByUrl('/dashboard');
-        userService.setUser({
-          rememberMe: false,
-          resturantId: res.data.resturantId,
-          resturantName: res.data.resturantName,
-          resturantLogo: res.data.resturantLogo
-        });
         return of(false);
       }
-      if(res.data.isExpired && res.data.isRememberMe) {
+      if(result.isExpired && result.isRememberMe) {
         return http.get<ApiResponse<RefreshTokenResponse>>('/api/authentication/refresh-token').pipe(
           map((res) => {
-            userService.setUser(res.data);
             router.navigateByUrl('/dashboard');
             return false;
           }),
-          catchError(() => of(true))
+          catchError(() => {
+            tokenService.clearCookies();
+            return of(true)
+          })
         )
       }
+      tokenService.clearCookies();
       return of(true);
-    }),
-    catchError(() => of(true))
-  )
+      }),
+      catchError(() => {
+        tokenService.clearCookies();
+        return of(true)
+      })
+    );
+
+  // return http.get<ApiResponse<ValidateTokenResponse>>('/api/authentication/validate-token').pipe(
+  //   switchMap((res) => {
+  //     if(res.data.isValid && !res.data.isExpired) {
+  //       router.navigateByUrl('/dashboard');
+  //       return of(false);
+  //     }
+  //     if(res.data.isExpired && res.data.isRememberMe) {
+  //       return http.get<ApiResponse<RefreshTokenResponse>>('/api/authentication/refresh-token').pipe(
+  //         map((res) => {
+  //           router.navigateByUrl('/dashboard');
+  //           return false;
+  //         }),
+  //         catchError(() => of(true))
+  //       )
+  //     }
+  //     return of(true);
+  //   }),
+  //   catchError(() => of(true))
+  // )
 };

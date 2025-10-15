@@ -12,7 +12,7 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
     withCredentials: true
   });
 
-  if (req.url.includes('refresh-token') || req.url.includes('validate-token')) {
+  if (req.url.includes('refresh-token') || req.url.includes('validate-token') || req.url.includes('menuList')) {
     return next(req);
   }
 

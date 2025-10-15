@@ -240,6 +240,52 @@ namespace CMS.Repository.Migrations
                     b.ToTable("Roles");
                 });
 
+            modelBuilder.Entity("CMS.Repository.Entities.Table", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("ModifiedBy")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("RestaurantId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TableCapacity")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TableName")
+                        .IsRequired()
+                        .HasMaxLength(70)
+                        .HasColumnType("character varying(70)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RestaurantId");
+
+                    b.ToTable("Tables");
+                });
+
             modelBuilder.Entity("CMS.Repository.Entities.User", b =>
                 {
                     b.Property<int>("Id")
@@ -339,6 +385,17 @@ namespace CMS.Repository.Migrations
                     b.Navigation("Owner");
                 });
 
+            modelBuilder.Entity("CMS.Repository.Entities.Table", b =>
+                {
+                    b.HasOne("CMS.Repository.Entities.Restaurant", "Restaurant")
+                        .WithMany("Tables")
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Restaurant");
+                });
+
             modelBuilder.Entity("CMS.Repository.Entities.User", b =>
                 {
                     b.HasOne("CMS.Repository.Entities.Role", "Role")
@@ -363,6 +420,8 @@ namespace CMS.Repository.Migrations
             modelBuilder.Entity("CMS.Repository.Entities.Restaurant", b =>
                 {
                     b.Navigation("Menus");
+
+                    b.Navigation("Tables");
                 });
 
             modelBuilder.Entity("CMS.Repository.Entities.Role", b =>

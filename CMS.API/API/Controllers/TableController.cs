@@ -1,0 +1,42 @@
+using CMS.API.AuthenticationAttribute;
+using CMS.Common.Models;
+using CMS.Service.DTOs.Table;
+using CMS.Service.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+namespace CMS.API.Controllers;
+
+public class TableController(ITableService tableService) : BaseController
+{
+    [CustomAuthentication]
+    [HttpGet]
+    public async Task<IActionResult> GetTable([FromQuery]int restaurantId, [FromQuery] TableSearchDTO dto, CancellationToken cancellationToken)
+    {
+        ApiResponse response = await tableService.GetTableAsync(restaurantId, dto, cancellationToken);
+        return ResponseHandler(response);
+    }
+
+    [CustomAuthentication]
+    [HttpPost]
+    public async Task<IActionResult> AddTable([FromBody] TableDTO dto, CancellationToken cancellationToken)
+    {
+        ApiResponse response = await tableService.AddTableAsync(dto, cancellationToken);
+        return ResponseHandler(response);
+    }
+
+    [CustomAuthentication]
+    [HttpPatch]
+    public async Task<IActionResult> EditTable([FromBody] TableDTO dto, CancellationToken cancellationToken)
+    {
+        ApiResponse response = await tableService.EditTableAsync(dto, cancellationToken);
+        return ResponseHandler(response);
+    }
+
+    [CustomAuthentication]
+    [HttpDelete]
+    public async Task<IActionResult> DeleteTable(int tableId, CancellationToken cancellationToken)
+    {
+        ApiResponse response = await tableService.DeleteTableAsync(tableId, cancellationToken);
+        return ResponseHandler(response);
+    }
+}

@@ -5,6 +5,7 @@ import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant
 import { LoaderService } from '../../shared/services/loader-service';
 import { CommonModule } from '@angular/common';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
+import { LogoutService } from '../../shared/services/logout-service';
 
 @Component({
   selector: 'app-main-layout',
@@ -17,6 +18,7 @@ export class MainLayout implements OnInit {
   private router = inject(Router);
   private loaderService = inject(LoaderService);
   private ngZone = inject(NgZone);
+  private logoutService = inject(LogoutService);
   restaurantInfo = RESTURANTCONST;
   loading = false;
 
@@ -32,7 +34,7 @@ export class MainLayout implements OnInit {
 
   logout() {
     this.http.get('/api/authentication/logout').subscribe({
-      next: () => this.router.navigate(['/login'])
+      next: () => this.logoutService.logout()
     })
   }
 }

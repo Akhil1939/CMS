@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, inject, NgZoneOptions, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
@@ -12,10 +12,11 @@ import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { MatSelectModule } from '@angular/material/select'
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-menu-item-add-edit',
-  imports: [CommonModule, ReactiveFormsModule, MatInputModule, MatFormFieldModule, MatDialogModule, MatButtonModule, MatSelectModule, MatSlideToggleModule, MatProgressSpinnerModule],
+  imports: [CommonModule, ReactiveFormsModule, MatInputModule, MatFormFieldModule, MatDialogModule, MatButtonModule, MatSelectModule, MatSlideToggleModule, MatProgressSpinnerModule, MatProgressBarModule],
   templateUrl: './menu-item-add-edit.html',
   styleUrl: './menu-item-add-edit.css'
 })
@@ -32,6 +33,7 @@ export class MenuItemAddEdit implements OnInit {
   previewUrl: string | ArrayBuffer | null = null;
   selectedFile: File | null = null;
   isSubmitting = false;
+  loading = false;
 
   ngOnInit(): void {
     this.getMenuList();
@@ -52,8 +54,12 @@ export class MenuItemAddEdit implements OnInit {
   }
 
   private getMenuList() {
+    this.loading = true;
     this.http.get<ApiResponse<MenuInterface[]>>('/api/menu/menuList').subscribe({
-      next: (res) => this.menuList = res.data
+      next: (res) => {
+        this.menuList = res.data;
+        this.loading = false;
+      }
     });
   }
 

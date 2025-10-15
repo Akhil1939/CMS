@@ -18,4 +18,5 @@ public sealed class Restaurant: AuditableEntity<int>
     [ForeignKey("OwnerId")]
     public User Owner { get; set; } = null!;
     public ICollection<Menu> Menus { get; set; } = [];
+    public ICollection<Table> Tables { get; set; } = [];
 }
