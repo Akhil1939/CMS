@@ -18,7 +18,7 @@ public class TableController(ITableService tableService) : BaseController
 
     [CustomAuthentication]
     [HttpPost]
-    public async Task<IActionResult> AddTable([FromBody] TableDTO dto, CancellationToken cancellationToken)
+    public async Task<IActionResult> AddTable([FromForm] TableDTO dto, CancellationToken cancellationToken)
     {
         ApiResponse response = await tableService.AddTableAsync(dto, cancellationToken);
         return ResponseHandler(response);
@@ -26,7 +26,7 @@ public class TableController(ITableService tableService) : BaseController
 
     [CustomAuthentication]
     [HttpPatch]
-    public async Task<IActionResult> EditTable([FromBody] TableDTO dto, CancellationToken cancellationToken)
+    public async Task<IActionResult> EditTable([FromForm] TableDTO dto, CancellationToken cancellationToken)
     {
         ApiResponse response = await tableService.EditTableAsync(dto, cancellationToken);
         return ResponseHandler(response);

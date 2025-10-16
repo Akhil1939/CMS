@@ -1,0 +1,29 @@
+<div class="px-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="heading">Tables</h1>
+  </div>
+
+  <div class="px-1">
+    <div class="table-grid">
+      <ng-container *ngIf="tableData && tableData.length > 0; else noData">
+        <div
+          class="table-card"
+          *ngFor="let table of tableData"
+          [ngClass]="{ 'available': table.isAvailable, 'unavailable': !table.isAvailable }"
+          (click)="table.isAvailable && tableClick(table.tableId, table.restaurantId, table.tableImageUrl)"
+        >
+          <img [src]="table.tableImageUrl" alt="Table image" class="table-img" />
+          <div class="table-info">
+            <h4>{{ table.tableName }}</h4>
+            <p>Capacity: {{ table.tableCapacity }}</p>
+            <span class="status">{{ table.isAvailable ? 'Available' : 'Occupied' }}</span>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #noData>
+        <div class="text-center text-muted mt-4">No tables found.</div>
+      </ng-template>
+    </div>
+  </div>
+</div>

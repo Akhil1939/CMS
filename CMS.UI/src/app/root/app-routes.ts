@@ -9,6 +9,7 @@ import { Menu } from '../pages/menu/menu';
 import { CustomerMenu } from '../pages/customer-menu/customer-menu';
 import { UserMenuLayout } from '../layout/user-menu-layout/user-menu-layout';
 import { Table } from '../pages/table/table';
+import { CustomerTable } from '../pages/customer-table/customer-table';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full'},
@@ -34,7 +35,8 @@ export const routes: Routes = [
     path: '',
     component: UserMenuLayout,
     children: [
-      {path: 'user-menu', component: CustomerMenu}
+      {path: 'user-menu', component: CustomerMenu},
+      {path: 'user-table', component: CustomerTable}
     ]
   },
 ];

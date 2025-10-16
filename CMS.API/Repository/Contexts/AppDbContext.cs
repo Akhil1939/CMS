@@ -12,6 +12,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public virtual DbSet<MenuItem> MenuItems { get; set; }
     public virtual DbSet<Rating> Rattings { get; set; }
     public virtual DbSet<Table> Tables { get; set; }
+    public virtual DbSet<BookedTable> BookedTables { get; set; }
     #endregion
 
     #region Methods
@@ -48,6 +49,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         });
 
         modelBuilder.Entity<Table>(entity => {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.CreatedDate).HasDefaultValueSql("now()");
+        });
+
+        modelBuilder.Entity<BookedTable>(entity => {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.CreatedDate).HasDefaultValueSql("now()");
         });

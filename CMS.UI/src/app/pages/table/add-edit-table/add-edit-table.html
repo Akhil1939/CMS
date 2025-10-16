@@ -1,0 +1,60 @@
+<h2 mat-dialog-title class="ms-3">
+  {{data?.tableId ? 'Edit Table' : 'Add Table'}}
+</h2>
+<form [formGroup]="tableForm" (ngSubmit)="submit()">
+  <mat-dialog-content>
+    <div>
+      <mat-form-field appearance="outline" class="full-width w-100 mb-2">
+        <mat-label>{{tableFormLabel.TABLE_NAME}}</mat-label>
+        <input matInput formControlName="{{tableFormControl.TABLE_NAME}}" placeholder="Enter table name" type="text">
+        <mat-error *ngIf="tableForm.get(tableFormControl.TABLE_NAME)?.hasError('required')">
+          Table name is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width w-100 mb-2">
+        <mat-label>{{tableFormLabel.TABLE_CAPACITY}}</mat-label>
+        <input matInput formControlName="{{tableFormControl.TABLE_CAPACITY}}" placeholder="Enter capacity" type="number">
+        <mat-error *ngIf="tableForm.get(tableFormControl.TABLE_CAPACITY)?.hasError('required')">
+          Table capacity is required
+        </mat-error>
+        <mat-error *ngIf="tableForm.get(tableFormControl.TABLE_CAPACITY)?.hasError('min')">
+          Table capacity should be grated then 0
+        </mat-error>
+      </mat-form-field>
+
+      <mat-slide-toggle labelPosition="before" formControlName ="{{tableFormControl.IS_AVAILABLE}}" *ngIf="isEditMode">{{ tableFormLabel.IS_AVAILABLE }}</mat-slide-toggle>
+
+      <div class="mt-3">
+        <label class="fw-bold">{{ tableFormLabel.IMG_URL }}</label>
+        <div *ngIf="tableForm.get(tableFormControl.TABLE_IMAGE_URL)?.value && !previewUrl" class="mb-2">
+          <img
+            [src]="tableForm.get(tableFormControl.TABLE_IMAGE_URL)?.value"
+            alt="Table Item Image"
+            width="120"
+            height="120"
+            style="border-radius: 50%; object-fit: cover;"
+          />
+        </div>
+        <div *ngIf="previewUrl" class="mb-2">
+          <img
+            [src]="previewUrl"
+            alt="New Table Item Preview"
+            width="120"
+            height="120"
+            style="border-radius: 50%; object-fit: cover;"
+          />
+        </div>
+        <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+      </div>
+      <small class="text-muted">Allowed formats: JPG, PNG, GIF, WEBP.</small>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="tableForm.invalid || isSubmitting">
+      <span *ngIf="!isSubmitting">{{ data?.tableId ? 'Save' : 'Add' }}</span>
+      <mat-progress-spinner *ngIf="isSubmitting" diameter="20" mode="indeterminate"></mat-progress-spinner>
+    </button>
+  </mat-dialog-actions>
+</form>

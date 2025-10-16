@@ -6,7 +6,7 @@ const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_H
 const PROXY_CONFIG = [
   {
     context: [
-      "/api","/MenuItemImages","/CafeImages"
+      "/api","/MenuItemImages","/CafeImages","/TableImages"
     ],
     target,
     secure: false

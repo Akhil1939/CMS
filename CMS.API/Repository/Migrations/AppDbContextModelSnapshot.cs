@@ -22,6 +22,62 @@ namespace CMS.Repository.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("CMS.Repository.Entities.BookedTable", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateOnly>("BookingDate")
+                        .HasColumnType("date");
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("CustomerEmail")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasMaxLength(70)
+                        .HasColumnType("character varying(70)");
+
+                    b.Property<string>("CustomerPhoneNo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("ModifiedBy")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time without time zone");
+
+                    b.Property<int>("TableId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TableId");
+
+                    b.ToTable("BookedTables");
+                });
+
             modelBuilder.Entity("CMS.Repository.Entities.Menu", b =>
                 {
                     b.Property<int>("Id")
@@ -274,6 +330,9 @@ namespace CMS.Repository.Migrations
                     b.Property<int>("TableCapacity")
                         .HasColumnType("integer");
 
+                    b.Property<string>("TableImagePath")
+                        .HasColumnType("text");
+
                     b.Property<string>("TableName")
                         .IsRequired()
                         .HasMaxLength(70)
@@ -339,6 +398,17 @@ namespace CMS.Repository.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("CMS.Repository.Entities.BookedTable", b =>
+                {
+                    b.HasOne("CMS.Repository.Entities.Table", "Table")
+                        .WithMany("BookedTables")
+                        .HasForeignKey("TableId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Table");
                 });
 
             modelBuilder.Entity("CMS.Repository.Entities.Menu", b =>
@@ -427,6 +497,11 @@ namespace CMS.Repository.Migrations
             modelBuilder.Entity("CMS.Repository.Entities.Role", b =>
                 {
                     b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("CMS.Repository.Entities.Table", b =>
+                {
+                    b.Navigation("BookedTables");
                 });
 
             modelBuilder.Entity("CMS.Repository.Entities.User", b =>

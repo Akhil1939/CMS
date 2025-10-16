@@ -24,8 +24,6 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
       }
       return throwError(() => error);
     }),
-    finalize(() => {
-      setTimeout(() => loader.hide(), 1000);
-    })
+    finalize(() => loader.hide())
   );
 };

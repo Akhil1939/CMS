@@ -14,6 +14,8 @@ public sealed class Table: AuditableEntity<int>
     [Required]
     public int TableCapacity { get; set; }
     public bool IsAvailable { get; set; } = true;
+    public string? TableImagePath { get; set; }
     [ForeignKey("RestaurantId")]
     public Restaurant Restaurant { get; set; } = null!;
+    public ICollection<BookedTable> BookedTables { get; set; } = [];
 }

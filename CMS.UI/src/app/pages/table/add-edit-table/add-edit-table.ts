@@ -1,0 +1,120 @@
+import { HttpClient } from '@angular/common/http';
+import { Component, inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { ToastrService } from 'ngx-toastr';
+import { TABLE_FORM_CONTROL, TABLE_LABEL, TableFormInterface } from './models';
+import { RESTURANTCONST } from '../../../shared/constants/resturant-detail-constant';
+import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { ApiResponse } from '../../../shared/models/api-response.interface';
+
+@Component({
+  selector: 'app-add-edit-table',
+  imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatProgressSpinnerModule, MatInputModule, MatFormFieldModule, MatSlideToggleModule],
+  templateUrl: './add-edit-table.html',
+  styleUrl: './add-edit-table.css'
+})
+export class AddEditTable implements OnInit {
+  private fb = inject(FormBuilder);
+  private dialogRef = inject(MatDialogRef<AddEditTable>);
+  private http = inject(HttpClient);
+  public data = inject(MAT_DIALOG_DATA);
+  private toastrService = inject(ToastrService);
+  tableForm!: FormGroup;
+  tableFormControl = TABLE_FORM_CONTROL;
+  tableFormLabel = TABLE_LABEL;
+  isEditMode = false;
+  isSubmitting = false;
+  previewUrl: string | ArrayBuffer | null = null;
+  selectedFile: File | null = null;
+
+  ngOnInit(): void {
+    this.intitializeTableForm();
+    this.isEditMode = this.data?.tableId ? true : false;
+  }
+
+  private intitializeTableForm() {
+    this.tableForm = this.fb.group<TableFormInterface>({
+      restaurantId: this.fb.control(this.data?.restaurantId ?? RESTURANTCONST.RESTURANT_ID),
+      tableId: this.fb.control(this.data?.tableId ?? 0),
+      tableName: this.fb.control(this.data?.tableName ?? '', Validators.required),
+      tableCapacity: this.fb.control(this.data?.tableCapacity ?? 0, [Validators.required, Validators.min(1)]),
+      isAvailable: this.fb.control(this.data?.isAvailable ?? true),
+      tableImageUrl: this.fb.control(this.data?.tableImageUrl ?? null),
+      imgUrl: this.fb.control(null)
+    })
+  }
+
+  onFileSelected(event: Event) {
+    const fileInput = event.target as HTMLInputElement;
+    if (fileInput.files && fileInput.files.length > 0) {
+      const file = fileInput.files[0];
+
+      const validImageTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'image/webp'];
+      if (!validImageTypes.includes(file.type)) {
+        this.toastrService.error('Only image files (jpg, png, gif, webp) are allowed.');
+        fileInput.value = ''; // clear input
+        this.previewUrl = null;
+        this.selectedFile = null;
+        this.tableForm.patchValue({ imgUrl: null });
+        return;
+      }
+      this.selectedFile = file;
+
+      const reader = new FileReader();
+      reader.onload = () => (this.previewUrl = reader.result);
+      reader.readAsDataURL(this.selectedFile);
+
+      this.tableForm.patchValue({
+        imgUrl: this.selectedFile
+      });
+    }
+  }
+
+  submit() {
+    if (this.tableForm.invalid) return;
+
+    this.isSubmitting = true;
+
+    const request$ = this.isEditMode ? this.editTable() : this.addTable();
+
+    request$.subscribe({
+      next: (res) => {
+        this.isSubmitting = false;
+        res.success ? this.toastrService.success(res.message, 'Success') : null;
+        this.dialogRef.close(true);
+      },
+      error: (err) => {
+        this.isSubmitting = false;
+        this.toastrService.error(err.error?.message || 'Something went wrong');
+      }
+    })
+  }
+
+  private addTable = () => this.http.post<ApiResponse<any>>('api/table', this.getFormData());
+
+  private editTable = () => this.http.patch<ApiResponse<any>>('api/table', this.getFormData());
+
+  cancel = (): void => this.dialogRef.close(null);
+
+  private getFormData(): FormData {
+    const formData = new FormData();
+    Object.entries(this.tableForm.value).forEach(([key, value]) => {
+      if (value !== null && value !== undefined)
+      {
+        if (value instanceof File) {
+          formData.append(key, value, value.name);
+        }
+        else {
+          formData.append(key, value.toString());
+        }
+      }
+    });
+    return formData
+  }
+}

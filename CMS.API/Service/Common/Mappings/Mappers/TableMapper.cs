@@ -10,6 +10,7 @@ public partial class MapperlyMapper
     [MapProperty(nameof(Table.TableCapacity), nameof(TableDTO.TableCapacity))]
     [MapProperty(nameof(Table.IsAvailable), nameof(TableDTO.IsAvailable))]
     [MapProperty(nameof(Table.RestaurantId), nameof(TableDTO.RestaurantId))]
+    [MapProperty(nameof(Table.TableImagePath), nameof(TableDTO.TableImageUrl))]
     public static partial TableDTO MapTableToTableDTO(Table table);
 
     public static partial IEnumerable<TableDTO> MapTableToTableDTO(IEnumerable<Table> tables);

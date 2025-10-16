@@ -1,13 +1,13 @@
 import { Component, inject, NgZone, OnInit } from '@angular/core';
 import { LoaderService } from '../../shared/services/loader-service';
 import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-user-menu-layout',
-  imports: [RouterOutlet, CommonModule, MatProgressBarModule],
+  imports: [RouterOutlet, CommonModule, MatProgressBarModule, RouterLink],
   templateUrl: './user-menu-layout.html',
   styleUrl: './user-menu-layout.css'
 })

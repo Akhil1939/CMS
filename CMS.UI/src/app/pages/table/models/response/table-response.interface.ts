@@ -3,5 +3,6 @@ export interface TableResponseInterface {
   restaurantId: number,
   tableName: string,
   tableCapacity: number,
-  isAvailable: boolean
+  isAvailable: boolean,
+  tableImageUrl: string
 }

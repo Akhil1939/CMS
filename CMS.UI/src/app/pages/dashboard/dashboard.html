@@ -18,7 +18,6 @@
       </div>
     </div>
 
-    <!-- Example for other cards -->
     <div class="col-12 col-md-4">
       <div class="dashboard-card border-0 shadow-sm rounded-3 p-3 h-100 available-menu-items-bg">
         <div class="d-flex justify-content-between align-items-center">
@@ -28,6 +27,28 @@
           <div class="text-end">
             <div class="fw-semibold text-dark medium">Available Menu Items</div>
             <div class="fs-4 fw-bold text-dark">{{dashboardData?.availableMenuItems}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="dashboard-card border-0 shadow-sm rounded-3 p-3 h-100 table-card-bg">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="icon-wrapper bg-success text-white rounded-circle d-flex align-items-center justify-content-center">
+            <i class="bi bi-basket2 fs-3"></i>
+          </div>
+          <div class="text-end d-flex justify-content-center align-items-center">
+            <div class="d-flex flex-column justify-content-center align-items-start">
+              <div class="fw-semibold text-dark fs-4">
+                Total Tables -
+                <span class="fs-4 fw-bold text-dark">{{dashboardData?.availableMenuItems}}</span>
+              </div>
+              <div class="fw-semibold text-dark fs-4">
+                Available Tables -
+                <span class="fs-4 fw-bold text-dark">{{dashboardData?.availableMenuItems}}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
