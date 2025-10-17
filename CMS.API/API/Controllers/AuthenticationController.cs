@@ -8,13 +8,16 @@ namespace CMS.API.Controllers;
 
 public class AuthenticationController(IAuthenticationService authenticationService, IJwtService jwtService) : BaseController
 {
+    #region Register
     [HttpPost("register")]
     public async Task<IActionResult> Register([FromBody] RegistrationDTO dto, CancellationToken cancellationToken)
     {
         ApiResponse response = await authenticationService.RegisterAsync(dto, cancellationToken);
         return ResponseHandler(response);
-    }
+    }        
+    #endregion
 
+    #region Login
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginDTO dto, CancellationToken cancellationToken)
     {
@@ -27,8 +30,10 @@ public class AuthenticationController(IAuthenticationService authenticationServi
             SetCookie("RefreshToken", loginResponseDTO.RefreshToken, expirationTime);
         }
         return ResponseHandler(response);
-    }
+    }        
+    #endregion
 
+    #region RefreshToken
     [HttpGet("refresh-token")]
     public async Task<IActionResult> RefreshToken(CancellationToken cancellationToken)
     {
@@ -46,8 +51,10 @@ public class AuthenticationController(IAuthenticationService authenticationServi
             SetCookie("RefreshToken", loginResponseDTO.RefreshToken, expirationTime);
         }
         return ResponseHandler(response);
-    }
+    }        
+    #endregion
 
+    #region ValidateToken
     [HttpGet("validate-token")]
     public async Task<IActionResult> ValidateToken(CancellationToken cancellationToken)
     {
@@ -59,15 +66,18 @@ public class AuthenticationController(IAuthenticationService authenticationServi
             RemoveCookie("RefreshToken");
         }
         return ResponseHandler(response);
-    }
+    }        
+    #endregion
 
+    #region Logout
     [HttpGet("logout")]
     public IActionResult Logout()
     {
         RemoveCookie("AccessToken");
         RemoveCookie("RefreshToken");
         return Ok();
-    }
+    }        
+    #endregion
 
     private void SetCookie(string name, string value, DateTime expiryTime)
     {
@@ -89,4 +99,5 @@ public class AuthenticationController(IAuthenticationService authenticationServi
             SameSite = SameSiteMode.Strict
         });
     }
+
 }

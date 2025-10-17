@@ -6,11 +6,13 @@ import { CommonModule } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
-import { RESTURANTCONST } from '../../../shared/constants/resturant-detail-constant';
+// import { RESTURANTCONST } from '../../../shared/constants/resturant-detail-constant';
 import { HttpClient } from '@angular/common/http';
 import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { ToastrService } from 'ngx-toastr';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { RestaurantConfigInterface } from '../../../shared/models/restaurant-config.interface';
+import { RestaurantService } from '../../../shared/services/restaurant-service';
 
 @Component({
   selector: 'app-add-edit-menu',
@@ -24,19 +26,22 @@ export class AddEditMenu implements OnInit {
   private http = inject(HttpClient);
   public data = inject(MAT_DIALOG_DATA);
   private toastrService = inject(ToastrService);
+  private restaurantService = inject(RestaurantService);
   menuForm!: FormGroup;
   menuFormControl = MENU_FORM_CONTROL;
   menuLabel = MENU_LABLE;
   isSubmitting = false;
+  resturantInfo!: RestaurantConfigInterface;
 
   ngOnInit(): void {
     this.initializeMenuForm();
   }
 
   private initializeMenuForm() {
+    this.resturantInfo = this.restaurantService.getConfig();
     this.menuForm = this.fb.group<AddEditMenuFormInterface>({
       menuId: this.fb.control(this.data?.menuId ?? 0, this.data?.menuId ? Validators.required : null),
-      restaurantId: this.fb.control(this.data?.resturantId ?? RESTURANTCONST.RESTURANT_ID, Validators.required),
+      restaurantId: this.fb.control(this.data?.resturantId ?? this.resturantInfo.RESTAURANT_ID, Validators.required),
       menuName: this.fb.control(this.data?.menuName ?? '', Validators.required),
       description: this.fb.control(this.data?.description ?? '')
     });

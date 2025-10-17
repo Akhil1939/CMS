@@ -10,7 +10,7 @@
           class="table-card"
           *ngFor="let table of tableData"
           [ngClass]="{ 'available': table.isAvailable, 'unavailable': !table.isAvailable }"
-          (click)="table.isAvailable && tableClick(table.tableId, table.restaurantId, table.tableImageUrl)"
+          (click)="table.isAvailable && tableClick(table.tableId, table.tableName , table.restaurantId, table.tableImageUrl)"
         >
           <img [src]="table.tableImageUrl" alt="Table image" class="table-img" />
           <div class="table-info">

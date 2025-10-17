@@ -13,6 +13,7 @@ namespace CMS.Service.Implementations;
 
 public class AuthenticationService(IAuthenticationRepository repository, IJwtService jwtService, IHttpContextAccessor httpaccessor) : GenericService<User, RegistrationDTO>(repository), IAuthenticationService
 {
+    #region RegisterAsync
     public async Task<ApiResponse> RegisterAsync(RegistrationDTO dto, CancellationToken cancellationToken)
     {
         IEnumerable<User> users = await GetAllAsync(new Filters<User>()
@@ -29,8 +30,10 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
         user.PasswordHash = hashPassword;
         await AddAsync(user, false, cancellationToken);
         return new ApiResponse { Message = "User registered successfully", Success = true, StatusCode = (int)HttpStatusCode.OK };
-    }
+    }        
+    #endregion
 
+    #region LoginAsync
     public async Task<ApiResponse> LoginAsync(LoginDTO dto, CancellationToken cancellationToken)
     {
         // string email = dto.Email.ToLower();
@@ -61,8 +64,10 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
                 ResturantId = user.RestaurantId, ResturantName = user.Restaurant!.Name, ResturantLogo = logoUrl  
             }
         };
-    }
+    }        
+    #endregion
 
+    #region RefreshTokenAsync
     public async Task<ApiResponse> RefreshTokenAsync(RefreshTokenDTO dto, CancellationToken cancellationToken)
     {
         if (String.IsNullOrEmpty(dto.RefreshToken))
@@ -97,8 +102,10 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
             return new ApiResponse { Message = "No user found", Success = false, StatusCode = (int)HttpStatusCode.Unauthorized };
         }
         return new ApiResponse { Message = "Invalid refresh token", Success = false, StatusCode = (int)HttpStatusCode.Unauthorized };
-    }
+    }        
+    #endregion
 
+    #region ValidateToken
     public async Task<ApiResponse> ValidateToken(ValidateAccessTokenDTO dto, CancellationToken cancellationToken)
     {
         string rememberMeValue = dto.RefreshToken != null ? jwtService.GetClaimValue(dto.RefreshToken!, "RememberMe") : "";
@@ -123,5 +130,6 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
                 IsValid = isValid, IsExpired = isExpired, IsRememberMe = isRememberMe,
                 ResturantId = user.RestaurantId, ResturantName = user.Restaurant!.Name, ResturantLogo = logoUrl  
             }};
-    }
+    }        
+    #endregion
 }

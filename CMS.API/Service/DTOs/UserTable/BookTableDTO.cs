@@ -13,5 +13,11 @@ public sealed class BookTableDTO
     public string CustomerPhoneNo { get; set; } = string.Empty;
     public string? CustomerEmail { get; set; }
     [Required]
+    public TimeOnly StartTime { get; set; }
+    [Required]
+    public TimeOnly EndTime { get; set; }
+    [Required]
+    public DateOnly Bookingdate { get; set; }
+    [Required]
     public int TableId { get; set; }
 }

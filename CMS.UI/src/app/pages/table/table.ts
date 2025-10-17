@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Component, inject, OnInit, resource } from '@angular/core';
 import { TABLE_COLUMN, TableResponseInterface } from './models';
 import { ApiResponse } from '../../shared/models/api-response.interface';
-import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
+// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { GenericTable } from '../../shared/components/generic-table/generic-table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -15,6 +15,8 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
+import { RestaurantService } from '../../shared/services/restaurant-service';
 
 @Component({
   selector: 'app-table',
@@ -25,6 +27,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 export class Table implements OnInit {
   private http = inject(HttpClient);
   private dailog = inject(MatDialog);
+  private restaurantService = inject(RestaurantService);
   searchControl = new FormControl('');
   tableData!: TableResponseInterface[];
   totalRecords!: number;
@@ -34,6 +37,7 @@ export class Table implements OnInit {
   tableName = '';
   sort = 'default';
   sortDirection = 'asc';
+  restaurantInfo!: RestaurantConfigInterface;
 
   ngOnInit(): void {
     this.getData();
@@ -47,8 +51,9 @@ export class Table implements OnInit {
   }
 
   private getData() {
+    this.restaurantInfo = this.restaurantService.getConfig();
     let params = new HttpParams()
-      .set('restaurantId', RESTURANTCONST.RESTURANT_ID)
+      .set('restaurantId', this.restaurantInfo.RESTAURANT_ID)
       .set('PageNumber', this.pageNumber)
       .set('PageSize', this.pageSize)
       .set('OrderBy', this.sort)

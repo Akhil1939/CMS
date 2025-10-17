@@ -1,11 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, NgZone, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
+// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { LoaderService } from '../../shared/services/loader-service';
 import { CommonModule } from '@angular/common';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { LogoutService } from '../../shared/services/logout-service';
+import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
+import { RestaurantService } from '../../shared/services/restaurant-service';
 
 @Component({
   selector: 'app-main-layout',
@@ -19,7 +21,8 @@ export class MainLayout implements OnInit {
   private loaderService = inject(LoaderService);
   private ngZone = inject(NgZone);
   private logoutService = inject(LogoutService);
-  restaurantInfo = RESTURANTCONST;
+  private resturantService = inject(RestaurantService);
+  restaurantInfo!: RestaurantConfigInterface;
   loading = false;
 
   ngOnInit(): void {
@@ -30,6 +33,8 @@ export class MainLayout implements OnInit {
         });
       });
     });
+
+    this.restaurantInfo = this.resturantService.getConfig();
   }
 
   logout() {

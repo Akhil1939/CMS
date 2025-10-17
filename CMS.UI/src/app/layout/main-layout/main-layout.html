@@ -3,7 +3,7 @@
     <!-- Brand/Logo -->
     <a class="navbar-brand fw-bold">
       <i class="bi bi-app-indicator me-2"></i>
-      {{restaurantInfo.RESTURANT_NAME || "MyCafe"}}
+      {{restaurantInfo.RESTAURANT_NAME || 'My Cafe'}}
     </a>
 
     <!-- Mobile toggle button -->
@@ -39,7 +39,7 @@
       <ul class="navbar-nav">
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <img [src]="restaurantInfo.RESTURANT_LOGO_URL" class="me-1" style="height: 40px; width: 40px; border-radius: 50%;">
+            <img [src]="restaurantInfo.RESTAURANT_LOGO_URL" class="me-1" style="height: 40px; width: 40px; border-radius: 50%;">
              Profile
           </a>
           <ul class="dropdown-menu dropdown-menu-end">

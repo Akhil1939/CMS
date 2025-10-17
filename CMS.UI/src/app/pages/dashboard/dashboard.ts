@@ -1,11 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 import { ApiResponse } from '../../shared/models/api-response.interface';
-import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
+// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { DashboardResponseInterface } from './models';
 import { CommonModule } from '@angular/common';
 import { NgChartsModule } from 'ng2-charts';
 import { ChartConfiguration, ChartOptions } from 'chart.js';
+import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
+import { RestaurantService } from '../../shared/services/restaurant-service';
 
 @Component({
   selector: 'app-dashboard',
@@ -15,7 +17,9 @@ import { ChartConfiguration, ChartOptions } from 'chart.js';
 })
 export class Dashboard implements OnInit {
   private http = inject(HttpClient);
+  private restaurantService = inject(RestaurantService);
   dashboardData?: DashboardResponseInterface;
+  resturantInfo!: RestaurantConfigInterface;
 
   public barChartOptions: ChartOptions<'bar'> = {
     responsive: true,
@@ -47,7 +51,8 @@ export class Dashboard implements OnInit {
   }
 
   private GetDashboardData() {
-    this.http.get<ApiResponse<DashboardResponseInterface>>(`/api/dashboard?restaurantId=${RESTURANTCONST.RESTURANT_ID}`).subscribe({
+    this.resturantInfo = this.restaurantService.getConfig();
+    this.http.get<ApiResponse<DashboardResponseInterface>>(`/api/dashboard?restaurantId=${this.resturantInfo.RESTAURANT_ID}`).subscribe({
       next: (res) => {
         this.dashboardData = res.data
         this.loadChart();

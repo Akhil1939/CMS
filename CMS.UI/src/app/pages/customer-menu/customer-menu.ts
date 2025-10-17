@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
-import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
+// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { MenuInterface, MenuItemInterface } from './models';
 import { ApiResponse } from '../../shared/models/api-response.interface';
 import { CommonModule } from '@angular/common';
@@ -17,6 +17,8 @@ import { AddRating } from './add-rating/add-rating';
 import { NgxStarsModule } from 'ngx-stars';
 import { ViewMenu } from './view-menu/view-menu';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
+import { RestaurantService } from '../../shared/services/restaurant-service';
 
 @Component({
   selector: 'app-customer-menu',
@@ -28,7 +30,8 @@ export class CustomerMenu implements OnInit {
   private http = inject(HttpClient);
   private toastrService = inject(ToastrService);
   private dailog = inject(MatDialog);
-  restaurantInfo = RESTURANTCONST;
+  private restaurantService = inject(RestaurantService);
+  restaurantInfo!: RestaurantConfigInterface;
   menuData!: MenuInterface[];
 
   ngOnInit(): void {
@@ -36,7 +39,7 @@ export class CustomerMenu implements OnInit {
   }
 
   private getMenuData(){
-    this.http.get<ApiResponse<MenuInterface[]>>(`/api/usermenu?restaurantId=${this.restaurantInfo.RESTURANT_ID}`).subscribe({
+    this.http.get<ApiResponse<MenuInterface[]>>(`/api/usermenu?restaurantId=${this.restaurantInfo.RESTAURANT_ID}`).subscribe({
       next: (res) => this.menuData = [...res.data],
       error: (err) => this.toastrService.error('Error fetching data')
     });

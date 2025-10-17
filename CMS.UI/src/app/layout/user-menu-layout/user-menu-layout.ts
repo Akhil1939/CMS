@@ -1,9 +1,11 @@
 import { Component, inject, NgZone, OnInit } from '@angular/core';
 import { LoaderService } from '../../shared/services/loader-service';
-import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
+// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
+import { RestaurantService } from '../../shared/services/restaurant-service';
 
 @Component({
   selector: 'app-user-menu-layout',
@@ -14,7 +16,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 export class UserMenuLayout implements OnInit {
   private loaderService = inject(LoaderService);
   private ngZone = inject(NgZone);
-  restaurantInfo = RESTURANTCONST;
+  private restaurantService = inject(RestaurantService);
+  restaurantInfo!: RestaurantConfigInterface;
   loading = false;
 
   ngOnInit(): void {
@@ -25,5 +28,6 @@ export class UserMenuLayout implements OnInit {
         });
       });
     });
+    this.restaurantInfo = this.restaurantService.getConfig();
   }
 }

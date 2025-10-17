@@ -13,6 +13,7 @@ namespace CMS.Service.Implementations;
 
 public class TableService(ITableRepository tableRepository): GenericService<Table, TableDTO>(tableRepository), ITableService 
 {
+    #region GetTableAsync
     public async Task<ApiResponse> GetTableAsync(int restaurantId, TableSearchDTO dto, CancellationToken cancellationToken)
     {
         Filters<Table> filters = new() 
@@ -63,7 +64,9 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
             Data = new { tables = tableList, count }
         };
     }
+    #endregion
 
+    #region GetOrderByExpression
     private static Expression<Func<Table, object>> GetOrderByExpression(string orderBy)
     {
         return orderBy.ToLower() switch
@@ -72,16 +75,20 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
             "tableCapacity" => x => x.TableCapacity,
             _ => x => x.Id
         };
-    }
+    }        
+    #endregion
 
+    #region GenerateImageUrl
     private static string GenerateImageUrl(string? imageFileName)
     {
         if (string.IsNullOrEmpty(imageFileName))
             return $"/TableImages/default-table.jfif";
 
         return $"/TableImages/{imageFileName}";
-    }
+    }        
+    #endregion
 
+    #region AddTableAsync
     public async Task<ApiResponse> AddTableAsync(TableDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.RestaurantId == dto.RestaurantId && !x.IsDeleted && x.TableName.ToLower().Equals(dto.TableName.ToLower()), cancellationToken);
@@ -114,7 +121,9 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
             StatusCode = (int)HttpStatusCode.OK
         };
     }
+    #endregion
 
+    #region EditTableAsync
     public async Task<ApiResponse> EditTableAsync(TableDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(
@@ -149,8 +158,10 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
             Message = "Table updated successfully",
             StatusCode = (int)HttpStatusCode.OK
         };
-    }
+    }        
+    #endregion
 
+    #region DeleteTableAsync
     public async Task<ApiResponse> DeleteTableAsync(int tableId, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.Id == tableId && !x.IsDeleted && x.IsAvailable, cancellationToken);
@@ -168,8 +179,10 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
             Message = "Table deleted successfully",
             StatusCode = (int)HttpStatusCode.OK
         };
-    }
+    }        
+    #endregion
 
+    #region GetAllTableAsync
     public async Task<ApiResponse> GetAllTableAsync(int restaurantId, CancellationToken cancellationToken)
     {
         Filters<Table> filters = new() 
@@ -194,13 +207,17 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
             StatusCode = (int)HttpStatusCode.OK,
             Data = new { tables = tableList, count }
         };
-    }
+    }        
+    #endregion
 
+    #region CheckTableIsAvailable
     public async Task<bool> CheckTableIsAvailable(int restaurantId, int tableId, CancellationToken cancellationToken)
     {
         return await AnyAsync(x => x.Id == tableId && x.RestaurantId == restaurantId && x.IsAvailable && !x.IsDeleted, cancellationToken);
-    }
+    }   
+    #endregion
 
+    #region UpdateTableAvailability
     public async Task UpdateTableAvailability(int tableId, CancellationToken cancellationToken)
     {
         Table? table = await GetFirstOrDefaultAsync(tableId, cancellationToken);
@@ -210,6 +227,6 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
             table.ModifiedDate = DateTime.UtcNow;
             await UpdateAsync(table, false, cancellationToken);
         }
-    }
-    
+    }    
+    #endregion
 }

@@ -12,6 +12,7 @@ namespace CMS.Service.Implementations;
 
 public class UserMenuService(IMenuRepository repository, IHttpContextAccessor httpContextAccessor) : GenericService<Menu, MenuItemListDTO>(repository), IUserMenuService
 {
+    #region GetMenuAsync
     public async Task<ApiResponse> GetMenuAsync(CancellationToken cancellationToken, int restaurantId = 1)
     {
         (long count, IEnumerable<Menu> menus) = await GetAllAsyncWithCount(
@@ -73,7 +74,8 @@ public class UserMenuService(IMenuRepository repository, IHttpContextAccessor ht
             Message = "Menu fetched successfully",
             Data = menuItemLists
         };
-    }
+    }        
+    #endregion
 
     private static string GenerateImageUrl(string? imageFileName, IHttpContextAccessor httpContext)
     {

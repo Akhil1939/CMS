@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using CMS.Common.Models;
 using CMS.Repository.Criteria;
@@ -12,6 +13,7 @@ namespace CMS.Service.Implementations;
 
 public class MenuItemService(IMenuItemRepository repository) : GenericService<MenuItem, MenuItemDTO>(repository), IMenuItemService
 {
+    #region AddMenuItemAsync
     public async Task<ApiResponse> AddMenuItemAsync(MenuItemDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => !x.IsDeleted && x.Name.ToLower().Equals(dto.MenuName.ToLower()), cancellationToken);
@@ -46,8 +48,10 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
             StatusCode = (int)HttpStatusCode.OK,
             Message = "Menu item added succesfully"
         };
-    }
+    }        
+    #endregion
 
+    #region DeleteMenuItemsByMenuId
     public async Task DeleteMenuItemsByMenuId(int menuId, CancellationToken cancellationToken)
     {
         await RemoveRangeAsync(
@@ -57,7 +61,10 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
             },
             cancellationToken
         );
-    }
+    }   
+    #endregion
+
+    #region EditMenuItemAsync
     public async Task<ApiResponse> EditMenuItemAsync(MenuItemDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => !x.IsDeleted && x.Name.ToLower().Equals(dto.MenuName.ToLower()) && x.Id != dto.MenuItemId, cancellationToken);
@@ -93,8 +100,10 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
             StatusCode = (int)HttpStatusCode.OK,
             Message = "Menu item edited succesfully"
         };
-    }
+    } 
+    #endregion
 
+    #region DeleteMenuItemAsync
     public async Task<ApiResponse> DeleteMenuItemAsync(int menuItemId, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.Id == menuItemId, cancellationToken);
@@ -114,22 +123,28 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
             StatusCode = (int)HttpStatusCode.OK,
             Message = "Menu item deleted succesfully"
         };
-    }
-    
+    }    
+    #endregion
+
+    #region GetTotalMenuItem
     public async Task<long> GetTotalMenuItem(int restaurantId, CancellationToken cancellationToken)
     {
         return await GetCountAsync(new Filters<MenuItem>() {
             Filter = x => !x.IsDeleted && x.Menu.RestaurantId == restaurantId
         }, cancellationToken);
-    }
+    }   
+    #endregion
 
+    #region GetAvailableMenuItem
     public async Task<long> GetAvailableMenuItem(int restaurantId, CancellationToken cancellationToken)
     {
         return await GetCountAsync(new Filters<MenuItem>() {
             Filter = x => !x.IsDeleted && x.IsActive && x.Menu.RestaurantId == restaurantId
         }, cancellationToken);
-    }
+    }   
+    #endregion
 
+    #region GetTopRatedMenuItems
     public async Task<List<TopRatedMenuItemDTO>> GetTopRatedMenuItems(int restaurantId, int count, CancellationToken cancellationToken)
     {
         IEnumerable<MenuItem> menuItems = await GetAllAsync(new Filters<MenuItem>()
@@ -154,6 +169,7 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
         }).ToList();
 
         return topRatedMenus;
-    }
+    }        
+    #endregion
 
 }

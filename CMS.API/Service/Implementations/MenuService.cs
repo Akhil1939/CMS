@@ -14,6 +14,7 @@ namespace CMS.Service.Implementations;
 
 public class MenuService(IMenuRepository repository, IJwtService jwtService, IMenuItemService menuItemService, IHttpContextAccessor httpContextAccessor) : GenericService<Menu, MenuItemListDTO>(repository), IMenuService
 {
+    #region GetMenuAsync
     public async Task<ApiResponse> GetMenuAsync(string token, CancellationToken cancellationToken)
     {
         int userId = Int32.Parse(jwtService.GetClaimValue(token, "UserID"));
@@ -52,8 +53,10 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             Message = "Menu fetched successfully",
             Data = menuItemLists
         };
-    }
+    }        
+    #endregion
 
+    #region AddMenuAsync
     public async Task<ApiResponse> AddMenuAsync(MenuItemListDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.Title.ToLower().Equals(dto.MenuName.ToLower()) && !x.IsDeleted, cancellationToken);
@@ -75,8 +78,10 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             StatusCode = (int)HttpStatusCode.OK,
             Message = "Menu added successfully"
         };
-    }
+    }   
+    #endregion
 
+    #region EditMenuAsync
     public async Task<ApiResponse> EditMenuAsync(MenuItemListDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.Title.ToLower().Equals(dto.MenuName.ToLower()) && !x.IsDeleted && x.Id != dto.MenuId, cancellationToken);
@@ -99,8 +104,10 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             StatusCode = (int)HttpStatusCode.OK,
             Message = "Menu edited successfully"
         };
-    }
+    }        
+    #endregion
 
+    #region ChangeMenuActive
     public async Task<ApiResponse> ChangeMenuActive(int menuId, CancellationToken cancellationToken)
     {
         Menu? menu = await GetFirstOrDefaultAsync(menuId, cancellationToken);
@@ -121,8 +128,10 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             StatusCode = (int)HttpStatusCode.BadRequest,
             Message = "Menu with this id does'nt exists"
         };
-    }
+    }        
+    #endregion
 
+    #region DeleteMenuAsync
     public async Task<ApiResponse> DeleteMenuAsync(int menuId, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.Id == menuId, cancellationToken);
@@ -143,8 +152,10 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             StatusCode = (int)HttpStatusCode.OK,
             Message = "Menu deleted successfully"
         };
-    }
+    }        
+    #endregion
 
+    #region GetAllMenuAsync
     public async Task<ApiResponse> GetAllMenuAsync(string token, CancellationToken cancellationToken)
     {
         int userId = Int32.Parse(jwtService.GetClaimValue(token, "UserID"));
@@ -169,7 +180,8 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             Message = "Menu fetched successfully",
             Data = menuList
         };
-    }
+    }        
+    #endregion
 
     private static string GenerateImageUrl(string? imageFileName, IHttpContextAccessor httpContext)
     {

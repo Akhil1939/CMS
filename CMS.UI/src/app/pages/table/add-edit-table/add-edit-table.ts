@@ -4,7 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { TABLE_FORM_CONTROL, TABLE_LABEL, TableFormInterface } from './models';
-import { RESTURANTCONST } from '../../../shared/constants/resturant-detail-constant';
+// import { RESTURANTCONST } from '../../../shared/constants/resturant-detail-constant';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -12,6 +12,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { ApiResponse } from '../../../shared/models/api-response.interface';
+import { RestaurantConfigInterface } from '../../../shared/models/restaurant-config.interface';
+import { RestaurantService } from '../../../shared/services/restaurant-service';
 
 @Component({
   selector: 'app-add-edit-table',
@@ -25,6 +27,7 @@ export class AddEditTable implements OnInit {
   private http = inject(HttpClient);
   public data = inject(MAT_DIALOG_DATA);
   private toastrService = inject(ToastrService);
+  private restaurantService = inject(RestaurantService);
   tableForm!: FormGroup;
   tableFormControl = TABLE_FORM_CONTROL;
   tableFormLabel = TABLE_LABEL;
@@ -32,6 +35,7 @@ export class AddEditTable implements OnInit {
   isSubmitting = false;
   previewUrl: string | ArrayBuffer | null = null;
   selectedFile: File | null = null;
+  restaurantInfo!: RestaurantConfigInterface;
 
   ngOnInit(): void {
     this.intitializeTableForm();
@@ -39,8 +43,9 @@ export class AddEditTable implements OnInit {
   }
 
   private intitializeTableForm() {
+    this.restaurantInfo = this.restaurantService.getConfig();
     this.tableForm = this.fb.group<TableFormInterface>({
-      restaurantId: this.fb.control(this.data?.restaurantId ?? RESTURANTCONST.RESTURANT_ID),
+      restaurantId: this.fb.control(this.data?.restaurantId ?? this.restaurantInfo.RESTAURANT_ID),
       tableId: this.fb.control(this.data?.tableId ?? 0),
       tableName: this.fb.control(this.data?.tableName ?? '', Validators.required),
       tableCapacity: this.fb.control(this.data?.tableCapacity ?? 0, [Validators.required, Validators.min(1)]),

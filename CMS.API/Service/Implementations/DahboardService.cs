@@ -8,6 +8,7 @@ namespace CMS.Service.Implementations;
 
 public class DahboardService(IDashboardRepository repository, IMenuItemService menuItemService): GenericService<Menu, DashboardDTO>(repository), IDashboardService
 {
+    #region GetDashboardData
     public async Task<ApiResponse> GetDashboardData(int restaurantId, CancellationToken cancellationToken)
     {
         DashboardDTO dashboardData = new (){
@@ -22,5 +23,6 @@ public class DahboardService(IDashboardRepository repository, IMenuItemService m
             StatusCode = 200,
             Data = dashboardData
         };
-    }
+    }   
+    #endregion
 }
