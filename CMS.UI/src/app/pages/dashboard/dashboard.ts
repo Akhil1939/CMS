@@ -1,0 +1,78 @@
+import { HttpClient } from '@angular/common/http';
+import { Component, inject, OnInit } from '@angular/core';
+import { ApiResponse } from '../../shared/models/api-response.interface';
+// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
+import { DashboardResponseInterface } from './models';
+import { CommonModule } from '@angular/common';
+import { NgChartsModule } from 'ng2-charts';
+import { ChartConfiguration, ChartOptions } from 'chart.js';
+import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
+import { RestaurantService } from '../../shared/services/restaurant-service';
+
+@Component({
+  selector: 'app-dashboard',
+  imports: [CommonModule, NgChartsModule],
+  templateUrl: './dashboard.html',
+  styleUrl: './dashboard.css'
+})
+export class Dashboard implements OnInit {
+  private http = inject(HttpClient);
+  private restaurantService = inject(RestaurantService);
+  dashboardData?: DashboardResponseInterface;
+  resturantInfo!: RestaurantConfigInterface;
+
+  public barChartOptions: ChartOptions<'bar'> = {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      title: { display: true, text: 'Top Rated Menu Items' }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        title: { display: true, text: 'Average Rating' }
+      }
+    }
+  };
+
+  public barChartData: ChartConfiguration<'bar'>['data'] = {
+    labels: [],
+    datasets: [
+      {
+        data: [],
+        backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545', '#6f42c1'],
+        borderRadius: 6
+      }
+    ]
+  };
+
+  ngOnInit(): void {
+    this.GetDashboardData();
+  }
+
+  private GetDashboardData() {
+    this.resturantInfo = this.restaurantService.getConfig();
+    this.http.get<ApiResponse<DashboardResponseInterface>>(`/api/dashboard?restaurantId=${this.resturantInfo.RESTAURANT_ID}`).subscribe({
+      next: (res) => {
+        this.dashboardData = res.data
+        this.loadChart();
+      },
+      error: (err) => console.error("Error fetching dashboard data - ", err)
+    })
+  }
+
+  private loadChart() {
+    if (!this.dashboardData?.topRatedMenuItems) return;
+
+    this.barChartData = {
+      labels: this.dashboardData.topRatedMenuItems.map(x => x.name),
+      datasets: [
+        {
+          data: this.dashboardData.topRatedMenuItems.map(x => x.averageRating),
+          backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545', '#6f42c1'],
+          borderRadius: 6
+        }
+      ]
+    };
+  }
+}

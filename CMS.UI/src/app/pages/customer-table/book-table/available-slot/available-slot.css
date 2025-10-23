@@ -1,0 +1,122 @@
+.dialog-content {
+  min-width: 400px;
+  padding: 16px 0;
+}
+
+.booked-slots-section {
+  margin-bottom: 24px;
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #dc3545;
+}
+
+.booked-slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.booked-slot-item {
+  padding: 8px 12px;
+  background-color: white;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+}
+
+.no-bookings {
+  color: #28a745;
+  text-align: center;
+  font-style: italic;
+}
+
+.time-input-section {
+  margin-bottom: 10px;
+}
+
+.time-inputs {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.time-field {
+  flex: 1;
+}
+
+.validation-error {
+  margin-top: 3px;
+  padding: 8px 12px;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  color: #721c24;
+}
+
+.validation-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  padding: 8px 12px;
+  background-color: #d1edff;
+  border: 1px solid #bee5eb;
+  border-radius: 4px;
+  color: #0c5460;
+}
+
+.validation-success mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.buffer-note {
+  margin-top: 3px;
+  padding: 8px 12px;
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  color: #856404;
+}
+
+.suggested-times {
+  margin-top: 10px;
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.suggestion-btn {
+  font-size: 12px;
+  background-color: #e8f5e8;
+  border-color: #28a745;
+}
+
+.suggestion-btn:hover {
+  background-color: #d4edda;
+}
+
+.suggestion-btn.selected {
+  background-color: #28a745;
+  color: white;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .dialog-content {
+    min-width: auto;
+  }
+
+  .time-inputs {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

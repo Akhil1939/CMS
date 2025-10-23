@@ -1,0 +1,39 @@
+<div class="px-3 menu-background">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="heading">Menu</h1>
+  </div>
+
+  <div class="px-1">
+    @if (menuData) {
+      @for (menu of menuData; track $index) {
+        <div class="menu-section mb-4 p-2 rounded shadow-sm">
+          <div class="menu-header d-flex justify-content-between align-items-center mb-2">
+            <h3 class="menu-title">{{ menu.menuName }}</h3>
+            <small class="text-muted">{{ menu.description }}</small>
+          </div>
+
+          <table class="table table-borderless align-middle mb-0 table-responsive">
+            <thead>
+              <tr class="border-bottom">
+                <th style="width: 200px;">Name</th>
+                <th style="width: 100px;">Price</th>
+                <th style="width: 100px;" class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (menuItem of menu.menuItems; track $index) {
+                <tr class="menu-item-row">
+                  <td class="fw-medium">{{ menuItem.menuName }}</td>
+                  <td class="fw-medium">₹{{ menuItem.price | number:'1.0-2' }}</td>
+                  <td class="text-center">
+                    <i class="bi bi-info-circle cusor-pointer" (click)="openRatingDailog(menuItem)"></i>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </div>
+</div>
