@@ -18,4 +18,5 @@ public sealed class Table: AuditableEntity<int>
     [ForeignKey("RestaurantId")]
     public Restaurant Restaurant { get; set; } = null!;
     public ICollection<BookedTable> BookedTables { get; set; } = [];
+    public ICollection<Order> Orders { get; set; } = [];
 }

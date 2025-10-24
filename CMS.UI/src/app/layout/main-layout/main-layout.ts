@@ -1,13 +1,15 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, NgZone, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { LoaderService } from '../../shared/services/loader-service';
 import { CommonModule } from '@angular/common';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { LogoutService } from '../../shared/services/logout-service';
 import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
 import { RestaurantService } from '../../shared/services/restaurant-service';
+import { MatDialog } from '@angular/material/dialog';
+import { openDailog } from '../../shared/utils/dailog-helper';
+import { MyProfile } from './my-profile/my-profile';
 
 @Component({
   selector: 'app-main-layout',
@@ -22,6 +24,7 @@ export class MainLayout implements OnInit {
   private ngZone = inject(NgZone);
   private logoutService = inject(LogoutService);
   private resturantService = inject(RestaurantService);
+  private dailog = inject(MatDialog);
   restaurantInfo!: RestaurantConfigInterface;
   loading = false;
 
@@ -41,5 +44,9 @@ export class MainLayout implements OnInit {
     this.http.get('/api/authentication/logout').subscribe({
       next: () => this.logoutService.logout()
     })
+  }
+
+  openMyProfileDailog = () => {
+    openDailog(this.dailog, MyProfile, '500px', {}).subscribe();
   }
 }

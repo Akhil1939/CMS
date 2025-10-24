@@ -3,7 +3,6 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TableResponseInterface } from './models';
 import { ApiResponse } from '../../shared/models/api-response.interface';
-// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { openDailog } from '../../shared/utils/dailog-helper';
 import { MatDialog } from '@angular/material/dialog';
 import { BookTable } from './book-table/book-table';

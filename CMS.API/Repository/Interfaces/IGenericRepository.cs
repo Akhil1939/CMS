@@ -12,6 +12,9 @@ public interface IGenericRepository<T> where T : class
     Task AddRangeAsync(IEnumerable<T> models,
         CancellationToken cancellationToken = default);
 
+    Task<T> AddAsyncWithId(T entity, 
+        CancellationToken cancellationToken = default);
+
     #endregion
 
     #region Get

@@ -17,6 +17,9 @@ public interface IGenericService<TEntity, TDto> where TEntity : class where TDto
     Task AddRangeAsync(IEnumerable<TEntity> models, bool scopeTransaction = false,
         CancellationToken cancellationToken = default);
 
+    Task<TEntity> AddAsyncWithId(TEntity entity, bool scopeTransaction = false,
+        CancellationToken cancellationToken = default);
+
     #endregion
 
     #region Get

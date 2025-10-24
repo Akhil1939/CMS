@@ -1,9 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Component, inject, OnInit, resource } from '@angular/core';
-import { TABLE_COLUMN, TableResponseInterface } from './models';
+import { OrderInterface, TABLE_COLUMN, TableResponseInterface } from './models';
 import { ApiResponse } from '../../shared/models/api-response.interface';
-// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { GenericTable } from '../../shared/components/generic-table/generic-table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,10 +16,12 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
 import { RestaurantService } from '../../shared/services/restaurant-service';
+import { QRCodeComponent } from 'angularx-qrcode';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-table',
-  imports: [CommonModule, GenericTable, MatIconModule, MatButtonModule, FormsModule, MatInputModule, MatIconModule, MatFormFieldModule, ReactiveFormsModule],
+  imports: [CommonModule, GenericTable, MatIconModule, MatButtonModule, FormsModule, MatInputModule, MatIconModule, MatFormFieldModule, ReactiveFormsModule, QRCodeComponent, MatTooltipModule],
   templateUrl: './table.html',
   styleUrl: './table.css'
 })
@@ -38,6 +39,7 @@ export class Table implements OnInit {
   sort = 'default';
   sortDirection = 'asc';
   restaurantInfo!: RestaurantConfigInterface;
+  orderDetail!: OrderInterface;
 
   ngOnInit(): void {
     this.getData();
@@ -92,4 +94,36 @@ export class Table implements OnInit {
 
   openAddEditTableDailog = (table?: TableResponseInterface) =>
     openDailog(this.dailog, AddEditTable, '500px', table ? {...table} : {}).subscribe(result => result ? this.getData() : null);
+
+  generateTableQRCode(table: TableResponseInterface): string {
+    const baseUrl = window.location.origin;
+    return `${baseUrl}/user-menu?tableId=${table.tableId}&tableName=${encodeURIComponent(table.tableName)}&restaurantId=${this.restaurantInfo.RESTAURANT_ID}`;
+  }
+
+  downloadQRCode(table: TableResponseInterface) {
+    setTimeout(() => {
+      const qrElement = document.querySelector(`qrcode[qrid="table-${table.tableId}"]`);
+      if (qrElement) {
+        const img = qrElement.querySelector('img') as HTMLImageElement;
+        if(img){
+          const link = document.createElement('a');
+          link.download = `QR_Table_${table.tableName}.png`;
+          link.href = img.src;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+      }
+    }, 100);
+  }
+
+  getTableOrder(tableId: number){
+    this.http.get<ApiResponse<OrderInterface>>(`/api/order/order-by-table?tableId=${tableId}`).subscribe({
+      next: (res) => {
+        console.log("Order response - ",res)
+        this.orderDetail = res.data;
+      },
+      error: (err) => {}
+    })
+  }
 }

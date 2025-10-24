@@ -26,10 +26,23 @@
 </div>
 
 <ng-template #actionBtns let-row>
-  <button matMiniFab aria-label="Example icon button with a menu icon" class="me-3" (click)="openAddEditTableDailog(row)">
+  <button matMiniFab aria-label="Example icon button with a menu icon" class="me-3" (click)="openAddEditTableDailog(row)" [matTooltip]="'Edit Table'">
     <mat-icon>edit</mat-icon>
   </button>
-  <button matMiniFab aria-label="Example icon button with a menu icon" class="me-3">
+  <button matMiniFab aria-label="Example icon button with a menu icon" class="me-3" [matTooltip]="'Delete Table'">
     <mat-icon>delete</mat-icon>
   </button>
+  <button matMiniFab aria-label="Example icon button with a menu icon" (click)="downloadQRCode(row)" class="me-3" [matTooltip]="'Download QR'">
+    <mat-icon>download</mat-icon>
+  </button>
+  <button matMiniFab aria-label="Example icon button with a menu icon" (click)="getTableOrder(row.tableId)" [matTooltip]="'View Order'">
+    <mat-icon>remove_red_eye</mat-icon>
+  </button>
+  <qrcode class="d-none"
+          [qrdata]="generateTableQRCode(row)"
+          [width]="80"
+          [errorCorrectionLevel]="'M'"
+          [elementType]="'img'"
+          [attr.qrid]="'table-' + row.tableId">
+  </qrcode>
 </ng-template>

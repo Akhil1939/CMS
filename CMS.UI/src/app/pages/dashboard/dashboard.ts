@@ -1,7 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 import { ApiResponse } from '../../shared/models/api-response.interface';
-// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { DashboardResponseInterface } from './models';
 import { CommonModule } from '@angular/common';
 import { NgChartsModule } from 'ng2-charts';

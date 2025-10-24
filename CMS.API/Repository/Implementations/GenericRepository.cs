@@ -37,6 +37,12 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         CancellationToken cancellationToken = default)
         => await _dbSet.AddAsync(model, cancellationToken);
 
+    public virtual async Task<T> AddAsyncWithId(T entity, CancellationToken cancellationToken = default)
+    {
+        await _dbSet.AddAsync(entity, cancellationToken);
+        return entity;
+    }
+
     public virtual async Task AddRangeAsync(IEnumerable<T> models,
         CancellationToken cancellationToken = default)
         => await _dbSet.AddRangeAsync(models, cancellationToken);

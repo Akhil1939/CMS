@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { RestaurantConfigInterface } from '../models/restaurant-config.interface';
+const STORAGE_KEY = 'restaurant_config';
 
 @Injectable({
   providedIn: 'root'
@@ -14,11 +15,26 @@ export class RestaurantService {
     RESTURANT_DUFFER_TIME_MINUTES: 15
   };
 
+  constructor() {
+    this.loadConfig();
+  }
+
+  private loadConfig(): void {
+    const savedConfig = localStorage.getItem(STORAGE_KEY);
+    if (savedConfig) {
+      this.config = JSON.parse(savedConfig);
+    }
+    else {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.config));
+    }
+  }
+
   getConfig(): RestaurantConfigInterface {
     return this.config;
   }
 
   updateConfig(newConfig: Partial<RestaurantConfigInterface>): void {
     this.config = { ...this.config, ...newConfig };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.config));
   }
 }

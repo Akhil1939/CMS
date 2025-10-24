@@ -22,5 +22,7 @@ public static class DependencyInjection
         services.AddScoped<IDashboardService, DahboardService>();
         services.AddScoped<ITableService, TableService>();
         services.AddScoped<IUserTableService, UserTableService>();
+        services.AddScoped<IOrderService, OrderService>();
+        services.AddScoped<IOrderItemService, OrderItemService>();
     }
 }

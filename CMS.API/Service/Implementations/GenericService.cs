@@ -42,6 +42,18 @@ public class GenericService<TEntity, TDto>(IGenericRepository<TEntity> repositor
         if (!scopeTransaction) await SaveChangesAsync(cancellationToken);
     }
 
+    public virtual async Task<TEntity> AddAsyncWithId(TEntity entity,
+        bool scopeTransaction = false,
+        CancellationToken cancellationToken = default)
+    {
+        await _repository.AddAsync(entity, cancellationToken);
+
+        if (!scopeTransaction)
+            await SaveChangesAsync(cancellationToken);
+
+        return entity; // EF Core populates Id after save
+    }
+
     public virtual async Task AddRangeAsync(IEnumerable<TEntity> models,
         bool scopeTransaction = false,
         CancellationToken cancellationToken = default)

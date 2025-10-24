@@ -1,6 +1,5 @@
 import { Component, inject, NgZone, OnInit } from '@angular/core';
 import { LoaderService } from '../../shared/services/loader-service';
-// import { RESTURANTCONST } from '../../shared/constants/resturant-detail-constant';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatProgressBarModule } from '@angular/material/progress-bar';

@@ -6,7 +6,6 @@ import { CommonModule } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
-// import { RESTURANTCONST } from '../../../shared/constants/resturant-detail-constant';
 import { HttpClient } from '@angular/common/http';
 import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { ToastrService } from 'ngx-toastr';
