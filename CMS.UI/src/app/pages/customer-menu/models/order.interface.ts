@@ -5,5 +5,6 @@ export interface OrderInterface {
   tableId: number;
   totalAmount: number;
   isComplete: boolean;
+  customerOrderId: boolean;
   orderItems: CartItem[];
 }

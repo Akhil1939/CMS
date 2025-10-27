@@ -13,4 +13,5 @@ public sealed class Order: AuditableEntity<int>
     [ForeignKey("TableId")]
     public Table Table { get; set; } = null!;
     public ICollection<OrderItem> OrderItems { get; set; } = [];
+    public CustomerOrder CustomerOrder { get; set; } = null!;
 }

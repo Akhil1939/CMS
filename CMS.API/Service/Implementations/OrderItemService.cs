@@ -3,7 +3,6 @@ using CMS.Repository.Entities;
 using CMS.Repository.Interfaces;
 using CMS.Service.DTOs.OrderItem;
 using CMS.Service.Interfaces;
-using Microsoft.AspNetCore.Mvc.ApplicationModels;
 
 namespace CMS.Service.Implementations;
 
@@ -43,6 +42,17 @@ public class OrderItemService(IOrderItemRepository repository):GenericService<Or
             await UpdateRangeAsync(itemsToUpdate, false, cancellationToken);
         }
         
+    }
+    #endregion
+
+    #region DeleteOrderItemsAsync
+    public async Task DeleteOrderItemsAsync(List<int> orderItemIds, CancellationToken cancellationToken)
+    {
+        IEnumerable<OrderItem> orderItems = await GetAllAsync(new Filters<OrderItem>() {
+            Filter = x => orderItemIds.Contains(x.Id) 
+        }, cancellationToken);
+
+        await RemoveRangeAsync(orderItems, false, cancellationToken);
     }
     #endregion
 }

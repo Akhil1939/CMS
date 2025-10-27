@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Component, inject, OnInit, resource } from '@angular/core';
-import { OrderInterface, TABLE_COLUMN, TableResponseInterface } from './models';
+import { Component, inject, OnInit } from '@angular/core';
+import { TABLE_COLUMN, TableResponseInterface } from './models';
 import { ApiResponse } from '../../shared/models/api-response.interface';
 import { GenericTable } from '../../shared/components/generic-table/generic-table';
 import { MatIconModule } from '@angular/material/icon';
@@ -18,6 +18,7 @@ import { RestaurantConfigInterface } from '../../shared/models/restaurant-config
 import { RestaurantService } from '../../shared/services/restaurant-service';
 import { QRCodeComponent } from 'angularx-qrcode';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { ViewOrder } from './view-order/view-order';
 
 @Component({
   selector: 'app-table',
@@ -39,7 +40,6 @@ export class Table implements OnInit {
   sort = 'default';
   sortDirection = 'asc';
   restaurantInfo!: RestaurantConfigInterface;
-  orderDetail!: OrderInterface;
 
   ngOnInit(): void {
     this.getData();
@@ -117,13 +117,5 @@ export class Table implements OnInit {
     }, 100);
   }
 
-  getTableOrder(tableId: number){
-    this.http.get<ApiResponse<OrderInterface>>(`/api/order/order-by-table?tableId=${tableId}`).subscribe({
-      next: (res) => {
-        console.log("Order response - ",res)
-        this.orderDetail = res.data;
-      },
-      error: (err) => {}
-    })
-  }
+  openViewOrderDailog = (tableId: number) => openDailog(this.dailog, ViewOrder, '500px', { tableId: tableId}).subscribe();
 }

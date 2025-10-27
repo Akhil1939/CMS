@@ -70,6 +70,30 @@ public class JwtService(IConfiguration configuration): IJwtService
     }
     #endregion
 
+    #region GenerateCustomerToken
+    public string GenerateCustomerToken(string customerName, string customerOrderId, string customerEmail)
+    {
+        JwtSecurityTokenHandler tokenHandler = new();
+        byte[] key = Encoding.UTF8.GetBytes(_key);
+        SecurityTokenDescriptor tokenDescriptor = new()
+        {
+            Subject = new ClaimsIdentity(
+            [
+                new Claim("CustomerName", customerName),
+                new Claim("CustomerOrderID", customerOrderId),
+                new Claim("CustomerEmail", customerEmail)
+            ]),
+            Expires = DateTime.UtcNow.AddDays(3),
+            Issuer = _issuer,
+            Audience = _audience,
+            SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256)
+        };
+
+        SecurityToken token = tokenHandler.CreateToken(tokenDescriptor);
+        return tokenHandler.WriteToken(token);
+    }
+    #endregion
+
     #region ValidateToken
     public (bool? isValid, bool? isExpired, ClaimsPrincipal principal) ValidateToken(string token)
     {

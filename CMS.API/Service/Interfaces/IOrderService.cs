@@ -7,6 +7,6 @@ namespace CMS.Service.Interfaces;
 
 public interface IOrderService: IGenericService<Order, AddOrderDTO>
 {
-    Task<ApiResponse> AddOrderAsync([FromBody] AddOrderDTO dto, CancellationToken cancellationToken);
+    Task<ApiResponse> AddOrderAsync([FromBody] AddOrderDTO dto, int customerOrderId, CancellationToken cancellationToken);
     Task<ApiResponse> GetOrderByTableIdAsync(int tableId, CancellationToken cancellationToken);
 }

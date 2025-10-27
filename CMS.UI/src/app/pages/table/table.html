@@ -35,7 +35,7 @@
   <button matMiniFab aria-label="Example icon button with a menu icon" (click)="downloadQRCode(row)" class="me-3" [matTooltip]="'Download QR'">
     <mat-icon>download</mat-icon>
   </button>
-  <button matMiniFab aria-label="Example icon button with a menu icon" (click)="getTableOrder(row.tableId)" [matTooltip]="'View Order'">
+  <button matMiniFab aria-label="Example icon button with a menu icon" (click)="openViewOrderDailog(row.tableId)" [matTooltip]="'View Order'">
     <mat-icon>remove_red_eye</mat-icon>
   </button>
   <qrcode class="d-none"

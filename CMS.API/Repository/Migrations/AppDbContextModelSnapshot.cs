@@ -42,6 +42,7 @@ namespace CMS.Repository.Migrations
                         .HasDefaultValueSql("now()");
 
                     b.Property<string>("CustomerEmail")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("CustomerName")
@@ -76,6 +77,56 @@ namespace CMS.Repository.Migrations
                     b.HasIndex("TableId");
 
                     b.ToTable("BookedTables");
+                });
+
+            modelBuilder.Entity("CMS.Repository.Entities.CustomerOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CustomerEmail")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CustomerPhoneNo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("ModifiedBy")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("OTP")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int?>("OrderId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId")
+                        .IsUnique();
+
+                    b.ToTable("CustomerOrder");
                 });
 
             modelBuilder.Entity("CMS.Repository.Entities.Menu", b =>
@@ -506,6 +557,15 @@ namespace CMS.Repository.Migrations
                     b.Navigation("Table");
                 });
 
+            modelBuilder.Entity("CMS.Repository.Entities.CustomerOrder", b =>
+                {
+                    b.HasOne("CMS.Repository.Entities.Order", "Order")
+                        .WithOne("CustomerOrder")
+                        .HasForeignKey("CMS.Repository.Entities.CustomerOrder", "OrderId");
+
+                    b.Navigation("Order");
+                });
+
             modelBuilder.Entity("CMS.Repository.Entities.Menu", b =>
                 {
                     b.HasOne("CMS.Repository.Entities.Restaurant", "Restaurant")
@@ -614,6 +674,9 @@ namespace CMS.Repository.Migrations
 
             modelBuilder.Entity("CMS.Repository.Entities.Order", b =>
                 {
+                    b.Navigation("CustomerOrder")
+                        .IsRequired();
+
                     b.Navigation("OrderItems");
                 });
 

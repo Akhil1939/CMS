@@ -30,5 +30,6 @@ public static class DependencyInjection
         services.AddScoped<IBookedTableRepository, BookedTableRepository>();
         services.AddScoped<IOrderRepository, OrderRepository>();
         services.AddScoped<IOrderItemRepository, OrderItemRepository>();
+        services.AddScoped<ICustomerOrderRepository, CustomerOrderRepository>();
     }
 }

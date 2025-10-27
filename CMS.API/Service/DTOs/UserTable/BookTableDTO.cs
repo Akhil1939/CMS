@@ -11,7 +11,8 @@ public sealed class BookTableDTO
     public string CustomerName { get; set; } = string.Empty;
     [Required]
     public string CustomerPhoneNo { get; set; } = string.Empty;
-    public string? CustomerEmail { get; set; }
+    [Required]
+    public string CustomerEmail { get; set; } = string.Empty;
     [Required]
     public TimeOnly StartTime { get; set; }
     [Required]

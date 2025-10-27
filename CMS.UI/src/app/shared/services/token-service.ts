@@ -17,6 +17,11 @@ export class TokenService {
     return { accessToken, refreshToken };
   }
 
+  getCustomerToken() {
+    const userToken = this.cookieService.get('CustomerToken');
+    return userToken;
+  }
+
   decodeToken(token: string): any {
     try {
       return this.jwtHelper.decodeToken(token);
@@ -37,6 +42,10 @@ export class TokenService {
     this.cookieService.delete('AccessToken', '/');
     this.cookieService.delete('RefreshToken', '/');
   };
+
+  removeCustomerCookie = () => {
+    this.cookieService.delete('CustomerToken', '/');
+  }
 
   validateToken(): Observable<{
     isValid: boolean;

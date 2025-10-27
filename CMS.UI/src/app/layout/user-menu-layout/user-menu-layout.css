@@ -77,3 +77,11 @@
     margin-left: 0 !important;
   }
 }
+
+.progress-under-navbar {
+  position: fixed; /* keeps it at top with navbar */
+  top: 58px; /* height of navbar if py-1 ~ 56px */
+  left: 0;
+  width: 100%;
+  z-index: 1050; /* above content but below modal/dialogs */
+}

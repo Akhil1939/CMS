@@ -19,10 +19,12 @@ import { RestaurantService } from '../../shared/services/restaurant-service';
 import { ActivatedRoute } from '@angular/router';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatMenuModule } from '@angular/material/menu';
+import { TokenService } from '../../shared/services/token-service';
+import { CustomerAuth } from './customer-auth/customer-auth';
 
 @Component({
   selector: 'app-customer-menu',
-  imports: [CommonModule, MatButtonModule, MatIconModule, MatCardModule, MatTooltipModule, MatSlideToggleModule, FormsModule, NgxStarsModule, MatProgressBarModule, MatBadgeModule, MatMenuModule],
+  imports: [CommonModule, MatButtonModule, MatIconModule, MatCardModule, MatTooltipModule, MatSlideToggleModule, FormsModule, NgxStarsModule, MatProgressBarModule, MatBadgeModule, MatMenuModule, MatTooltipModule],
   templateUrl: './customer-menu.html',
   styleUrl: './customer-menu.css'
 })
@@ -32,6 +34,8 @@ export class CustomerMenu implements OnInit {
   private dailog = inject(MatDialog);
   private restaurantService = inject(RestaurantService);
   private route = inject(ActivatedRoute);
+  private tokenService = inject(TokenService);
+  originalCart: CartItem[] = [];
   menuData!: MenuInterface[];
   cart: CartItem[] = [];
   tableId!: number;
@@ -39,6 +43,8 @@ export class CustomerMenu implements OnInit {
   tableName!: string;
   orderId: number = 0;
   orderDetail!: OrderInterface;
+  deleteOrderItemIds: number[] = [];
+  customerToken: string | null = '';
 
   constructor() {
     this.route.queryParams.subscribe(params => {
@@ -51,6 +57,7 @@ export class CustomerMenu implements OnInit {
   ngOnInit(): void {
     this.getMenuData();
     this.getOrder();
+    this.customerToken = this.tokenService.getCustomerToken();
   }
 
   private getMenuData(){
@@ -61,14 +68,22 @@ export class CustomerMenu implements OnInit {
   }
 
   private getOrder() {
+    if(!this.tableId || !this.tableName) {
+      this.toastrService.error('Table details missing');
+      return;
+    }
     this.http.get<ApiResponse<OrderInterface>>(`/api/order/order-by-table?tableId=${this.tableId}`).subscribe({
       next: (res) => {
-        console.log("Order response - ",res)
         this.orderDetail = res.data;
-        this.orderId = res.data.orderId;
-        this.cart = res.data.orderItems;
+        this.orderId = res.data?.orderId ?? 0;
+        this.cart = res.data?.orderItems ?? [];
+        this.originalCart = [...this.cart];
+        if(this.orderId == 0){
+          this.tokenService.removeCustomerCookie();
+          this.customerToken = '';
+        }
       },
-      error: (err) => this.toastrService.error('Error fetching data')
+      error: (err) => this.toastrService.error('Error order data')
     })
   }
 
@@ -89,10 +104,20 @@ export class CustomerMenu implements OnInit {
         notes: ''
       });
     }
+
     this.toastrService.success('Added to cart');
   }
 
   removeFromCart(menuItemId: number) {
+    const cartItem = this.cart.find(item => item.menuItemId === menuItemId);
+    if(cartItem && cartItem.orderItemId)
+    {
+      this.deleteOrderItemIds.push(cartItem.orderItemId);
+    }
+    if(cartItem?.orderItemId) {
+      this.toastrService.warning('Cannot delete this items');
+      return;
+    }
     this.cart = this.cart.filter(item => item.menuItemId !== menuItemId);
   }
 
@@ -104,6 +129,10 @@ export class CustomerMenu implements OnInit {
 
     const item = this.cart.find(item => item.menuItemId === menuItemId);
     if (item) {
+      if(item.orderItemId && item.quantity > quantity){
+        this.toastrService.warning('Cannot make changes in this items');
+        return;
+      }
       item.quantity = quantity;
     }
   }
@@ -116,20 +145,40 @@ export class CustomerMenu implements OnInit {
     return this.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
   }
 
-  placeOrder() {
+  private checkUserIsRegister() {
+    openDailog(this.dailog, CustomerAuth, '500px', {}).subscribe(result => {
+      if(result) {
+        this.customerToken = this.tokenService.getCustomerToken();
+        this.placeOrder();
+      }
+    });
+  }
+
+  orderPlaceClicked() {
     if (!this.tableId) {
       this.toastrService.error('Table information missing');
       return;
     }
+    else if((!this.customerToken || this.customerToken == '') && this.orderId == 0){
+      this.checkUserIsRegister();
+    }
+    else if(!this.customerToken || this.customerToken == '') {
+      this.toastrService.error('Cannot place order');
+      return;
+    }
+    else {
+      this.placeOrder();
+    }
+  }
 
+  private placeOrder() {
     const order = {
       orderId: this.orderId,
       tableId: this.tableId,
       orderItems: this.cart,
+      deleteOrderItemIds: this.orderId != 0 ? this.deleteOrderItemIds : [],
       totalAmount: this.getTotalPrice()
     };
-
-    console.log("Order details - ", order);
 
     this.http.post<ApiResponse<any>>('/api/order', order).subscribe({
       next: (res) => {

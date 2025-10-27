@@ -5,12 +5,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CMS.API.Controllers;
 
-public class OrderController(IOrderService orderService): BaseController
+public class OrderController(IOrderService orderService, IJwtService jwtService): BaseController
 {
     [HttpPost]
     public async Task<IActionResult> CreateOrder([FromBody] AddOrderDTO dto, CancellationToken cancellationToken)
     {
-        ApiResponse response = await orderService.AddOrderAsync(dto, cancellationToken);
+        string customerToken = Request.Cookies["CustomerToken"]!;
+        int customerOrderId = Int32.Parse(jwtService.GetClaimValue(Request.Cookies["CustomerToken"]!, "CustomerOrderID"));
+        ApiResponse response = await orderService.AddOrderAsync(dto, customerOrderId, cancellationToken);
         return ResponseHandler(response);
     }
 

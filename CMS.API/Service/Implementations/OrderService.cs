@@ -11,26 +11,20 @@ using Service.Common.Mappings;
 
 namespace CMS.Service.Implementations;
 
-public class OrderService(IOrderRepository repository, IOrderItemService orderItemService):GenericService<Order, AddOrderDTO>(repository) , IOrderService
+public class OrderService(IOrderRepository repository, IOrderItemService orderItemService, ICustomerOrderService customerOrderService):GenericService<Order, AddOrderDTO>(repository) , IOrderService
 {
     #region AddOrder
-    public async Task<ApiResponse> AddOrderAsync([FromBody] AddOrderDTO dto, CancellationToken cancellationToken)
+    public async Task<ApiResponse> AddOrderAsync([FromBody] AddOrderDTO dto, int customerOrderId, CancellationToken cancellationToken)
     {
         if(dto.OrderId == 0)
         {
             Order order = MapperlyMapper.Map<AddOrderDTO, Order>(dto);
             order.CreatedDate = DateTime.UtcNow;
             order.OrderDate = DateTime.UtcNow;
-            // order.OrderItems = [];
             order = await AddAsyncWithId(order, false, cancellationToken);
             if(order is not null)
             {
-                // List<OrderItem> orderItems = MapperlyMapper.Map<OrderItemDTO, OrderItem>(dto.OrderItems).ToList();
-                // foreach (var item in orderItems)
-                // {
-                //     item.OrderId = order.Id;
-                // }
-                // await orderItemService.AddOrderItemsAsync(orderItems, cancellationToken);
+                await customerOrderService.AddOrderIdToCustomerOrder(customerOrderId, order.Id, cancellationToken);
                 return new ApiResponse(){
                     Success = true,
                     StatusCode = (int)HttpStatusCode.OK,
@@ -39,18 +33,22 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
             }
             return new ApiResponse(){
                 Success = false,
-                StatusCode = (int)HttpStatusCode.BadGateway,
+                StatusCode = (int)HttpStatusCode.BadRequest,
                 Message = "Error placing order"
             };
         }
         else 
         {
-            Order? order = await GetFirstOrDefaultAsync(dto.OrderId, cancellationToken);
+            Order? order = await GetFirstOrDefaultAsync(new Filters<Order>(){
+                Filter = x => x.Id == dto.OrderId && x.CustomerOrder.Id == customerOrderId
+            }, cancellationToken);
+
             if(order is not null)
             {
                 order.ModifiedDate = DateTime.UtcNow;
                 order.TotalAmount = dto.TotalAmount;
                 await UpdateAsync(order, false, cancellationToken);
+                await orderItemService.DeleteOrderItemsAsync(dto.DeleteOrderItemIds, cancellationToken);
                 List<OrderItem> orderItems = MapperlyMapper.Map<OrderItemDTO, OrderItem>(dto.OrderItems).ToList();
                 foreach (var item in orderItems)
                 {
@@ -61,6 +59,18 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
                     Success = true,
                     StatusCode = (int)HttpStatusCode.OK,
                     Message = "Order edited successfully"
+                };
+            }
+            order = await GetFirstOrDefaultAsync(new Filters<Order>(){
+                Filter = x => x.Id == dto.OrderId
+            }, cancellationToken);
+            if(order != null && order.CustomerOrder != null){
+                await customerOrderService.GenerateOTPById(order.CustomerOrder.Id, cancellationToken);
+                return new ApiResponse(){
+                    Success = false,
+                    StatusCode = (int)HttpStatusCode.UpgradeRequired,
+                    Message = "No such order exists",
+                    Data = new { CustomerOrderId = order?.CustomerOrder.Id}
                 };
             }
             return new ApiResponse(){
@@ -96,6 +106,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
                 }).ToList()
             }
         }, cancellationToken);
+        
         if(orders is not null)
         {
             AddOrderDTO orderData = MapperlyMapper.Map<Order, AddOrderDTO>(orders);

@@ -1,0 +1,21 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using CMS.Repository.Entities.Common;
+
+namespace CMS.Repository.Entities;
+
+[Table("CustomerOrder")]
+public class CustomerOrder: AuditableEntity<int>
+{
+    [Required]
+    public string CustomerName { get; set; } = string.Empty;
+    [Required]
+    public string CustomerPhoneNo { get; set; } = string.Empty;
+    [Required]
+    public string CustomerEmail { get; set; } = string.Empty;
+    public int? OrderId { get; set; }
+    [Required]
+    public string OTP { get; set; } = string.Empty;
+    [ForeignKey("OrderId")]
+    public Order? Order { get; set; }
+}

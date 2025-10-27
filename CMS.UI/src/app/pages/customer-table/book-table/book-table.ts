@@ -60,7 +60,7 @@ export class BookTable implements OnInit {
     this.bookingForm = this.fb.group<BookingFormInterface>({
       restaurantId: this.fb.control(this.data.restaurantId, Validators.required),
       customerName: this.fb.control('', Validators.required),
-      customerEmail: this.fb.control('', [Validators.email]),
+      customerEmail: this.fb.control('', [Validators.email, Validators.required]),
       customerPhoneNo: this.fb.control('', [Validators.required, PhoneNumberValidator]),
       tableId: this.fb.control(this.data.tableId, Validators.required),
       startTime: this.fb.control('', Validators.required),

@@ -6,3 +6,8 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 .toast-container {
   z-index: 99999 !important;
 }
+
+::ng-deep .cdk-overlay-container {
+  z-index: 1050 !important; /* Bootstrap modal z-index is around 1040-1050 */
+}
+

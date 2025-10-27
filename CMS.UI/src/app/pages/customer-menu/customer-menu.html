@@ -9,12 +9,12 @@
 
     <div class="cart-section">
       <button mat-icon-button [matBadge]="getTotalItems()" matBadgeColor="warn"
-              [matMenuTriggerFor]="cartMenu" class="me-2 mt-2">
+              [matMenuTriggerFor]="cartMenu" class="me-2 mt-2" [matTooltip]="'View cart'">
         <mat-icon>shopping_cart</mat-icon>
       </button>
 
-      <button mat-raised-button color="primary" (click)="placeOrder()"
-              [disabled]="cart.length === 0">
+      <button mat-raised-button color="primary" (click)="orderPlaceClicked()"
+              [disabled]="cart.length === 0 || !tableId || !tableName" [matTooltip]="'Click to place order'">
         Place Order (₹{{getTotalPrice() | number:'1.0-2'}})
       </button>
     </div>
@@ -74,10 +74,12 @@
                   <td class="fw-medium">{{ menuItem.menuName }}</td>
                   <td class="fw-medium">₹{{ menuItem.price | number:'1.0-2' }}</td>
                   <td class="text-center">
-                    <button mat-icon-button color="primary" (click)="addToCart(menuItem)" class="me-2">
+                    <button mat-icon-button color="primary" (click)="addToCart(menuItem)" class="me-2" [matTooltip]="'Click to add to cart'">
                       <mat-icon>add_shopping_cart</mat-icon>
                     </button>
-                    <i class="bi bi-info-circle cusor-pointer" (click)="openRatingDailog(menuItem)"></i>
+                    <button mat-icon-button color="primary" (click)="openRatingDailog(menuItem)" class="me-2" [matTooltip]="'Click to view details'">
+                      <mat-icon>info</mat-icon>
+                    </button>
                   </td>
                 </tr>
               }
