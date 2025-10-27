@@ -1,0 +1,53 @@
+<div class="">
+  <div class="d-flex justify-content-center align-items-center">
+    <p class="fs-2 fw-bold">Login</p>
+  </div>
+  <div>
+    <p>Enter your email and password to login</p>
+  </div>
+  <div>
+    <form [formGroup]="loginForm" (ngSubmit)="submit()">
+      <div>
+        <mat-form-field appearance="outline" class="full-width w-100">
+          <mat-label>{{loginLabel.EMAIL}}</mat-label>
+          <input matInput formControlName="{{loginFormControl.EMAIL}}" placeholder="Enter your email" type="email" >
+          <mat-icon matSuffix>email</mat-icon>
+          <!-- Validation Messages -->
+          <mat-error *ngIf="loginForm.get(loginFormControl.EMAIL)?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="loginForm.get(loginFormControl.EMAIL)?.hasError('email')">
+            Please enter a valid email address
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width w-100" appPasswordToggle>
+          <mat-label>{{loginLabel.PASSWORD}}</mat-label>
+          <input matInput formControlName="{{loginFormControl.PASSWORD}}" placeholder="Enter your password" type="password">
+          <mat-icon matSuffix>visibility_off</mat-icon>
+          <!-- Validation Messages -->
+          <mat-error *ngIf="loginForm.get(loginFormControl.PASSWORD)?.hasError('required')">
+            Password is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-checkbox formControlName="{{loginFormControl.REMEMBERME}}">
+          {{loginLabel.REMEMBERME}}
+        </mat-checkbox>
+      </div>
+      <div class="row mt-2">
+        <div class="col-md-6">
+          <button mat-raised-button color="primary" type="submit" class="w-100" [disabled]="loginForm.invalid" >
+            Login
+          </button>
+        </div>
+        <div class="col-md-6">
+          <a class="text-decoration-none d-flex justify-content-end align-items-center" routerLink="/login">Forgot Password?</a>
+        </div>
+      </div>
+    </form>
+    <div class="mt-2">
+      <p>Do not have account? <a class="text-decoration-none" routerLink="/register">Register now</a></p>
+    </div>
+  </div>
+</div>

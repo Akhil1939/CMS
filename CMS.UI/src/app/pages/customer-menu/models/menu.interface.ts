@@ -1,0 +1,9 @@
+import { MenuItemInterface } from "./menu-item.interface";
+
+export interface MenuInterface{
+  menuId: number,
+  restaurantId: number,
+  menuName: string,
+  description?: string,
+  menuItems: MenuItemInterface[]
+}
