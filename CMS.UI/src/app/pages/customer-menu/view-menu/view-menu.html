@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>
+  View {{ data.menuName }}
+</h2>
+
+<mat-dialog-content class="menu-dialog-content" style="height: 220px;">
+  <div class="image-container">
+    <img
+      mat-card-image
+      [src]="data.menuImgLink"
+      [alt]="'Photo of ' + data.menuName"
+      class="menu-image"
+    >
+    <div class="menu-description">
+      <strong>Description:</strong> {{ data.menuDesc }}
+    </div>
+  </div>
+
+  <div class="menu-rating">
+    <strong>Rating:</strong>
+    <ngx-stars
+      [size]="30"
+      [readonly]="true"
+      [maxStars]="5"
+      [initialStars]="data.avgRating">
+    </ngx-stars>
+  </div>
+
+  <div class="menu-actions">
+    <button mat-raised-button color="primary" (click)="openRatingDailog(data.menuItemId)">
+      Give Rating
+    </button>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button color="warn" type="button" (click)="cancel()">Cancel</button>
+</mat-dialog-actions>

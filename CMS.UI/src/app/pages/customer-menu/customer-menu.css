@@ -1,0 +1,30 @@
+.menu-background {
+  background-color: #fafafa;
+  /* min-height: 100vh; */
+  /* padding-top: 20px; */
+}
+
+.heading {
+  font-weight: 700;
+  color: #333;
+}
+
+.menu-section {
+  background-color: #fff;
+  border-radius: 10px;
+  border: 1px solid #eaeaea;
+}
+
+.menu-title {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.menu-item-row:hover {
+  background-color: #f8f9fa;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.cusor-pointer {
+  cursor: pointer;
+}

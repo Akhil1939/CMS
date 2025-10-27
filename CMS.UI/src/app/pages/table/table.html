@@ -1,0 +1,48 @@
+<div class="px-3">
+  <div class="d-flex justify-content-between align-items-center">
+    <h1 class="mb-3">Table</h1>
+    <div class="me-2 d-flex justify-content-center align-items-center">
+      <div class="me-2">
+        <mat-form-field appearance="outline" class="full-width w-100">
+          <input matInput placeholder="Search table" [formControl]="searchControl" type="text">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+      <button matButton="filled" class="me-2" (click)="openAddEditTableDailog()"><mat-icon>add</mat-icon>Add Table</button>
+    </div>
+  </div>
+  <div class="px-3">
+    <app-generic-table
+      [data]="tableData"
+      [columns]="tableColumn"
+      [totalCount]="totalRecords"
+      [pageSize]="pageSize"
+      [pageNumber]="pageNumber"
+      [columnTemplates]="{ actions: actionBtns }"
+      (pageChange)="onPageChange($event)"
+      (sortChange)="onSortChange($event)">
+    </app-generic-table>
+  </div>
+</div>
+
+<ng-template #actionBtns let-row>
+  <button matMiniFab aria-label="Example icon button with a menu icon" class="me-3" (click)="openAddEditTableDailog(row)" [matTooltip]="'Edit Table'">
+    <mat-icon>edit</mat-icon>
+  </button>
+  <button matMiniFab aria-label="Example icon button with a menu icon" class="me-3" [matTooltip]="'Delete Table'">
+    <mat-icon>delete</mat-icon>
+  </button>
+  <button matMiniFab aria-label="Example icon button with a menu icon" (click)="downloadQRCode(row)" class="me-3" [matTooltip]="'Download QR'">
+    <mat-icon>download</mat-icon>
+  </button>
+  <button matMiniFab aria-label="Example icon button with a menu icon" (click)="getTableOrder(row.tableId)" [matTooltip]="'View Order'">
+    <mat-icon>remove_red_eye</mat-icon>
+  </button>
+  <qrcode class="d-none"
+          [qrdata]="generateTableQRCode(row)"
+          [width]="80"
+          [errorCorrectionLevel]="'M'"
+          [elementType]="'img'"
+          [attr.qrid]="'table-' + row.tableId">
+  </qrcode>
+</ng-template>
