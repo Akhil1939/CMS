@@ -1,0 +1,14 @@
+CMS.API/**/obj/
+CMS.API/**/bin/
+
+CMS.API/**/*.user
+CMS.UI/**/*.user
+
+CMS.UI/obj
+CMS.UI/.angular
+CMS.UI/.vscode
+CMS.UI/dist
+CMS.UI/node_modules
+CMS.UI/package-lock.json
+
+**/.vs
