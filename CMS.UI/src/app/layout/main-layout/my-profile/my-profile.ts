@@ -77,9 +77,7 @@ export class MyProfile implements OnInit {
       return;
     }
 
-    console.log("Restuanrant Form Value: ", this.restaurantForm.value);
     this.restaurantService.updateConfig(this.restaurantForm.value);
-    console.log("Updated Restaurant Config: ", this.restaurantService.getConfig());
     this.toastrService.success('Restaurant details updated successfully', 'Success');
   }
 

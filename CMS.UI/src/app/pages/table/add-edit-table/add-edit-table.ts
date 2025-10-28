@@ -13,6 +13,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { RestaurantConfigInterface } from '../../../shared/models/restaurant-config.interface';
 import { RestaurantService } from '../../../shared/services/restaurant-service';
+import { API_ENDPOINT_CONSTANTS } from '../../../shared/constants';
 
 @Component({
   selector: 'app-add-edit-table',
@@ -62,7 +63,7 @@ export class AddEditTable implements OnInit {
       const validImageTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'image/webp'];
       if (!validImageTypes.includes(file.type)) {
         this.toastrService.error('Only image files (jpg, png, gif, webp) are allowed.');
-        fileInput.value = ''; // clear input
+        fileInput.value = '';
         this.previewUrl = null;
         this.selectedFile = null;
         this.tableForm.patchValue({ imgUrl: null });
@@ -100,9 +101,9 @@ export class AddEditTable implements OnInit {
     })
   }
 
-  private addTable = () => this.http.post<ApiResponse<any>>('api/table', this.getFormData());
+  private addTable = () => this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.TABLE.POST, this.getFormData());
 
-  private editTable = () => this.http.patch<ApiResponse<any>>('api/table', this.getFormData());
+  private editTable = () => this.http.patch<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.TABLE.PATCH, this.getFormData());
 
   cancel = (): void => this.dialogRef.close(null);
 

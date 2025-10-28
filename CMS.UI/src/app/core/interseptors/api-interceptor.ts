@@ -3,6 +3,7 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, finalize, throwError } from 'rxjs';
 import { LoaderService } from '../../shared/services/loader-service';
+import { ROUTE_CONSTANT } from '../../shared/constants';
 
 export const apiInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
@@ -20,7 +21,7 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
   return next(modifiedReq).pipe(
     catchError((error: HttpErrorResponse) => {
       if(error.status === 401){
-        router.navigate(['/login']);
+        router.navigate([`/${ROUTE_CONSTANT.LOGIN}`]);
       }
       return throwError(() => error);
     }),

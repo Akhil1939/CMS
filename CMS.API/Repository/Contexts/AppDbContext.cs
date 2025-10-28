@@ -15,6 +15,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public virtual DbSet<BookedTable> BookedTables { get; set; }
     public virtual DbSet<Order> Orders { get; set; }
     public virtual DbSet<OrderItem> OrderItems { get; set; }
+    public virtual DbSet<CustomerOrder> CustomerOrders { get; set; }
     #endregion
 
     #region Methods
@@ -69,6 +70,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<OrderItem>(entity => {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.CreatedDate).HasDefaultValueSql("now()");
+        });
+
+        modelBuilder.Entity<CustomerOrder>(entity => {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.CreatedDate).HasDefaultValueSql("now()");
+            entity.Property(e => e.IsApplied).HasDefaultValue(false);
         });
 
         base.OnModelCreating(modelBuilder);

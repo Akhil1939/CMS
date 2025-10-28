@@ -16,6 +16,7 @@ import { MatNativeDateModule, provideNativeDateAdapter } from '@angular/material
 import { TimeFormatService } from '../../../shared/services/time-format-service';
 import { openDailog } from '../../../shared/utils/dailog-helper';
 import { AvailableSlot } from './available-slot/available-slot';
+import { API_ENDPOINT_CONSTANTS } from '../../../shared/constants';
 
 export interface TimeSlot {
   startTime: string;
@@ -53,7 +54,6 @@ export class BookTable implements OnInit {
 
   ngOnInit(): void {
     this.initializeBookingForm();
-    console.log("Data received in dialog: ", this.data);
   }
 
   private initializeBookingForm() {
@@ -88,8 +88,7 @@ export class BookTable implements OnInit {
       Bookingdate: this.formatDateForBackend(this.bookingForm.value.bookingdate)
     };
 
-    console.log("Final Payload: ", payload);
-    this.http.post<ApiResponse<any>>('/api/usertable', payload).subscribe({
+    this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.USER_TABLE.POST, payload).subscribe({
       next: (res) => {
         this.isSubmitting = false;
         res.success ? this.toastrService.success(res.message) : null;
@@ -111,7 +110,6 @@ export class BookTable implements OnInit {
   }
 
   openAvailableSlotsDailog(): void {
-    console.log("Opening Available Slots Dialog with date: ", this.formatDateForBackend(this.bookingForm.value.bookingdate));
     openDailog(this.dailog, AvailableSlot, '600px',
       {
         tableId: this.data.tableId,

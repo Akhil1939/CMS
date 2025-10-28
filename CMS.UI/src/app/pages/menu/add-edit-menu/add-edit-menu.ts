@@ -12,6 +12,7 @@ import { ToastrService } from 'ngx-toastr';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import { RestaurantConfigInterface } from '../../../shared/models/restaurant-config.interface';
 import { RestaurantService } from '../../../shared/services/restaurant-service';
+import { API_ENDPOINT_CONSTANTS } from '../../../shared/constants';
 
 @Component({
   selector: 'app-add-edit-menu',
@@ -63,9 +64,9 @@ export class AddEditMenu implements OnInit {
     })
   }
 
-  private AddMenu = () => this.http.post<ApiResponse<any>>('/api/menu', this.menuForm.value);
+  private AddMenu = () => this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.MENU.POST, this.menuForm.value);
 
-  private EditMenu = () => this.http.patch<ApiResponse<any>>('/api/menu', this.menuForm.value);
+  private EditMenu = () => this.http.patch<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.MENU.PATCH, this.menuForm.value);
 
   cancel = (): void => this.dialogRef.close(null);
 }

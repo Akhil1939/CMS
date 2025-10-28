@@ -91,7 +91,9 @@ namespace CMS.Repository.Migrations
                         .HasColumnType("integer");
 
                     b.Property<DateTime?>("CreatedDate")
-                        .HasColumnType("timestamp with time zone");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("now()");
 
                     b.Property<string>("CustomerEmail")
                         .IsRequired()
@@ -104,6 +106,11 @@ namespace CMS.Repository.Migrations
                     b.Property<string>("CustomerPhoneNo")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<bool>("IsApplied")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");

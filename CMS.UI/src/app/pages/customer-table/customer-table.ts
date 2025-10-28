@@ -8,6 +8,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { BookTable } from './book-table/book-table';
 import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
 import { RestaurantService } from '../../shared/services/restaurant-service';
+import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
 
 @Component({
   selector: 'app-customer-table',
@@ -29,9 +30,8 @@ export class CustomerTable implements OnInit {
 
   private getTableData() {
     this.restaurantInfo = this.restaurantService.getConfig();
-    this.http.get<ApiResponse<{ tables: TableResponseInterface[]; count: number }>>(`api/usertable?restaurantId=${this.restaurantInfo.RESTAURANT_ID}`).subscribe({
+    this.http.get<ApiResponse<{ tables: TableResponseInterface[]; count: number }>>(`${API_ENDPOINT_CONSTANTS.USER_TABLE.GET}?restaurantId=${this.restaurantInfo.RESTAURANT_ID}`).subscribe({
       next: (res) => {
-        console.log('API Response:', res);
         this.tableData = res.data.tables || [];
       },
       error: (err) => console.error('Error fetching tables:', err)

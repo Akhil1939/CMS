@@ -13,6 +13,7 @@ import { MatSelectModule } from '@angular/material/select'
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { API_ENDPOINT_CONSTANTS } from '../../../shared/constants';
 
 @Component({
   selector: 'app-menu-item-add-edit',
@@ -55,7 +56,7 @@ export class MenuItemAddEdit implements OnInit {
 
   private getMenuList() {
     this.loading = true;
-    this.http.get<ApiResponse<MenuInterface[]>>('/api/menu/menuList').subscribe({
+    this.http.get<ApiResponse<MenuInterface[]>>(API_ENDPOINT_CONSTANTS.MENU.MENU_LIST).subscribe({
       next: (res) => {
         this.menuList = res.data;
         this.loading = false;
@@ -108,9 +109,9 @@ export class MenuItemAddEdit implements OnInit {
     })
   }
 
-  editMenuItem = () => this.http.patch<ApiResponse<any>>('/api/menu/menuItem', this.getFormData());
+  editMenuItem = () => this.http.patch<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.MENU.PATCH_MENU_ITEM, this.getFormData());
 
-  addMenuItem = () => this.http.post<ApiResponse<any>>('/api/menu/menuItem', this.getFormData());
+  addMenuItem = () => this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.MENU.POST_MENU_ITEM, this.getFormData());
 
   private getFormData(): FormData {
     const formData = new FormData();

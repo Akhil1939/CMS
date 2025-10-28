@@ -21,6 +21,8 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { MatMenuModule } from '@angular/material/menu';
 import { TokenService } from '../../shared/services/token-service';
 import { CustomerAuth } from './customer-auth/customer-auth';
+import { ViewBill } from './view-bill/view-bill';
+import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
 
 @Component({
   selector: 'app-customer-menu',
@@ -61,7 +63,7 @@ export class CustomerMenu implements OnInit {
   }
 
   private getMenuData(){
-    this.http.get<ApiResponse<MenuInterface[]>>(`/api/usermenu?restaurantId=${this.restaurantService.getConfig().RESTAURANT_ID}`).subscribe({
+    this.http.get<ApiResponse<MenuInterface[]>>(`${API_ENDPOINT_CONSTANTS.USERMENU.GET}?restaurantId=${this.restaurantService.getConfig().RESTAURANT_ID}`).subscribe({
       next: (res) => this.menuData = [...res.data],
       error: (err) => this.toastrService.error('Error fetching data')
     });
@@ -69,26 +71,24 @@ export class CustomerMenu implements OnInit {
 
   private getOrder() {
     if(!this.tableId || !this.tableName) {
-      this.toastrService.error('Table details missing');
       return;
     }
-    this.http.get<ApiResponse<OrderInterface>>(`/api/order/order-by-table?tableId=${this.tableId}`).subscribe({
+    this.http.get<ApiResponse<OrderInterface>>(`${API_ENDPOINT_CONSTANTS.ORDER.ORDER_BY_TABLE}?tableId=${this.tableId}`).subscribe({
       next: (res) => {
         this.orderDetail = res.data;
         this.orderId = res.data?.orderId ?? 0;
         this.cart = res.data?.orderItems ?? [];
-        this.originalCart = [...this.cart];
+        this.originalCart = (res.data?.orderItems ?? []).map(item => ({ ...item }));
         if(this.orderId == 0){
           this.tokenService.removeCustomerCookie();
           this.customerToken = '';
         }
       },
-      error: (err) => this.toastrService.error('Error order data')
+      error: (err) => this.toastrService.error(err.error?.message || 'Error fetching order data')
     })
   }
 
-  openRatingDailog = (menuItem: MenuItemInterface) =>
-    openDailog(this.dailog, ViewMenu, '500px', { ...menuItem }).subscribe(result => result ? this.getMenuData() : null);
+  openRatingDailog = (menuItem: MenuItemInterface) => openDailog(this.dailog, ViewMenu, '500px', { ...menuItem }).subscribe(result => result ? this.getMenuData() : null);
 
   addToCart(menuItem: MenuItemInterface) {
     const existingItem = this.cart.find(item => item.menuItemId === menuItem.menuItemId);
@@ -104,7 +104,6 @@ export class CustomerMenu implements OnInit {
         notes: ''
       });
     }
-
     this.toastrService.success('Added to cart');
   }
 
@@ -126,24 +125,26 @@ export class CustomerMenu implements OnInit {
       this.removeFromCart(menuItemId);
       return;
     }
-
     const item = this.cart.find(item => item.menuItemId === menuItemId);
     if (item) {
-      if(item.orderItemId && item.quantity > quantity){
-        this.toastrService.warning('Cannot make changes in this items');
-        return;
+      if(item.orderItemId) {
+        const cartItem = this.originalCart.find(x => x.orderItemId == item.orderItemId);
+        if(cartItem && cartItem.quantity > quantity) {
+          this.toastrService.warning('Cannot make changes in this items');
+          return;
+        }
       }
       item.quantity = quantity;
     }
   }
 
-  getTotalItems(): number {
-    return this.cart.reduce((total, item) => total + item.quantity, 0);
-  }
+  getTotalItems = (): number => this.cart.reduce((total, item) => total + item.quantity, 0);
 
-  getTotalPrice(): number {
-    return this.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-  }
+  getTotalPrice = (): number => this.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+
+  isCartUnchanged = (): boolean => JSON.stringify(this.cart) === JSON.stringify(this.originalCart);
+
+  openViewBillDailog = () => openDailog(this.dailog, ViewBill, '500px', {orderId: this.orderId}).subscribe(result => result ? this.getOrder() : null);
 
   private checkUserIsRegister() {
     openDailog(this.dailog, CustomerAuth, '500px', {}).subscribe(result => {
@@ -180,7 +181,7 @@ export class CustomerMenu implements OnInit {
       totalAmount: this.getTotalPrice()
     };
 
-    this.http.post<ApiResponse<any>>('/api/order', order).subscribe({
+    this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.ORDER.POST, order).subscribe({
       next: (res) => {
         res.success ? this.toastrService.success(res.message, 'Success') : null;
         this.getOrder();

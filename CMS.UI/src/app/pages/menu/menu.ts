@@ -17,6 +17,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { FormsModule } from '@angular/forms';
 import { QRCodeComponent } from 'angularx-qrcode';
+import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
 
 @Component({
   selector: 'app-menu',
@@ -38,7 +39,7 @@ export class Menu implements OnInit {
   }
 
   getMenuData(){
-    this.http.get<ApiResponse<MenuInterface[]>>('/api/menu').subscribe({
+    this.http.get<ApiResponse<MenuInterface[]>>(API_ENDPOINT_CONSTANTS.MENU.GET).subscribe({
       next: (res) => this.menuData = res.data,
       error: (err) => this.toastrService.error('Error fetching data')
     });
@@ -54,7 +55,7 @@ export class Menu implements OnInit {
     this.confirmationService.confirm(DELETEMENUCONFIG).then(confirmed => {
       if(confirmed)
       {
-        this.http.delete<ApiResponse<any>>(`/api/menu?menuId=${menuId}`).subscribe({
+        this.http.delete<ApiResponse<any>>(`${API_ENDPOINT_CONSTANTS.MENU.DELETE}?menuId=${menuId}`).subscribe({
           next: (res) => {
             res.success ? this.toastrService.success(res.message) : null;
             this.getMenuData();
@@ -69,7 +70,7 @@ export class Menu implements OnInit {
     this.confirmationService.confirm(DELETEMENUITEMCONFIG).then(confirmed => {
       if(confirmed)
       {
-        this.http.delete<ApiResponse<any>>(`/api/menu/menuitem?menuitemid=${menuItemId}`).subscribe({
+        this.http.delete<ApiResponse<any>>(`${API_ENDPOINT_CONSTANTS.MENU.DELETE_MENU_ITEM}?menuitemid=${menuItemId}`).subscribe({
           next: (res) => {
             res.success ? this.toastrService.success(res.message) : null;
             this.getMenuData();
@@ -81,7 +82,7 @@ export class Menu implements OnInit {
   }
 
   toggleMenuActive(menuId: number) {
-    this.http.patch<ApiResponse<any>>(`/api/menu/isActive?menuId=${menuId}`, null).subscribe({
+    this.http.patch<ApiResponse<any>>(`${API_ENDPOINT_CONSTANTS.MENU.IS_ACTIVE}?menuId=${menuId}`, null).subscribe({
       next: (res) => {
         res.success ? this.toastrService.success(res.message) : null;
         this.getMenuData();

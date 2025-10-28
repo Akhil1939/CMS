@@ -16,6 +16,8 @@ public class CustomerOrder: AuditableEntity<int>
     public int? OrderId { get; set; }
     [Required]
     public string OTP { get; set; } = string.Empty;
+    [Required]
+    public bool IsApplied { get; set; } = false;
     [ForeignKey("OrderId")]
     public Order? Order { get; set; }
 }

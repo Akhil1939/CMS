@@ -10,6 +10,7 @@ import { RestaurantService } from '../../shared/services/restaurant-service';
 import { MatDialog } from '@angular/material/dialog';
 import { openDailog } from '../../shared/utils/dailog-helper';
 import { MyProfile } from './my-profile/my-profile';
+import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
 
 @Component({
   selector: 'app-main-layout',
@@ -41,7 +42,7 @@ export class MainLayout implements OnInit {
   }
 
   logout() {
-    this.http.get('/api/authentication/logout').subscribe({
+    this.http.get(API_ENDPOINT_CONSTANTS.AUTHENTICATION.LOGOUT).subscribe({
       next: () => this.logoutService.logout()
     })
   }

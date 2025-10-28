@@ -11,10 +11,12 @@ import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { API_ENDPOINT_CONSTANTS } from '../../../shared/constants';
 
 @Component({
   selector: 'app-customer-auth',
-  imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatInputModule, MatFormFieldModule, MatIconModule],
+  imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatInputModule, MatFormFieldModule, MatIconModule, MatProgressSpinnerModule],
   templateUrl: './customer-auth.html',
   styleUrl: './customer-auth.css'
 })
@@ -31,6 +33,7 @@ export class CustomerAuth implements OnInit {
   customerOrderId: number = 0;
   customerOtpFormControl = CustomerOTPFormControl;
   customerOtpFormLabel = CustomerOTPFormLabel;
+  isSubmitting = false;
 
   ngOnInit(): void {
     this.initializeCustomerLoginForm();
@@ -52,9 +55,11 @@ export class CustomerAuth implements OnInit {
   }
 
   submit(): void{
-    this.http.post<ApiResponse<any>>('/api/customerorder', this.customerLoginForm.value).subscribe({
+    this.isSubmitting = true;
+    this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.CUSTOMER_ORDER.POST, this.customerLoginForm.value).subscribe({
       next: (res) => {
         if(res.success){
+          this.isSubmitting = false;
           this.toastrService.success(res.message);
           this.customerOrderId = res.data.customerOrderId;
           this.initializeCustomerOTPForm();
@@ -65,7 +70,7 @@ export class CustomerAuth implements OnInit {
   }
 
   verifyOTP(): void{
-    this.http.post<ApiResponse<any>>('/api/customerorder/check-otp', this.customerOTPForm.value).subscribe({
+    this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.CUSTOMER_ORDER.CHECK_OTP, this.customerOTPForm.value).subscribe({
       next: (res) => {
         if(res.success){
           this.toastrService.success(res.message);

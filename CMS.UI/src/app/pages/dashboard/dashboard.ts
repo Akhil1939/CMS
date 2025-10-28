@@ -7,6 +7,7 @@ import { NgChartsModule } from 'ng2-charts';
 import { ChartConfiguration, ChartOptions } from 'chart.js';
 import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
 import { RestaurantService } from '../../shared/services/restaurant-service';
+import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
 
 @Component({
   selector: 'app-dashboard',
@@ -51,7 +52,7 @@ export class Dashboard implements OnInit {
 
   private GetDashboardData() {
     this.resturantInfo = this.restaurantService.getConfig();
-    this.http.get<ApiResponse<DashboardResponseInterface>>(`/api/dashboard?restaurantId=${this.resturantInfo.RESTAURANT_ID}`).subscribe({
+    this.http.get<ApiResponse<DashboardResponseInterface>>(`${API_ENDPOINT_CONSTANTS.DASHBOARD.GET}?restaurantId=${this.resturantInfo.RESTAURANT_ID}`).subscribe({
       next: (res) => {
         this.dashboardData = res.data
         this.loadChart();

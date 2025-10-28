@@ -19,6 +19,15 @@ public partial class MapperlyMapper
     public static partial AddOrderDTO MapOrderToAddOrderDTO(Order order);
 
     public static partial IEnumerable<AddOrderDTO> MapOrderToAddOrderDTO(IEnumerable<Order> order);   
+
+    [MapProperty(nameof(Order.Id), nameof(BillDTO.OrderId))]
+    [MapProperty(nameof(Order.Table.TableName), nameof(BillDTO.TableName))]
+    [MapProperty(nameof(Order.TotalAmount), nameof(BillDTO.TotalAmount))]
+    [MapProperty(nameof(Order.CustomerOrder.CustomerName), nameof(BillDTO.CustomerName))]
+    [MapProperty(nameof(Order.CustomerOrder.CustomerEmail), nameof(BillDTO.CustomerEmail))]
+    [MapProperty(nameof(Order.CustomerOrder.CustomerPhoneNo), nameof(BillDTO.CustomerPhoneNo))]
+    [MapProperty(nameof(Order.OrderItems), nameof(BillDTO.OrderItems))]
+    public static partial BillDTO MapOrderToBillDTO(Order order); 
 }
 
 

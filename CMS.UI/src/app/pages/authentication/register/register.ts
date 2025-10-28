@@ -13,6 +13,7 @@ import { HttpClient } from '@angular/common/http';
 import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { REGISTER_FORM_CONTROL, REGISTER_LABEL, RegistrationFormInterface } from './models';
 import { ToastrService } from 'ngx-toastr';
+import { API_ENDPOINT_CONSTANTS, ROUTE_CONSTANT } from '../../../shared/constants';
 
 @Component({
   selector: 'app-register',
@@ -52,11 +53,11 @@ export class Register implements OnInit {
   };
 
   submit(){
-    this.http.post<ApiResponse<any>>('/api/authentication/register', this.registerForm.value).subscribe({
+    this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.AUTHENTICATION.REGISTER, this.registerForm.value).subscribe({
       next: (res) => {
         if(res.success){
           this.toastrService.success(res.message);
-          this.router.navigate(['/login']);
+          this.router.navigate([`/${ROUTE_CONSTANT.LOGIN}`]);
         }
       },
       error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')

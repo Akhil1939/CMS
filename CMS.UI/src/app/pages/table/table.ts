@@ -19,6 +19,7 @@ import { RestaurantService } from '../../shared/services/restaurant-service';
 import { QRCodeComponent } from 'angularx-qrcode';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ViewOrder } from './view-order/view-order';
+import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
 
 @Component({
   selector: 'app-table',
@@ -65,9 +66,8 @@ export class Table implements OnInit {
         params = params.set('tableName', this.tableName);
       }
 
-    this.http.get<ApiResponse<{ tables: TableResponseInterface[]; count: number }>>(`/api/table`,{params}).subscribe({
+    this.http.get<ApiResponse<{ tables: TableResponseInterface[]; count: number }>>(API_ENDPOINT_CONSTANTS.TABLE.GET, {params}).subscribe({
       next: (res) => {
-        console.log("Table res - ", res);
         this.tableData = res.data.tables;
         this.totalRecords = res.data.count;
       }

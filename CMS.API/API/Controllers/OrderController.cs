@@ -22,4 +22,25 @@ public class OrderController(IOrderService orderService, IJwtService jwtService)
         ApiResponse response = await orderService.GetOrderByTableIdAsync(tableId, cancellationToken);
         return ResponseHandler(response);
     }
+
+    [HttpGet("order-by-orderid")]
+    public async Task<IActionResult> GetOrderByOrderId(int orderId, CancellationToken cancellationToken)
+    {
+        ApiResponse response = await orderService.GetOrderByOrderId(orderId, cancellationToken);
+        return ResponseHandler(response);
+    }
+
+    [HttpGet("get-bill-email")]
+    public async Task<IActionResult> GetBillInEmail(int orderId, CancellationToken cancellationToken)
+    {
+        ApiResponse response = await orderService.SendBillEmailAsync(orderId, cancellationToken);
+        return ResponseHandler(response);
+    }
+
+    [HttpPost("mark-as-paid")]
+    public async Task<IActionResult> MarkAsPaid([FromQuery] int orderId, [FromQuery] bool isDiscount, [FromQuery] decimal totalAmount, CancellationToken cancellationToken)
+    {
+        ApiResponse response = await orderService.MarkAsPaidAsync(orderId, isDiscount, totalAmount, cancellationToken);
+        return ResponseHandler(response);
+    }
 }

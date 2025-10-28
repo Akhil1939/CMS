@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { OrderInterface } from './models';
 import { ApiResponse } from '../../../shared/models/api-response.interface';
+import { API_ENDPOINT_CONSTANTS } from '../../../shared/constants';
 
 @Component({
   selector: 'app-view-order',
@@ -25,9 +26,8 @@ export class ViewOrder implements OnInit {
 
   getOrder(){
     this.isLoading = true;
-    this.http.get<ApiResponse<OrderInterface>>(`/api/order/order-by-table?tableId=${this.data.tableId}`).subscribe({
+    this.http.get<ApiResponse<OrderInterface>>(`${API_ENDPOINT_CONSTANTS.ORDER.ORDER_BY_TABLE}?tableId=${this.data.tableId}`).subscribe({
       next: (res) => {
-        console.log("Order response - ",res)
         this.orderDetail = res.data;
         this.isLoading = false;
       },

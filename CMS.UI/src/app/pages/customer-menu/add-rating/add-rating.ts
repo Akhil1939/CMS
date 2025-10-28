@@ -11,6 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { NgxStarsModule } from 'ngx-stars';
 import { ApiResponse } from '../../../shared/models/api-response.interface';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { API_ENDPOINT_CONSTANTS } from '../../../shared/constants';
 
 @Component({
   selector: 'app-add-rating',
@@ -46,7 +47,7 @@ export class AddRating implements OnInit {
   submit() {
     if(this.ratingForm.invalid) return;
     this.isSubmitting = true;
-    this.http.post<ApiResponse<any>>('/api/rating', this.ratingForm.value).subscribe({
+    this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.RATING.POST, this.ratingForm.value).subscribe({
       next: (res) => {
         this.isSubmitting = false;
         res.success ? this.toastrService.success(res.message) : null;

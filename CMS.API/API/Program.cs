@@ -3,6 +3,7 @@ using CMS.API.Middlewares;
 using CMS.Repository.Extensions;
 using CMS.Service.Extensions;
 using Microsoft.AspNetCore.Mvc;
+using Serilog;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +22,9 @@ builder.Services.RegisterServices();
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddSwaggerGen();
+
+builder.Host.UseSerilog((context, configuration) =>
+    configuration.ReadFrom.Configuration(context.Configuration));
 
 WebApplication app = builder.Build();
 app.MigrateDatabase();

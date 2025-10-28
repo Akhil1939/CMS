@@ -14,6 +14,7 @@ import { LoginResponse } from './models/login-response.interface';
 import { UserService } from '../../../shared/services/user-service';
 import { LOGIN_FORM_CONTROL, LOGIN_LABEL, LoginFormInterface } from './models';
 import { ToastrService } from 'ngx-toastr';
+import { API_ENDPOINT_CONSTANTS, ROUTE_CONSTANT } from '../../../shared/constants';
 
 @Component({
   selector: 'app-login',
@@ -44,12 +45,12 @@ export class Login implements OnInit {
   }
 
   submit() {
-    this.http.post<ApiResponse<LoginResponse>>('/api/authentication/login', this.loginForm.value).subscribe({
+    this.http.post<ApiResponse<LoginResponse>>(API_ENDPOINT_CONSTANTS.AUTHENTICATION.LOGIN, this.loginForm.value).subscribe({
       next: (res) => {
         if(res.success){
           this.toastrService.success(res.message);
           this.userService.setUser(res.data);
-          this.router.navigate(['/dashboard']);
+          this.router.navigate([`/${ROUTE_CONSTANT.DASHBOARD}`]);
         }
       },
       error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')

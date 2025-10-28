@@ -14,6 +14,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { RestaurantConfigInterface } from '../../../../shared/models/restaurant-config.interface';
 import { RestaurantService } from '../../../../shared/services/restaurant-service';
+import { API_ENDPOINT_CONSTANTS } from '../../../../shared/constants';
 
 @Component({
   selector: 'app-available-slot',
@@ -58,21 +59,14 @@ export class AvailableSlot implements OnInit {
   }
 
   private getSlots() {
-    console.log("Data received in AvailableSlot dialog: ", this.data);
     const params = new HttpParams()
     .set('restaurantId', this.data.restaurantId.toString())
     .set('tableId', this.data.tableId.toString())
     .set('bookingDate', this.data.bookingDate);
 
-    this.http.get<ApiResponse<TimeSlot[]>>('/api/usertable/available-slots', {params}).subscribe({
-      next: (res) => {
-        console.log('Available slots:', res);
-        this.bookedSlots = res.data
-      },
-      error: (err) => {
-        console.error('Error fetching available slots:', err);
-        this.toastrService.error('Failed to load available slots. Please try again later.', 'Error');
-      }
+    this.http.get<ApiResponse<TimeSlot[]>>(API_ENDPOINT_CONSTANTS.USER_TABLE.AVAILABLE_SLOTS, {params}).subscribe({
+      next: (res) => this.bookedSlots = res.data,
+      error: () => this.toastrService.error('Failed to load available slots. Please try again later.', 'Error')
     })
   }
 
