@@ -13,7 +13,7 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpGet]
     public async Task<IActionResult> GetMenu(CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuService.GetMenuAsync(Request.Cookies["RefreshToken"]!, cancellationToken);
+        ApiResponse response = await menuService.GetMenuAsync(Request.Headers["RefreshToken"].FirstOrDefault()!, cancellationToken);
         return ResponseHandler(response);
     }        
     #endregion
@@ -23,7 +23,7 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpGet("menuList")]
     public async Task<IActionResult> GetMenuList(CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuService.GetAllMenuAsync(Request.Cookies["RefreshToken"]!, cancellationToken);
+        ApiResponse response = await menuService.GetAllMenuAsync(Request.Headers["RefreshToken"].FirstOrDefault()!, cancellationToken);
         return ResponseHandler(response);
     }   
     #endregion

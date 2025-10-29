@@ -1,4 +1,5 @@
-﻿using System.Net;
+﻿using System.Data;
+using System.Net;
 using System.Text.Json;
 using static CMS.Common.Constants.Constant;
 
@@ -30,11 +31,21 @@ public class ExceptionMiddleware
     private static Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
         context.Response.ContentType = "application/json";
-        context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+        context.Response.StatusCode = exception switch
+        {
+            KeyNotFoundException => (int)HttpStatusCode.NotFound,
+            NullReferenceException => (int)HttpStatusCode.BadRequest,
+            UnauthorizedAccessException => (int)HttpStatusCode.Unauthorized,
+            DuplicateNameException => (int)HttpStatusCode.BadRequest,
+            _ => (int)HttpStatusCode.InternalServerError
+        };
 
         string message = exception switch
         {
             KeyNotFoundException => ErrorMessages.ResourceNotFound,
+            NullReferenceException => exception.Message,
+            UnauthorizedAccessException => exception.Message,
+            DuplicateNameException => exception.Message,
             _ => ErrorMessages.InternalServerError
         };
 

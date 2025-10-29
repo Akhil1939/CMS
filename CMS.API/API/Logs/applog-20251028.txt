@@ -4703,3 +4703,1811 @@ WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
 2025-10-28 18:05:04.090 +05:30 [INF] Application is shutting down...
 2025-10-28 18:05:04.092 +05:30 [DBG] Hosting stopping
 2025-10-28 18:05:04.099 +05:30 [DBG] Hosting stopped
+2025-10-28 18:09:59.670 +05:30 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2025-10-28 18:10:00.093 +05:30 [WRN] Navigations 'Restaurant.Owner' and 'User.Restaurant' were separated into two relationships since the [ForeignKey] attribute was specified on navigations on both sides.
+2025-10-28 18:10:00.137 +05:30 [WRN] Navigations 'Restaurant.Owner' and 'User.Restaurant' were separated into two relationships since the [ForeignKey] attribute was specified on navigations on both sides.
+2025-10-28 18:10:00.137 +05:30 [WRN] Navigations 'Restaurant.Owner' and 'User.Restaurant' were separated into two relationships since the [ForeignKey] attribute was specified on navigations on both sides.
+2025-10-28 18:10:00.138 +05:30 [WRN] Navigations 'Restaurant.Owner' and 'User.Restaurant' were separated into two relationships since the [ForeignKey] attribute was specified on navigations on both sides.
+2025-10-28 18:10:00.406 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:10:00.415 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:10:00.443 +05:30 [DBG] Created DbConnection. (24ms).
+2025-10-28 18:10:00.449 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.453 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.569 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.571 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.580 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (4ms).
+2025-10-28 18:10:00.587 +05:30 [DBG] Creating DbCommand for 'ExecuteScalar'.
+2025-10-28 18:10:00.593 +05:30 [DBG] Created DbCommand for 'ExecuteScalar' (5ms).
+2025-10-28 18:10:00.594 +05:30 [DBG] Initialized DbCommand for 'ExecuteScalar' (9ms).
+2025-10-28 18:10:00.594 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.652 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.658 +05:30 [DBG] Executing DbCommand [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+2025-10-28 18:10:00.721 +05:30 [INF] Executed DbCommand (61ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+2025-10-28 18:10:00.722 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.723 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (1ms).
+2025-10-28 18:10:00.735 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.735 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.735 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:00.735 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:00.735 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:00.736 +05:30 [DBG] Executing DbCommand [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-28 18:10:00.738 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-28 18:10:00.744 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.745 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 5ms reading results.
+2025-10-28 18:10:00.745 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.745 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:00.746 +05:30 [DBG] Migrating using database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.747 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.747 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.785 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.785 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.785 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:00.785 +05:30 [DBG] Creating DbCommand for 'ExecuteScalar'.
+2025-10-28 18:10:00.785 +05:30 [DBG] Created DbCommand for 'ExecuteScalar' (0ms).
+2025-10-28 18:10:00.785 +05:30 [DBG] Initialized DbCommand for 'ExecuteScalar' (0ms).
+2025-10-28 18:10:00.785 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.785 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.785 +05:30 [DBG] Executing DbCommand [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+2025-10-28 18:10:00.786 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+2025-10-28 18:10:00.786 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.786 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:00.786 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.786 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.825 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.825 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.825 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:00.825 +05:30 [DBG] Creating DbCommand for 'ExecuteScalar'.
+2025-10-28 18:10:00.825 +05:30 [DBG] Created DbCommand for 'ExecuteScalar' (0ms).
+2025-10-28 18:10:00.825 +05:30 [DBG] Initialized DbCommand for 'ExecuteScalar' (0ms).
+2025-10-28 18:10:00.825 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.825 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.825 +05:30 [DBG] Executing DbCommand [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+2025-10-28 18:10:00.826 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+2025-10-28 18:10:00.826 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.826 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:00.826 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.826 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.826 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:00.826 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:00.826 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:00.827 +05:30 [DBG] Executing DbCommand [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-28 18:10:00.827 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-28 18:10:00.827 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.827 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:10:00.827 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.827 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:00.839 +05:30 [INF] No migrations were applied. The database is already up to date.
+2025-10-28 18:10:00.840 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:10:00.842 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:00.842 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:00.869 +05:30 [DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"]
+2025-10-28 18:10:00.930 +05:30 [DBG] Hosting starting
+2025-10-28 18:10:01.010 +05:30 [INF] Now listening on: http://localhost:5220
+2025-10-28 18:10:01.010 +05:30 [DBG] Loaded hosting startup assembly CMS.API
+2025-10-28 18:10:01.010 +05:30 [DBG] Loaded hosting startup assembly Microsoft.AspNetCore.SpaProxy
+2025-10-28 18:10:01.010 +05:30 [DBG] Loaded hosting startup assembly Microsoft.AspNetCore.Watch.BrowserRefresh
+2025-10-28 18:10:01.011 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-28 18:10:01.011 +05:30 [INF] Hosting environment: Development
+2025-10-28 18:10:01.011 +05:30 [INF] Content root path: D:\practice\CMS\CMS.API\API
+2025-10-28 18:10:01.011 +05:30 [DBG] Hosting started
+2025-10-28 18:10:01.138 +05:30 [DBG] Connection id "0HNGM3SE87DG1" accepted.
+2025-10-28 18:10:01.139 +05:30 [DBG] Connection id "0HNGM3SE87DG1" started.
+2025-10-28 18:10:01.139 +05:30 [DBG] Connection id "0HNGM3SE87DG2" accepted.
+2025-10-28 18:10:01.139 +05:30 [DBG] Connection id "0HNGM3SE87DG2" started.
+2025-10-28 18:10:01.172 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5220/swagger/index.html - null null
+2025-10-28 18:10:01.178 +05:30 [DBG] Wildcard detected, all requests with hosts will be allowed.
+2025-10-28 18:10:01.204 +05:30 [DBG] 1 candidate(s) found for the request path '/swagger/index.html'
+2025-10-28 18:10:01.208 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' was rejected by constraint 'path':'Microsoft.AspNetCore.Routing.Constraints.NonFileNameRouteConstraint' with value 'swagger/index.html' for the request path '/swagger/index.html'
+2025-10-28 18:10:01.211 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is not valid for the request path '/swagger/index.html'
+2025-10-28 18:10:01.212 +05:30 [DBG] Request did not match any endpoints
+2025-10-28 18:10:01.225 +05:30 [DBG] The request path /swagger/index.html does not match an existing file
+2025-10-28 18:10:01.319 +05:30 [DBG] Response markup is scheduled to include browser refresh script injection.
+2025-10-28 18:10:01.334 +05:30 [DBG] Response markup was updated to include browser refresh script injection.
+2025-10-28 18:10:01.334 +05:30 [DBG] Connection id "0HNGM3SE87DG2" completed keep alive response.
+2025-10-28 18:10:01.340 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5220/swagger/index.html - 200 null text/html;charset=utf-8 168.2924ms
+2025-10-28 18:10:01.349 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5220/_framework/aspnetcore-browser-refresh.js - null null
+2025-10-28 18:10:01.354 +05:30 [DBG] Connection id "0HNGM3SE87DG2" completed keep alive response.
+2025-10-28 18:10:01.356 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5220/_framework/aspnetcore-browser-refresh.js - 200 13732 application/javascript; charset=utf-8 4.4606ms
+2025-10-28 18:10:01.469 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5220/swagger/v1/swagger.json - null null
+2025-10-28 18:10:01.470 +05:30 [DBG] 1 candidate(s) found for the request path '/swagger/v1/swagger.json'
+2025-10-28 18:10:01.471 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' was rejected by constraint 'path':'Microsoft.AspNetCore.Routing.Constraints.NonFileNameRouteConstraint' with value 'swagger/v1/swagger.json' for the request path '/swagger/v1/swagger.json'
+2025-10-28 18:10:01.471 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is not valid for the request path '/swagger/v1/swagger.json'
+2025-10-28 18:10:01.471 +05:30 [DBG] Request did not match any endpoints
+2025-10-28 18:10:01.472 +05:30 [DBG] The request path /swagger/v1/swagger.json does not match an existing file
+2025-10-28 18:10:01.592 +05:30 [DBG] Connection id "0HNGM3SE87DG2" completed keep alive response.
+2025-10-28 18:10:01.592 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5220/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 122.8658ms
+2025-10-28 18:10:05.037 +05:30 [DBG] Failed to connect to the SPA Development proxy.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:50611)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Microsoft.AspNetCore.SpaProxy.SpaProxyLaunchManager.IsSpaProxyRunning(CancellationToken cancellationToken)
+2025-10-28 18:10:05.045 +05:30 [INF] No SPA development server running at https://localhost:50611 found.
+2025-10-28 18:10:05.135 +05:30 [DBG] Watch process 'System.Diagnostics.Process (powershell)' started.
+2025-10-28 18:10:09.207 +05:30 [DBG] Failed to connect to the SPA Development proxy.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:50611)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Microsoft.AspNetCore.SpaProxy.SpaProxyLaunchManager.ProbeSpaDevelopmentServerUrl(HttpClient httpClient, CancellationToken cancellationToken)
+2025-10-28 18:10:14.317 +05:30 [DBG] Failed to connect to the SPA Development proxy.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:50611)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Microsoft.AspNetCore.SpaProxy.SpaProxyLaunchManager.ProbeSpaDevelopmentServerUrl(HttpClient httpClient, CancellationToken cancellationToken)
+2025-10-28 18:10:17.410 +05:30 [INF] SPA development server running at 'https://localhost:50611'
+2025-10-28 18:10:18.042 +05:30 [DBG] Connection id "0HNGM3SE87DG3" accepted.
+2025-10-28 18:10:18.042 +05:30 [DBG] Connection id "0HNGM3SE87DG3" started.
+2025-10-28 18:10:18.043 +05:30 [DBG] Connection id "0HNGM3SE87DG4" accepted.
+2025-10-28 18:10:18.044 +05:30 [DBG] Connection id "0HNGM3SE87DG4" started.
+2025-10-28 18:10:18.044 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/order/order-by-table?tableId=7 - null null
+2025-10-28 18:10:18.058 +05:30 [DBG] 2 candidate(s) found for the request path '/api/order/order-by-table'
+2025-10-28 18:10:18.061 +05:30 [DBG] Endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)' with route pattern 'api/Order/order-by-table' is valid for the request path '/api/order/order-by-table'
+2025-10-28 18:10:18.062 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/order/order-by-table'
+2025-10-28 18:10:18.066 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)'
+2025-10-28 18:10:18.068 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:18.070 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:18.071 +05:30 [WRN] Failed to determine the https port for redirect.
+2025-10-28 18:10:18.073 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)'
+2025-10-28 18:10:18.082 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/usermenu?restaurantId=1 - null null
+2025-10-28 18:10:18.083 +05:30 [DBG] 2 candidate(s) found for the request path '/api/usermenu'
+2025-10-28 18:10:18.083 +05:30 [DBG] Endpoint 'CMS.API.Controllers.UserMenuController.GetMenu (CMS.API)' with route pattern 'api/UserMenu' is valid for the request path '/api/usermenu'
+2025-10-28 18:10:18.083 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/usermenu'
+2025-10-28 18:10:18.084 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.UserMenuController.GetMenu (CMS.API)'
+2025-10-28 18:10:18.084 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:18.084 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:18.084 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.UserMenuController.GetMenu (CMS.API)'
+2025-10-28 18:10:18.109 +05:30 [INF] Route matched with {action = "GetOrderByTableId", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetOrderByTableIdAsync(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.OrderController (CMS.API).
+2025-10-28 18:10:18.109 +05:30 [INF] Route matched with {action = "GetMenu", controller = "UserMenu"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetMenu(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.UserMenuController (CMS.API).
+2025-10-28 18:10:18.111 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:10:18.111 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:10:18.111 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:10:18.111 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:10:18.112 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:18.112 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:18.112 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:10:18.112 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:10:18.112 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:18.112 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:18.114 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.UserMenuController (CMS.API)
+2025-10-28 18:10:18.114 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:18.140 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:10:18.140 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:10:18.141 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.UserMenuController (CMS.API)
+2025-10-28 18:10:18.142 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:18.148 +05:30 [DBG] Attempting to bind parameter 'tableId' of type 'System.Int32' ...
+2025-10-28 18:10:18.148 +05:30 [DBG] Attempting to bind parameter 'restaurantId' of type 'System.Int32' ...
+2025-10-28 18:10:18.150 +05:30 [DBG] Attempting to bind parameter 'tableId' of type 'System.Int32' using the name 'tableId' in request data ...
+2025-10-28 18:10:18.150 +05:30 [DBG] Attempting to bind parameter 'restaurantId' of type 'System.Int32' using the name 'restaurantId' in request data ...
+2025-10-28 18:10:18.151 +05:30 [DBG] Done attempting to bind parameter 'restaurantId' of type 'System.Int32'.
+2025-10-28 18:10:18.151 +05:30 [DBG] Done attempting to bind parameter 'tableId' of type 'System.Int32'.
+2025-10-28 18:10:18.151 +05:30 [DBG] Done attempting to bind parameter 'restaurantId' of type 'System.Int32'.
+2025-10-28 18:10:18.151 +05:30 [DBG] Done attempting to bind parameter 'tableId' of type 'System.Int32'.
+2025-10-28 18:10:18.151 +05:30 [DBG] Attempting to validate the bound parameter 'restaurantId' of type 'System.Int32' ...
+2025-10-28 18:10:18.151 +05:30 [DBG] Attempting to validate the bound parameter 'tableId' of type 'System.Int32' ...
+2025-10-28 18:10:18.157 +05:30 [DBG] Done attempting to validate the bound parameter 'tableId' of type 'System.Int32'.
+2025-10-28 18:10:18.157 +05:30 [DBG] Done attempting to validate the bound parameter 'restaurantId' of type 'System.Int32'.
+2025-10-28 18:10:18.158 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:18.159 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:18.159 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:18.159 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:18.161 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:18.162 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:18.162 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:18.162 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:18.227 +05:30 [DBG] Compiling query expression: 
+'DbSet<Menu>()
+    .AsNoTracking()
+    .Where(x => x.RestaurantId == __restaurantId_0 && !(x.IsDeleted))
+    .Count()'
+2025-10-28 18:10:18.227 +05:30 [DBG] Compiling query expression: 
+'DbSet<Order>()
+    .AsNoTracking()
+    .Where(x => x.TableId == __tableId_0 && !(x.IsComplete))
+    .Select(x => new Order{ 
+        Id = x.Id, 
+        TableId = x.TableId, 
+        TotalAmount = x.TotalAmount, 
+        IsComplete = x.IsComplete, 
+        OrderItems = x.OrderItems
+            .Select(oi => new OrderItem{ 
+                Id = oi.Id, 
+                OrderId = oi.OrderId, 
+                MenuItemId = oi.MenuItemId, 
+                Price = oi.Price, 
+                Quantity = oi.Quantity, 
+                Notes = oi.Notes, 
+                MenuItem = new MenuItem{ Name = oi.MenuItem.Name }
+                 
+            }
+            )
+            .ToList() 
+    }
+    )
+    .FirstOrDefault()'
+2025-10-28 18:10:18.421 +05:30 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+    asyncEnumerable: new SingleQueryingEnumerable<int>(
+        (RelationalQueryContext)queryContext, 
+        RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT CAST(count(*) AS integer)
+            FROM Menus AS m
+            WHERE (m.RestaurantId == @__restaurantId_0) && Not(m.IsDeleted)), 
+        null, 
+        Func<QueryContext, DbDataReader, ResultContext, SingleQueryResultCoordinator, int>, 
+        CMS.Repository.Contexts.AppDbContext, 
+        False, 
+        False, 
+        True
+    ), 
+    cancellationToken: queryContext.CancellationToken)'
+2025-10-28 18:10:18.432 +05:30 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<Order>(
+    asyncEnumerable: new SingleQueryingEnumerable<Order>(
+        (RelationalQueryContext)queryContext, 
+        RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> 0
+                1 -> 1
+                2 -> 2
+                3 -> 3
+                4 -> 4
+                5 -> 5
+                6 -> 6
+                7 -> 7
+                8 -> 8
+                9 -> 9
+                10 -> 10
+                11 -> 11
+            SELECT t.Id, t.TableId, t.TotalAmount, t.IsComplete, t0.Id, t0.OrderId, t0.MenuItemId, t0.Price, t0.Quantity, t0.Notes, t0.Name, t0.Id0
+            FROM 
+            (
+                SELECT TOP(1) o.Id, o.TableId, o.TotalAmount, o.IsComplete
+                FROM Order AS o
+                WHERE (o.TableId == @__tableId_0) && Not(o.IsComplete)
+            ) AS t
+            LEFT JOIN 
+            (
+                SELECT o0.Id, o0.OrderId, o0.MenuItemId, o0.Price, o0.Quantity, o0.Notes, m.Name, m.Id AS Id0
+                FROM OrderItem AS o0
+                INNER JOIN MenuItem AS m ON o0.MenuItemId == m.Id
+            ) AS t0 ON t.Id == t0.OrderId
+            ORDER BY t.Id ASC, t0.Id ASC), 
+        null, 
+        Func<QueryContext, DbDataReader, ResultContext, SingleQueryResultCoordinator, Order>, 
+        CMS.Repository.Contexts.AppDbContext, 
+        False, 
+        False, 
+        True
+    ), 
+    cancellationToken: queryContext.CancellationToken)'
+2025-10-28 18:10:18.444 +05:30 [DBG] Connection id "0HNGM3SE87DG5" accepted.
+2025-10-28 18:10:18.446 +05:30 [DBG] Connection id "0HNGM3SE87DG5" started.
+2025-10-28 18:10:18.446 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/CafeImages/cafe1.png - null null
+2025-10-28 18:10:18.447 +05:30 [DBG] 1 candidate(s) found for the request path '/CafeImages/cafe1.png'
+2025-10-28 18:10:18.447 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' was rejected by constraint 'path':'Microsoft.AspNetCore.Routing.Constraints.NonFileNameRouteConstraint' with value 'CafeImages/cafe1.png' for the request path '/CafeImages/cafe1.png'
+2025-10-28 18:10:18.447 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is not valid for the request path '/CafeImages/cafe1.png'
+2025-10-28 18:10:18.447 +05:30 [DBG] Request did not match any endpoints
+2025-10-28 18:10:18.464 +05:30 [DBG] Connection id "0HNGM3SE87DG5" received FIN.
+2025-10-28 18:10:18.468 +05:30 [DBG] Connection id "0HNGM3SE87DG5" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:10:18.475 +05:30 [INF] Sending file. Request path: '/CafeImages/cafe1.png'. Physical path: 'D:\practice\CMS\CMS.API\API\wwwroot\CafeImages\cafe1.png'
+2025-10-28 18:10:18.478 +05:30 [DBG] Connection id "0HNGM3SE87DG5" disconnecting.
+2025-10-28 18:10:18.479 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:10:18.479 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:10:18.479 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:10:18.480 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:10:18.479 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/CafeImages/cafe1.png - 200 101798 image/png 32.1607ms
+2025-10-28 18:10:18.482 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.482 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.483 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.483 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:18.484 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:18.492 +05:30 [DBG] Connection id "0HNGM3SE87DG5" stopped.
+2025-10-28 18:10:18.493 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (9ms).
+2025-10-28 18:10:18.496 +05:30 [DBG] Executing DbCommand [Parameters=[@__restaurantId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Menus" AS m
+WHERE m."RestaurantId" = @__restaurantId_0 AND NOT (m."IsDeleted")
+2025-10-28 18:10:18.518 +05:30 [INF] Executed DbCommand (23ms) [Parameters=[@__restaurantId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Menus" AS m
+WHERE m."RestaurantId" = @__restaurantId_0 AND NOT (m."IsDeleted")
+2025-10-28 18:10:18.539 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.540 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 15ms reading results.
+2025-10-28 18:10:18.542 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.543 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (1ms).
+2025-10-28 18:10:18.549 +05:30 [DBG] Compiling query expression: 
+'DbSet<Menu>()
+    .AsNoTracking()
+    .Where(x => x.RestaurantId == __restaurantId_0 && !(x.IsDeleted))
+    .Select(x => new Menu{ 
+        Id = x.Id, 
+        RestaurantId = x.RestaurantId, 
+        Title = x.Title, 
+        Description = x.Description, 
+        IsActive = x.IsActive, 
+        MenuItems = x.MenuItems
+            .Select(mi => new MenuItem{ 
+                Id = mi.Id, 
+                MenuId = mi.MenuId, 
+                Name = mi.Name, 
+                Description = mi.Description, 
+                Price = mi.Price, 
+                ImageURL = UserMenuService.GenerateImageUrl(
+                    imageFileName: mi.ImageURL, 
+                    httpContext: __P_1), 
+                IsActive = mi.IsActive, 
+                Rattings = mi.Rattings
+                    .Select(r => new Rating{ Score = r.Score }
+                    )
+                    .ToList() 
+            }
+            )
+            .ToList() 
+    }
+    )'
+2025-10-28 18:10:18.574 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.575 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:18.575 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:18.575 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:18.575 +05:30 [DBG] Executing DbCommand [Parameters=[@__tableId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."TableId", t."TotalAmount", t."IsComplete", t0."Id", t0."OrderId", t0."MenuItemId", t0."Price", t0."Quantity", t0."Notes", t0."Name", t0."Id0"
+FROM (
+    SELECT o."Id", o."TableId", o."TotalAmount", o."IsComplete"
+    FROM "Order" AS o
+    WHERE o."TableId" = @__tableId_0 AND NOT (o."IsComplete")
+    LIMIT 1
+) AS t
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t0 ON t."Id" = t0."OrderId"
+ORDER BY t."Id", t0."Id"
+2025-10-28 18:10:18.583 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[@__tableId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."TableId", t."TotalAmount", t."IsComplete", t0."Id", t0."OrderId", t0."MenuItemId", t0."Price", t0."Quantity", t0."Notes", t0."Name", t0."Id0"
+FROM (
+    SELECT o."Id", o."TableId", o."TotalAmount", o."IsComplete"
+    FROM "Order" AS o
+    WHERE o."TableId" = @__tableId_0 AND NOT (o."IsComplete")
+    LIMIT 1
+) AS t
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t0 ON t."Id" = t0."OrderId"
+ORDER BY t."Id", t0."Id"
+2025-10-28 18:10:18.591 +05:30 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-28 18:10:18.594 +05:30 [DBG] Generated query execution expression: 
+'queryContext => new SingleQueryingEnumerable<Menu>(
+    (RelationalQueryContext)queryContext, 
+    RelationalCommandCache.QueryExpression(
+        Client Projections:
+            0 -> 0
+            1 -> 1
+            2 -> 2
+            3 -> 3
+            4 -> 4
+            5 -> 5
+            6 -> 6
+            7 -> 7
+            8 -> 8
+            9 -> 9
+            10 -> 10
+            11 -> 11
+            12 -> 12
+            13 -> 13
+        SELECT m.Id, m.RestaurantId, m.Title, m.Description, m.IsActive, t.Id, t.MenuId, t.Name, t.Description, t.Price, t.ImageURL, t.IsActive, t.Score, t.Id0
+        FROM Menus AS m
+        LEFT JOIN 
+        (
+            SELECT m0.Id, m0.MenuId, m0.Name, m0.Description, m0.Price, m0.ImageURL, m0.IsActive, r.Score, r.Id AS Id0
+            FROM MenuItem AS m0
+            LEFT JOIN Rating AS r ON m0.Id == r.MenuItemId
+        ) AS t ON m.Id == t.MenuId
+        WHERE (m.RestaurantId == @__restaurantId_0) && Not(m.IsDeleted)
+        ORDER BY m.Id ASC, t.Id ASC), 
+    null, 
+    Func<QueryContext, DbDataReader, ResultContext, SingleQueryResultCoordinator, Menu>, 
+    CMS.Repository.Contexts.AppDbContext, 
+    False, 
+    False, 
+    True
+)'
+2025-10-28 18:10:18.598 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.598 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 15ms reading results.
+2025-10-28 18:10:18.598 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.599 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:18.600 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.600 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.600 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:18.600 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:18.600 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:18.600 +05:30 [DBG] Executing DbCommand [Parameters=[@__restaurantId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT m."Id", m."RestaurantId", m."Title", m."Description", m."IsActive", t."Id", t."MenuId", t."Name", t."Description", t."Price", t."ImageURL", t."IsActive", t."Score", t."Id0"
+FROM "Menus" AS m
+LEFT JOIN (
+    SELECT m0."Id", m0."MenuId", m0."Name", m0."Description", m0."Price", m0."ImageURL", m0."IsActive", r."Score", r."Id" AS "Id0"
+    FROM "MenuItem" AS m0
+    LEFT JOIN "Rating" AS r ON m0."Id" = r."MenuItemId"
+) AS t ON m."Id" = t."MenuId"
+WHERE m."RestaurantId" = @__restaurantId_0 AND NOT (m."IsDeleted")
+ORDER BY m."Id", t."Id"
+2025-10-28 18:10:18.607 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[@__restaurantId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT m."Id", m."RestaurantId", m."Title", m."Description", m."IsActive", t."Id", t."MenuId", t."Name", t."Description", t."Price", t."ImageURL", t."IsActive", t."Score", t."Id0"
+FROM "Menus" AS m
+LEFT JOIN (
+    SELECT m0."Id", m0."MenuId", m0."Name", m0."Description", m0."Price", m0."ImageURL", m0."IsActive", r."Score", r."Id" AS "Id0"
+    FROM "MenuItem" AS m0
+    LEFT JOIN "Rating" AS r ON m0."Id" = r."MenuItemId"
+) AS t ON m."Id" = t."MenuId"
+WHERE m."RestaurantId" = @__restaurantId_0 AND NOT (m."IsDeleted")
+ORDER BY m."Id", t."Id"
+2025-10-28 18:10:18.609 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.609 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 2ms reading results.
+2025-10-28 18:10:18.609 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.609 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:18.612 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:10:18.613 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:10:18.614 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:10:18.614 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:10:18.614 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:10:18.615 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:10:18.616 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:10:18.616 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:10:18.616 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:10:18.616 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:10:18.616 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:10:18.616 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:10:18.680 +05:30 [INF] Executed action CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API) in 564.7029ms
+2025-10-28 18:10:18.680 +05:30 [INF] Executed action CMS.API.Controllers.UserMenuController.GetMenu (CMS.API) in 564.6742ms
+2025-10-28 18:10:18.681 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)'
+2025-10-28 18:10:18.681 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.UserMenuController.GetMenu (CMS.API)'
+2025-10-28 18:10:18.683 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:10:18.683 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:10:18.684 +05:30 [DBG] Connection id "0HNGM3SE87DG4" received FIN.
+2025-10-28 18:10:18.684 +05:30 [DBG] Connection id "0HNGM3SE87DG3" received FIN.
+2025-10-28 18:10:18.685 +05:30 [DBG] Connection id "0HNGM3SE87DG3" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:10:18.685 +05:30 [DBG] Connection id "0HNGM3SE87DG3" disconnecting.
+2025-10-28 18:10:18.687 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.689 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (2ms).
+2025-10-28 18:10:18.689 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:18.692 +05:30 [DBG] Connection id "0HNGM3SE87DG4" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:10:18.693 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (3ms).
+2025-10-28 18:10:18.693 +05:30 [DBG] Connection id "0HNGM3SE87DG4" disconnecting.
+2025-10-28 18:10:18.693 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/order/order-by-table?tableId=7 - 200 null application/json; charset=utf-8 649.2234ms
+2025-10-28 18:10:18.693 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/usermenu?restaurantId=1 - 200 null application/json; charset=utf-8 610.9581ms
+2025-10-28 18:10:18.694 +05:30 [DBG] Connection id "0HNGM3SE87DG4" stopped.
+2025-10-28 18:10:18.694 +05:30 [DBG] Connection id "0HNGM3SE87DG3" stopped.
+2025-10-28 18:10:19.500 +05:30 [DBG] Connection id "0HNGM3SE87DG6" accepted.
+2025-10-28 18:10:19.500 +05:30 [DBG] Connection id "0HNGM3SE87DG6" started.
+2025-10-28 18:10:19.501 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/order/order-by-orderid?orderId=19 - null null
+2025-10-28 18:10:19.504 +05:30 [DBG] 2 candidate(s) found for the request path '/api/order/order-by-orderid'
+2025-10-28 18:10:19.504 +05:30 [DBG] Endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)' with route pattern 'api/Order/order-by-orderid' is valid for the request path '/api/order/order-by-orderid'
+2025-10-28 18:10:19.504 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/order/order-by-orderid'
+2025-10-28 18:10:19.504 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)'
+2025-10-28 18:10:19.505 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:19.505 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:19.505 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)'
+2025-10-28 18:10:19.512 +05:30 [INF] Route matched with {action = "GetOrderByOrderId", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetOrderByOrderId(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.OrderController (CMS.API).
+2025-10-28 18:10:19.512 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:10:19.513 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:10:19.513 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:19.513 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:10:19.513 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:19.513 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:19.583 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:10:19.585 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:19.585 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:10:19.586 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' using the name 'orderId' in request data ...
+2025-10-28 18:10:19.586 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:19.586 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:19.586 +05:30 [DBG] Attempting to validate the bound parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:10:19.588 +05:30 [DBG] Done attempting to validate the bound parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:19.588 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:19.588 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:19.588 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:19.589 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:19.595 +05:30 [DBG] Compiling query expression: 
+'DbSet<Order>()
+    .AsNoTracking()
+    .Where(x => x.Id == __orderId_0)
+    .Select(x => new Order{ 
+        Id = x.Id, 
+        Table = new Table{ TableName = x.Table.TableName }
+        , 
+        TotalAmount = x.TotalAmount, 
+        OrderItems = x.OrderItems
+            .Select(oi => new OrderItem{ 
+                Id = oi.Id, 
+                OrderId = oi.OrderId, 
+                MenuItemId = oi.MenuItemId, 
+                Price = oi.Price, 
+                Quantity = oi.Quantity, 
+                Notes = oi.Notes, 
+                MenuItem = new MenuItem{ Name = oi.MenuItem.Name }
+                 
+            }
+            )
+            .ToList(), 
+        CustomerOrder = new CustomerOrder{ 
+            CustomerName = x.CustomerOrder.CustomerName, 
+            CustomerEmail = x.CustomerOrder.CustomerEmail, 
+            CustomerPhoneNo = x.CustomerOrder.CustomerPhoneNo 
+        }
+         
+    }
+    )
+    .FirstOrDefault()'
+2025-10-28 18:10:19.625 +05:30 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<Order>(
+    asyncEnumerable: new SingleQueryingEnumerable<Order>(
+        (RelationalQueryContext)queryContext, 
+        RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> 0
+                1 -> 1
+                2 -> 2
+                3 -> 3
+                4 -> 4
+                5 -> 5
+                6 -> 6
+                7 -> 7
+                8 -> 8
+                9 -> 9
+                10 -> 10
+                11 -> 11
+                12 -> 12
+                13 -> 13
+                14 -> 14
+                15 -> 15
+            SELECT t0.Id, t0.TableName, t0.TotalAmount, t0.Id0, t0.Id1, t1.Id, t1.OrderId, t1.MenuItemId, t1.Price, t1.Quantity, t1.Notes, t1.Name, t1.Id0, t0.CustomerName, t0.CustomerEmail, t0.CustomerPhoneNo
+            FROM 
+            (
+                SELECT TOP(1) o.Id, t.TableName, o.TotalAmount, c.CustomerName, c.CustomerEmail, c.CustomerPhoneNo, t.Id AS Id0, c.Id AS Id1
+                FROM Order AS o
+                INNER JOIN Tables AS t ON o.TableId == t.Id
+                LEFT JOIN CustomerOrder AS c ON o.Id == c.OrderId
+                WHERE o.Id == @__orderId_0
+            ) AS t0
+            LEFT JOIN 
+            (
+                SELECT o0.Id, o0.OrderId, o0.MenuItemId, o0.Price, o0.Quantity, o0.Notes, m.Name, m.Id AS Id0
+                FROM OrderItem AS o0
+                INNER JOIN MenuItem AS m ON o0.MenuItemId == m.Id
+            ) AS t1 ON t0.Id == t1.OrderId
+            ORDER BY t0.Id ASC, t0.Id0 ASC, t0.Id1 ASC, t1.Id ASC), 
+        null, 
+        Func<QueryContext, DbDataReader, ResultContext, SingleQueryResultCoordinator, Order>, 
+        CMS.Repository.Contexts.AppDbContext, 
+        False, 
+        False, 
+        True
+    ), 
+    cancellationToken: queryContext.CancellationToken)'
+2025-10-28 18:10:19.627 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:10:19.627 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:10:19.627 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:19.627 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:19.627 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:19.628 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:19.628 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:19.628 +05:30 [DBG] Executing DbCommand [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:10:19.633 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:10:19.635 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:19.635 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 2ms reading results.
+2025-10-28 18:10:19.635 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:19.636 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:19.645 +05:30 [DBG] Compiling query expression: 
+'DbSet<CustomerOrder>()
+    .AsNoTracking()
+    .Where(x => x.CustomerEmail.ToLower().Equals(__ToLower_0) && !(x.IsApplied))
+    .Count()'
+2025-10-28 18:10:19.651 +05:30 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+    asyncEnumerable: new SingleQueryingEnumerable<int>(
+        (RelationalQueryContext)queryContext, 
+        RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT CAST(count(*) AS integer)
+            FROM CustomerOrder AS c
+            WHERE (lower(c.CustomerEmail) == @__ToLower_0) && Not(c.IsApplied)), 
+        null, 
+        Func<QueryContext, DbDataReader, ResultContext, SingleQueryResultCoordinator, int>, 
+        CMS.Repository.Contexts.AppDbContext, 
+        False, 
+        False, 
+        True
+    ), 
+    cancellationToken: queryContext.CancellationToken)'
+2025-10-28 18:10:19.660 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:19.660 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:19.660 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:19.661 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:19.661 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:19.661 +05:30 [DBG] Executing DbCommand [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:10:19.664 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:10:19.664 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:19.664 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:10:19.665 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:19.665 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:19.666 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:10:19.666 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:10:19.666 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:10:19.666 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:10:19.667 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:10:19.667 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:10:19.675 +05:30 [INF] Executed action CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API) in 161.3364ms
+2025-10-28 18:10:19.675 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)'
+2025-10-28 18:10:19.676 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:10:19.677 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:19.678 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:19.683 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/order/order-by-orderid?orderId=19 - 200 null application/json; charset=utf-8 180.4861ms
+2025-10-28 18:10:19.684 +05:30 [DBG] Connection id "0HNGM3SE87DG6" disconnecting.
+2025-10-28 18:10:19.684 +05:30 [DBG] Connection id "0HNGM3SE87DG6" received FIN.
+2025-10-28 18:10:19.685 +05:30 [DBG] Connection id "0HNGM3SE87DG6" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:10:19.691 +05:30 [DBG] Connection id "0HNGM3SE87DG6" stopped.
+2025-10-28 18:10:21.687 +05:30 [DBG] Connection id "0HNGM3SE87DG7" accepted.
+2025-10-28 18:10:21.687 +05:30 [DBG] Connection id "0HNGM3SE87DG7" started.
+2025-10-28 18:10:21.688 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/order/get-bill-email?orderId=19 - null null
+2025-10-28 18:10:21.688 +05:30 [DBG] 2 candidate(s) found for the request path '/api/order/get-bill-email'
+2025-10-28 18:10:21.688 +05:30 [DBG] Endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)' with route pattern 'api/Order/get-bill-email' is valid for the request path '/api/order/get-bill-email'
+2025-10-28 18:10:21.688 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/order/get-bill-email'
+2025-10-28 18:10:21.688 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)'
+2025-10-28 18:10:21.688 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:21.688 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:21.688 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)'
+2025-10-28 18:10:21.692 +05:30 [INF] Route matched with {action = "GetBillInEmail", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetBillInEmail(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.OrderController (CMS.API).
+2025-10-28 18:10:21.692 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:10:21.692 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:10:21.692 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:21.692 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:10:21.692 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:21.692 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:21.696 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:10:21.700 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:21.701 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:10:21.701 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' using the name 'orderId' in request data ...
+2025-10-28 18:10:21.701 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:21.701 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:21.701 +05:30 [DBG] Attempting to validate the bound parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:10:21.701 +05:30 [DBG] Done attempting to validate the bound parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:21.701 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:21.701 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:21.701 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:21.701 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:21.708 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:10:21.708 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:10:21.708 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:21.708 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:21.708 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:21.708 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:21.708 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:21.708 +05:30 [DBG] Executing DbCommand [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:10:21.712 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:10:21.715 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:21.716 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 2ms reading results.
+2025-10-28 18:10:21.716 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:21.717 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:21.718 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:21.718 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:21.718 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:21.718 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:21.718 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:21.719 +05:30 [DBG] Executing DbCommand [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:10:21.720 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:10:21.720 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:21.720 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:10:21.720 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:21.724 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (3ms).
+2025-10-28 18:10:25.434 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:10:25.434 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:10:25.434 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:10:25.434 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:10:25.434 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:10:25.434 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:10:25.434 +05:30 [INF] Executed action CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API) in 3741.5147ms
+2025-10-28 18:10:25.435 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)'
+2025-10-28 18:10:25.435 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:10:25.435 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:25.435 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:25.435 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/order/get-bill-email?orderId=19 - 200 null application/json; charset=utf-8 3747.2609ms
+2025-10-28 18:10:25.436 +05:30 [DBG] Connection id "0HNGM3SE87DG7" received FIN.
+2025-10-28 18:10:25.436 +05:30 [DBG] Connection id "0HNGM3SE87DG7" disconnecting.
+2025-10-28 18:10:25.436 +05:30 [DBG] Connection id "0HNGM3SE87DG7" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:10:25.437 +05:30 [DBG] Connection id "0HNGM3SE87DG7" stopped.
+2025-10-28 18:10:52.177 +05:30 [DBG] Connection id "0HNGM3SE87DG8" accepted.
+2025-10-28 18:10:52.177 +05:30 [DBG] Connection id "0HNGM3SE87DG8" started.
+2025-10-28 18:10:52.178 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/usermenu?restaurantId=1 - null null
+2025-10-28 18:10:52.178 +05:30 [DBG] 2 candidate(s) found for the request path '/api/usermenu'
+2025-10-28 18:10:52.178 +05:30 [DBG] Endpoint 'CMS.API.Controllers.UserMenuController.GetMenu (CMS.API)' with route pattern 'api/UserMenu' is valid for the request path '/api/usermenu'
+2025-10-28 18:10:52.178 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/usermenu'
+2025-10-28 18:10:52.178 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.UserMenuController.GetMenu (CMS.API)'
+2025-10-28 18:10:52.178 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:52.178 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:52.178 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.UserMenuController.GetMenu (CMS.API)'
+2025-10-28 18:10:52.178 +05:30 [INF] Route matched with {action = "GetMenu", controller = "UserMenu"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetMenu(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.UserMenuController (CMS.API).
+2025-10-28 18:10:52.178 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:10:52.178 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:10:52.179 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:52.179 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:10:52.179 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:52.179 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.UserMenuController (CMS.API)
+2025-10-28 18:10:52.180 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:10:52.180 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.UserMenuController (CMS.API)
+2025-10-28 18:10:52.181 +05:30 [DBG] Attempting to bind parameter 'restaurantId' of type 'System.Int32' ...
+2025-10-28 18:10:52.181 +05:30 [DBG] Attempting to bind parameter 'restaurantId' of type 'System.Int32' using the name 'restaurantId' in request data ...
+2025-10-28 18:10:52.181 +05:30 [DBG] Done attempting to bind parameter 'restaurantId' of type 'System.Int32'.
+2025-10-28 18:10:52.181 +05:30 [DBG] Done attempting to bind parameter 'restaurantId' of type 'System.Int32'.
+2025-10-28 18:10:52.181 +05:30 [DBG] Attempting to validate the bound parameter 'restaurantId' of type 'System.Int32' ...
+2025-10-28 18:10:52.181 +05:30 [DBG] Done attempting to validate the bound parameter 'restaurantId' of type 'System.Int32'.
+2025-10-28 18:10:52.181 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:52.181 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:52.181 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:52.181 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:52.183 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:10:52.183 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:10:52.183 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.183 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.183 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:52.183 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:52.184 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:52.184 +05:30 [DBG] Executing DbCommand [Parameters=[@__restaurantId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Menus" AS m
+WHERE m."RestaurantId" = @__restaurantId_0 AND NOT (m."IsDeleted")
+2025-10-28 18:10:52.207 +05:30 [INF] Executed DbCommand (23ms) [Parameters=[@__restaurantId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Menus" AS m
+WHERE m."RestaurantId" = @__restaurantId_0 AND NOT (m."IsDeleted")
+2025-10-28 18:10:52.209 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.209 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:10:52.209 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.209 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:52.225 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.227 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.227 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:52.227 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:52.227 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:52.227 +05:30 [DBG] Executing DbCommand [Parameters=[@__restaurantId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT m."Id", m."RestaurantId", m."Title", m."Description", m."IsActive", t."Id", t."MenuId", t."Name", t."Description", t."Price", t."ImageURL", t."IsActive", t."Score", t."Id0"
+FROM "Menus" AS m
+LEFT JOIN (
+    SELECT m0."Id", m0."MenuId", m0."Name", m0."Description", m0."Price", m0."ImageURL", m0."IsActive", r."Score", r."Id" AS "Id0"
+    FROM "MenuItem" AS m0
+    LEFT JOIN "Rating" AS r ON m0."Id" = r."MenuItemId"
+) AS t ON m."Id" = t."MenuId"
+WHERE m."RestaurantId" = @__restaurantId_0 AND NOT (m."IsDeleted")
+ORDER BY m."Id", t."Id"
+2025-10-28 18:10:52.228 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__restaurantId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT m."Id", m."RestaurantId", m."Title", m."Description", m."IsActive", t."Id", t."MenuId", t."Name", t."Description", t."Price", t."ImageURL", t."IsActive", t."Score", t."Id0"
+FROM "Menus" AS m
+LEFT JOIN (
+    SELECT m0."Id", m0."MenuId", m0."Name", m0."Description", m0."Price", m0."ImageURL", m0."IsActive", r."Score", r."Id" AS "Id0"
+    FROM "MenuItem" AS m0
+    LEFT JOIN "Rating" AS r ON m0."Id" = r."MenuItemId"
+) AS t ON m."Id" = t."MenuId"
+WHERE m."RestaurantId" = @__restaurantId_0 AND NOT (m."IsDeleted")
+ORDER BY m."Id", t."Id"
+2025-10-28 18:10:52.240 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.241 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 1ms reading results.
+2025-10-28 18:10:52.241 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.241 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:52.241 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:10:52.306 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:10:52.306 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:10:52.306 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:10:52.306 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:10:52.307 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:10:52.307 +05:30 [INF] Executed action CMS.API.Controllers.UserMenuController.GetMenu (CMS.API) in 127.9313ms
+2025-10-28 18:10:52.307 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.UserMenuController.GetMenu (CMS.API)'
+2025-10-28 18:10:52.307 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:10:52.307 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.307 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:52.326 +05:30 [DBG] Connection id "0HNGM3SE87DG8" received FIN.
+2025-10-28 18:10:52.340 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/usermenu?restaurantId=1 - 200 null application/json; charset=utf-8 162.2033ms
+2025-10-28 18:10:52.340 +05:30 [DBG] Connection id "0HNGM3SE87DG8" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:10:52.340 +05:30 [DBG] Connection id "0HNGM3SE87DG8" disconnecting.
+2025-10-28 18:10:52.340 +05:30 [DBG] Connection id "0HNGM3SE87DG8" stopped.
+2025-10-28 18:10:52.604 +05:30 [DBG] Connection id "0HNGM3SE87DG9" accepted.
+2025-10-28 18:10:52.604 +05:30 [DBG] Connection id "0HNGM3SE87DG9" started.
+2025-10-28 18:10:52.604 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/order/order-by-table?tableId=7 - null null
+2025-10-28 18:10:52.605 +05:30 [DBG] 2 candidate(s) found for the request path '/api/order/order-by-table'
+2025-10-28 18:10:52.605 +05:30 [DBG] Endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)' with route pattern 'api/Order/order-by-table' is valid for the request path '/api/order/order-by-table'
+2025-10-28 18:10:52.605 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/order/order-by-table'
+2025-10-28 18:10:52.605 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)'
+2025-10-28 18:10:52.605 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:52.605 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:52.605 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)'
+2025-10-28 18:10:52.605 +05:30 [INF] Route matched with {action = "GetOrderByTableId", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetOrderByTableIdAsync(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.OrderController (CMS.API).
+2025-10-28 18:10:52.605 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:10:52.605 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:10:52.605 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:52.605 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:10:52.605 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:52.605 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:52.606 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:10:52.606 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:52.606 +05:30 [DBG] Attempting to bind parameter 'tableId' of type 'System.Int32' ...
+2025-10-28 18:10:52.606 +05:30 [DBG] Attempting to bind parameter 'tableId' of type 'System.Int32' using the name 'tableId' in request data ...
+2025-10-28 18:10:52.606 +05:30 [DBG] Done attempting to bind parameter 'tableId' of type 'System.Int32'.
+2025-10-28 18:10:52.606 +05:30 [DBG] Done attempting to bind parameter 'tableId' of type 'System.Int32'.
+2025-10-28 18:10:52.606 +05:30 [DBG] Attempting to validate the bound parameter 'tableId' of type 'System.Int32' ...
+2025-10-28 18:10:52.606 +05:30 [DBG] Done attempting to validate the bound parameter 'tableId' of type 'System.Int32'.
+2025-10-28 18:10:52.606 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:52.606 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:52.606 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:52.606 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:52.607 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:10:52.607 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:10:52.607 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.607 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.607 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:52.607 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:52.607 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:52.607 +05:30 [DBG] Executing DbCommand [Parameters=[@__tableId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."TableId", t."TotalAmount", t."IsComplete", t0."Id", t0."OrderId", t0."MenuItemId", t0."Price", t0."Quantity", t0."Notes", t0."Name", t0."Id0"
+FROM (
+    SELECT o."Id", o."TableId", o."TotalAmount", o."IsComplete"
+    FROM "Order" AS o
+    WHERE o."TableId" = @__tableId_0 AND NOT (o."IsComplete")
+    LIMIT 1
+) AS t
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t0 ON t."Id" = t0."OrderId"
+ORDER BY t."Id", t0."Id"
+2025-10-28 18:10:52.612 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@__tableId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."TableId", t."TotalAmount", t."IsComplete", t0."Id", t0."OrderId", t0."MenuItemId", t0."Price", t0."Quantity", t0."Notes", t0."Name", t0."Id0"
+FROM (
+    SELECT o."Id", o."TableId", o."TotalAmount", o."IsComplete"
+    FROM "Order" AS o
+    WHERE o."TableId" = @__tableId_0 AND NOT (o."IsComplete")
+    LIMIT 1
+) AS t
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t0 ON t."Id" = t0."OrderId"
+ORDER BY t."Id", t0."Id"
+2025-10-28 18:10:52.612 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.613 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:10:52.613 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.613 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:52.613 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:10:52.614 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:10:52.614 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:10:52.614 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:10:52.614 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:10:52.615 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:10:52.615 +05:30 [INF] Executed action CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API) in 10.1988ms
+2025-10-28 18:10:52.620 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)'
+2025-10-28 18:10:52.621 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:10:52.621 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:52.621 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:52.622 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/order/order-by-table?tableId=7 - 200 null application/json; charset=utf-8 17.0848ms
+2025-10-28 18:10:52.622 +05:30 [DBG] Connection id "0HNGM3SE87DG9" disconnecting.
+2025-10-28 18:10:52.622 +05:30 [DBG] Connection id "0HNGM3SE87DG9" stopped.
+2025-10-28 18:10:52.625 +05:30 [DBG] Connection id "0HNGM3SE87DG9" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:10:53.512 +05:30 [DBG] Connection id "0HNGM3SE87DGA" accepted.
+2025-10-28 18:10:53.512 +05:30 [DBG] Connection id "0HNGM3SE87DGA" started.
+2025-10-28 18:10:53.513 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/order/order-by-orderid?orderId=19 - null null
+2025-10-28 18:10:53.513 +05:30 [DBG] 2 candidate(s) found for the request path '/api/order/order-by-orderid'
+2025-10-28 18:10:53.513 +05:30 [DBG] Endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)' with route pattern 'api/Order/order-by-orderid' is valid for the request path '/api/order/order-by-orderid'
+2025-10-28 18:10:53.513 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/order/order-by-orderid'
+2025-10-28 18:10:53.513 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)'
+2025-10-28 18:10:53.513 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:53.513 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:53.514 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)'
+2025-10-28 18:10:53.514 +05:30 [INF] Route matched with {action = "GetOrderByOrderId", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetOrderByOrderId(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.OrderController (CMS.API).
+2025-10-28 18:10:53.514 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:10:53.514 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:10:53.514 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:53.514 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:10:53.515 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:53.515 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:53.516 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:10:53.516 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:53.516 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:10:53.516 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' using the name 'orderId' in request data ...
+2025-10-28 18:10:53.517 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:53.517 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:53.518 +05:30 [DBG] Attempting to validate the bound parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:10:53.518 +05:30 [DBG] Done attempting to validate the bound parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:53.518 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:53.518 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:53.519 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:53.519 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:53.519 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:10:53.520 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:10:53.521 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:53.521 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:53.522 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:53.522 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:53.522 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:53.522 +05:30 [DBG] Executing DbCommand [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:10:53.530 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:10:53.530 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:53.531 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:10:53.531 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:53.531 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:53.532 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:53.533 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:53.533 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:53.533 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:53.533 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:53.533 +05:30 [DBG] Executing DbCommand [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:10:53.537 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:10:53.538 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:53.538 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:10:53.538 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:53.538 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:53.539 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:10:53.539 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:10:53.539 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:10:53.539 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:10:53.539 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:10:53.539 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:10:53.539 +05:30 [INF] Executed action CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API) in 24.3535ms
+2025-10-28 18:10:53.539 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)'
+2025-10-28 18:10:53.540 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:10:53.540 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:53.540 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:53.540 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/order/order-by-orderid?orderId=19 - 200 null application/json; charset=utf-8 27.296ms
+2025-10-28 18:10:53.541 +05:30 [DBG] Connection id "0HNGM3SE87DGA" disconnecting.
+2025-10-28 18:10:53.542 +05:30 [DBG] Connection id "0HNGM3SE87DGA" stopped.
+2025-10-28 18:10:53.542 +05:30 [DBG] Connection id "0HNGM3SE87DGA" received FIN.
+2025-10-28 18:10:53.542 +05:30 [DBG] Connection id "0HNGM3SE87DGA" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:10:55.770 +05:30 [DBG] Connection id "0HNGM3SE87DGB" accepted.
+2025-10-28 18:10:55.770 +05:30 [DBG] Connection id "0HNGM3SE87DGB" started.
+2025-10-28 18:10:55.770 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/order/get-bill-email?orderId=19 - null null
+2025-10-28 18:10:55.770 +05:30 [DBG] 2 candidate(s) found for the request path '/api/order/get-bill-email'
+2025-10-28 18:10:55.770 +05:30 [DBG] Endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)' with route pattern 'api/Order/get-bill-email' is valid for the request path '/api/order/get-bill-email'
+2025-10-28 18:10:55.770 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/order/get-bill-email'
+2025-10-28 18:10:55.770 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)'
+2025-10-28 18:10:55.771 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:55.771 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:10:55.771 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)'
+2025-10-28 18:10:55.771 +05:30 [INF] Route matched with {action = "GetBillInEmail", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetBillInEmail(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.OrderController (CMS.API).
+2025-10-28 18:10:55.771 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:10:55.771 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:10:55.771 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:55.771 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:10:55.771 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:10:55.771 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:55.771 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:10:55.771 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:10:55.772 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:10:55.772 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' using the name 'orderId' in request data ...
+2025-10-28 18:10:55.772 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:55.772 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:55.772 +05:30 [DBG] Attempting to validate the bound parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:10:55.772 +05:30 [DBG] Done attempting to validate the bound parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:10:55.772 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:55.772 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:55.772 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:10:55.772 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:10:55.772 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:10:55.772 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:10:55.772 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:55.772 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:55.772 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:55.772 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:55.772 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:10:55.772 +05:30 [DBG] Executing DbCommand [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:10:55.774 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:10:55.775 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:55.777 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 2ms reading results.
+2025-10-28 18:10:55.777 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:55.777 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:55.778 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:55.778 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:55.783 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:10:55.783 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (2ms).
+2025-10-28 18:10:55.784 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (2ms).
+2025-10-28 18:10:55.784 +05:30 [DBG] Executing DbCommand [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:10:55.787 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:10:55.787 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:55.787 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:10:55.788 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:55.788 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:59.597 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:10:59.597 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:10:59.597 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:10:59.597 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:10:59.597 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:10:59.597 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:10:59.597 +05:30 [INF] Executed action CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API) in 3825.9228ms
+2025-10-28 18:10:59.597 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)'
+2025-10-28 18:10:59.597 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:10:59.597 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:10:59.597 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:10:59.597 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/order/get-bill-email?orderId=19 - 200 null application/json; charset=utf-8 3826.7032ms
+2025-10-28 18:10:59.598 +05:30 [DBG] Connection id "0HNGM3SE87DGB" disconnecting.
+2025-10-28 18:10:59.598 +05:30 [DBG] Connection id "0HNGM3SE87DGB" stopped.
+2025-10-28 18:10:59.598 +05:30 [DBG] Connection id "0HNGM3SE87DGB" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:11:21.680 +05:30 [DBG] Connection id "0HNGM3SE87DG1" received FIN.
+2025-10-28 18:11:21.680 +05:30 [DBG] Connection id "0HNGM3SE87DG1" disconnecting.
+2025-10-28 18:11:21.680 +05:30 [DBG] Connection id "0HNGM3SE87DG1" stopped.
+2025-10-28 18:11:21.680 +05:30 [DBG] Connection id "0HNGM3SE87DG1" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:11:21.682 +05:30 [DBG] Connection id "0HNGM3SE87DGC" accepted.
+2025-10-28 18:11:21.682 +05:30 [DBG] Connection id "0HNGM3SE87DGC" started.
+2025-10-28 18:11:21.682 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/order/order-by-orderid?orderId=19 - null null
+2025-10-28 18:11:21.682 +05:30 [DBG] 2 candidate(s) found for the request path '/api/order/order-by-orderid'
+2025-10-28 18:11:21.683 +05:30 [DBG] Endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)' with route pattern 'api/Order/order-by-orderid' is valid for the request path '/api/order/order-by-orderid'
+2025-10-28 18:11:21.683 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/order/order-by-orderid'
+2025-10-28 18:11:21.683 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)'
+2025-10-28 18:11:21.683 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:11:21.683 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:11:21.683 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)'
+2025-10-28 18:11:21.683 +05:30 [INF] Route matched with {action = "GetOrderByOrderId", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetOrderByOrderId(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.OrderController (CMS.API).
+2025-10-28 18:11:21.684 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:11:21.684 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:11:21.684 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:11:21.684 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:11:21.684 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:11:21.684 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:11:21.685 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:11:21.685 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:11:21.685 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:11:21.686 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' using the name 'orderId' in request data ...
+2025-10-28 18:11:21.686 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:11:21.686 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:11:21.686 +05:30 [DBG] Attempting to validate the bound parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:11:21.686 +05:30 [DBG] Done attempting to validate the bound parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:11:21.686 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:11:21.686 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:11:21.687 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:11:21.687 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:11:21.688 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:11:21.688 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:11:21.688 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:21.689 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:21.690 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:11:21.690 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:21.690 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:21.690 +05:30 [DBG] Executing DbCommand [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:11:21.692 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:11:21.692 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:21.693 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:11:21.693 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:21.693 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:21.694 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:21.694 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:21.694 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:11:21.694 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:21.694 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:21.694 +05:30 [DBG] Executing DbCommand [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:11:21.698 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:11:21.699 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:21.699 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:11:21.699 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:21.699 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:21.699 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:11:21.700 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:11:21.700 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:11:21.700 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:11:21.700 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:11:21.700 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:11:21.700 +05:30 [INF] Executed action CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API) in 16.2028ms
+2025-10-28 18:11:21.701 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.OrderController.GetOrderByOrderId (CMS.API)'
+2025-10-28 18:11:21.701 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:11:21.703 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:21.704 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:21.704 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/order/order-by-orderid?orderId=19 - 200 null application/json; charset=utf-8 21.7433ms
+2025-10-28 18:11:21.704 +05:30 [DBG] Connection id "0HNGM3SE87DGC" disconnecting.
+2025-10-28 18:11:21.704 +05:30 [DBG] Connection id "0HNGM3SE87DGC" stopped.
+2025-10-28 18:11:21.705 +05:30 [DBG] Connection id "0HNGM3SE87DGC" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:11:22.772 +05:30 [DBG] Connection id "0HNGM3SE87DGD" accepted.
+2025-10-28 18:11:22.772 +05:30 [DBG] Connection id "0HNGM3SE87DGD" started.
+2025-10-28 18:11:22.772 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/order/get-bill-email?orderId=19 - null null
+2025-10-28 18:11:22.773 +05:30 [DBG] 2 candidate(s) found for the request path '/api/order/get-bill-email'
+2025-10-28 18:11:22.773 +05:30 [DBG] Endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)' with route pattern 'api/Order/get-bill-email' is valid for the request path '/api/order/get-bill-email'
+2025-10-28 18:11:22.773 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/order/get-bill-email'
+2025-10-28 18:11:22.773 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)'
+2025-10-28 18:11:22.773 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:11:22.773 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:11:22.773 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)'
+2025-10-28 18:11:22.773 +05:30 [INF] Route matched with {action = "GetBillInEmail", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetBillInEmail(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.OrderController (CMS.API).
+2025-10-28 18:11:22.773 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:11:22.773 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:11:22.773 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:11:22.773 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:11:22.773 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:11:22.773 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:11:22.773 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:11:22.774 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:11:22.774 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:11:22.774 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' using the name 'orderId' in request data ...
+2025-10-28 18:11:22.774 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:11:22.774 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:11:22.774 +05:30 [DBG] Attempting to validate the bound parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:11:22.774 +05:30 [DBG] Done attempting to validate the bound parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:11:22.774 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:11:22.774 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:11:22.774 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:11:22.774 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:11:22.774 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:11:22.774 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:11:22.774 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:22.774 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:22.774 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:11:22.774 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:22.774 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:22.775 +05:30 [DBG] Executing DbCommand [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:11:22.777 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."TableName", t0."TotalAmount", t0."Id0", t0."Id1", t1."Id", t1."OrderId", t1."MenuItemId", t1."Price", t1."Quantity", t1."Notes", t1."Name", t1."Id0", t0."CustomerName", t0."CustomerEmail", t0."CustomerPhoneNo"
+FROM (
+    SELECT o."Id", t."TableName", o."TotalAmount", c."CustomerName", c."CustomerEmail", c."CustomerPhoneNo", t."Id" AS "Id0", c."Id" AS "Id1"
+    FROM "Order" AS o
+    INNER JOIN "Tables" AS t ON o."TableId" = t."Id"
+    LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+    WHERE o."Id" = @__orderId_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t1 ON t0."Id" = t1."OrderId"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t1."Id"
+2025-10-28 18:11:22.777 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:22.777 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:11:22.777 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:22.777 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:22.780 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:22.780 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:22.780 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:11:22.780 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:22.781 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:22.781 +05:30 [DBG] Executing DbCommand [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:11:22.782 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:11:22.782 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:22.782 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:11:22.782 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:22.783 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:26.555 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:11:26.555 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:11:26.555 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:11:26.555 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:11:26.555 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:11:26.555 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:11:26.555 +05:30 [INF] Executed action CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API) in 3781.888ms
+2025-10-28 18:11:26.555 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.OrderController.GetBillInEmail (CMS.API)'
+2025-10-28 18:11:26.555 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:11:26.555 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:26.555 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:26.556 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/order/get-bill-email?orderId=19 - 200 null application/json; charset=utf-8 3782.7403ms
+2025-10-28 18:11:26.556 +05:30 [DBG] Connection id "0HNGM3SE87DGD" disconnecting.
+2025-10-28 18:11:26.556 +05:30 [DBG] Connection id "0HNGM3SE87DGD" stopped.
+2025-10-28 18:11:26.556 +05:30 [DBG] Connection id "0HNGM3SE87DGD" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:11:39.675 +05:30 [DBG] Connection id "0HNGM3SE87DGE" accepted.
+2025-10-28 18:11:39.675 +05:30 [DBG] Connection id "0HNGM3SE87DGE" started.
+2025-10-28 18:11:39.676 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:50611/api/order/mark-as-paid?orderId=19&isDiscount=true&totalAmount=130.5 - application/json 2
+2025-10-28 18:11:39.676 +05:30 [DBG] 1 candidate(s) found for the request path '/api/order/mark-as-paid'
+2025-10-28 18:11:39.676 +05:30 [DBG] Endpoint 'CMS.API.Controllers.OrderController.MarkAsPaid (CMS.API)' with route pattern 'api/Order/mark-as-paid' is valid for the request path '/api/order/mark-as-paid'
+2025-10-28 18:11:39.676 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.OrderController.MarkAsPaid (CMS.API)'
+2025-10-28 18:11:39.676 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:11:39.676 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:11:39.676 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.OrderController.MarkAsPaid (CMS.API)'
+2025-10-28 18:11:39.680 +05:30 [INF] Route matched with {action = "MarkAsPaid", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] MarkAsPaid(Int32, Boolean, System.Decimal, System.Threading.CancellationToken) on controller CMS.API.Controllers.OrderController (CMS.API).
+2025-10-28 18:11:39.680 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:11:39.680 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:11:39.680 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:11:39.680 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:11:39.680 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:11:39.680 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:11:39.682 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:11:39.682 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:11:39.682 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:11:39.682 +05:30 [DBG] Attempting to bind parameter 'orderId' of type 'System.Int32' using the name 'orderId' in request data ...
+2025-10-28 18:11:39.682 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:11:39.682 +05:30 [DBG] Done attempting to bind parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:11:39.682 +05:30 [DBG] Attempting to validate the bound parameter 'orderId' of type 'System.Int32' ...
+2025-10-28 18:11:39.682 +05:30 [DBG] Done attempting to validate the bound parameter 'orderId' of type 'System.Int32'.
+2025-10-28 18:11:39.682 +05:30 [DBG] Attempting to bind parameter 'isDiscount' of type 'System.Boolean' ...
+2025-10-28 18:11:39.683 +05:30 [DBG] Attempting to bind parameter 'isDiscount' of type 'System.Boolean' using the name 'isDiscount' in request data ...
+2025-10-28 18:11:39.683 +05:30 [DBG] Done attempting to bind parameter 'isDiscount' of type 'System.Boolean'.
+2025-10-28 18:11:39.683 +05:30 [DBG] Done attempting to bind parameter 'isDiscount' of type 'System.Boolean'.
+2025-10-28 18:11:39.683 +05:30 [DBG] Attempting to validate the bound parameter 'isDiscount' of type 'System.Boolean' ...
+2025-10-28 18:11:39.683 +05:30 [DBG] Done attempting to validate the bound parameter 'isDiscount' of type 'System.Boolean'.
+2025-10-28 18:11:39.683 +05:30 [DBG] Attempting to bind parameter 'totalAmount' of type 'System.Decimal' ...
+2025-10-28 18:11:39.683 +05:30 [DBG] Attempting to bind parameter 'totalAmount' of type 'System.Decimal' using the name 'totalAmount' in request data ...
+2025-10-28 18:11:39.684 +05:30 [DBG] Done attempting to bind parameter 'totalAmount' of type 'System.Decimal'.
+2025-10-28 18:11:39.684 +05:30 [DBG] Done attempting to bind parameter 'totalAmount' of type 'System.Decimal'.
+2025-10-28 18:11:39.685 +05:30 [DBG] Attempting to validate the bound parameter 'totalAmount' of type 'System.Decimal' ...
+2025-10-28 18:11:39.685 +05:30 [DBG] Done attempting to validate the bound parameter 'totalAmount' of type 'System.Decimal'.
+2025-10-28 18:11:39.685 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:11:39.685 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:11:39.685 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:11:39.685 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:11:39.691 +05:30 [DBG] Compiling query expression: 
+'DbSet<Order>()
+    .AsNoTracking()
+    .Include(x => x.CustomerOrder)
+    .Where(x => x.Id == __orderId_0 && !(x.IsComplete))
+    .FirstOrDefault()'
+2025-10-28 18:11:39.701 +05:30 [DBG] Including navigation: 'Order.CustomerOrder'.
+2025-10-28 18:11:39.747 +05:30 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<Order>(
+    asyncEnumerable: new SingleQueryingEnumerable<Order>(
+        (RelationalQueryContext)queryContext, 
+        RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IProperty, int> { [Property: Order.Id (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Order.CreatedBy (int?), 1], [Property: Order.CreatedDate (DateTime?) ValueGenerated.OnAdd, 2], [Property: Order.IsComplete (bool) Required ValueGenerated.OnAdd, 3], [Property: Order.IsDeleted (bool) Required, 4], [Property: Order.ModifiedBy (int?), 5], [Property: Order.ModifiedDate (DateTime?), 6], [Property: Order.OrderDate (DateTime) Required, 7], [Property: Order.TableId (int) Required FK Index, 8], [Property: Order.TotalAmount (decimal) Required, 9] }
+                1 -> Dictionary<IProperty, int> { [Property: CustomerOrder.Id (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 10], [Property: CustomerOrder.CreatedBy (int?), 11], [Property: CustomerOrder.CreatedDate (DateTime?) ValueGenerated.OnAdd, 12], [Property: CustomerOrder.CustomerEmail (string) Required, 13], [Property: CustomerOrder.CustomerName (string) Required, 14], [Property: CustomerOrder.CustomerPhoneNo (string) Required, 15], [Property: CustomerOrder.IsApplied (bool) Required ValueGenerated.OnAdd, 16], [Property: CustomerOrder.IsDeleted (bool) Required, 17], [Property: CustomerOrder.ModifiedBy (int?), 18], [Property: CustomerOrder.ModifiedDate (DateTime?), 19], [Property: CustomerOrder.OTP (string) Required, 20], [Property: CustomerOrder.OrderId (int?) FK Index, 21] }
+            SELECT TOP(1) o.Id, o.CreatedBy, o.CreatedDate, o.IsComplete, o.IsDeleted, o.ModifiedBy, o.ModifiedDate, o.OrderDate, o.TableId, o.TotalAmount, c.Id, c.CreatedBy, c.CreatedDate, c.CustomerEmail, c.CustomerName, c.CustomerPhoneNo, c.IsApplied, c.IsDeleted, c.ModifiedBy, c.ModifiedDate, c.OTP, c.OrderId
+            FROM Order AS o
+            LEFT JOIN CustomerOrder AS c ON o.Id == c.OrderId
+            WHERE (o.Id == @__orderId_0) && Not(o.IsComplete)), 
+        null, 
+        Func<QueryContext, DbDataReader, ResultContext, SingleQueryResultCoordinator, Order>, 
+        CMS.Repository.Contexts.AppDbContext, 
+        False, 
+        False, 
+        True
+    ), 
+    cancellationToken: queryContext.CancellationToken)'
+2025-10-28 18:11:39.750 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:11:39.750 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:11:39.750 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.750 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.751 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:11:39.751 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:39.751 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:39.751 +05:30 [DBG] Executing DbCommand [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o."Id", o."CreatedBy", o."CreatedDate", o."IsComplete", o."IsDeleted", o."ModifiedBy", o."ModifiedDate", o."OrderDate", o."TableId", o."TotalAmount", c."Id", c."CreatedBy", c."CreatedDate", c."CustomerEmail", c."CustomerName", c."CustomerPhoneNo", c."IsApplied", c."IsDeleted", c."ModifiedBy", c."ModifiedDate", c."OTP", c."OrderId"
+FROM "Order" AS o
+LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+WHERE o."Id" = @__orderId_0 AND NOT (o."IsComplete")
+LIMIT 1
+2025-10-28 18:11:39.755 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__orderId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o."Id", o."CreatedBy", o."CreatedDate", o."IsComplete", o."IsDeleted", o."ModifiedBy", o."ModifiedDate", o."OrderDate", o."TableId", o."TotalAmount", c."Id", c."CreatedBy", c."CreatedDate", c."CustomerEmail", c."CustomerName", c."CustomerPhoneNo", c."IsApplied", c."IsDeleted", c."ModifiedBy", c."ModifiedDate", c."OTP", c."OrderId"
+FROM "Order" AS o
+LEFT JOIN "CustomerOrder" AS c ON o."Id" = c."OrderId"
+WHERE o."Id" = @__orderId_0 AND NOT (o."IsComplete")
+LIMIT 1
+2025-10-28 18:11:39.765 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.765 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 9ms reading results.
+2025-10-28 18:11:39.765 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.765 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:39.774 +05:30 [DBG] Compiling query expression: 
+'DbSet<CustomerOrder>()
+    .AsNoTracking()
+    .Where(x => x.CustomerEmail.ToLower().Equals(__ToLower_0) && !(x.IsApplied))'
+2025-10-28 18:11:39.777 +05:30 [DBG] Generated query execution expression: 
+'queryContext => new SingleQueryingEnumerable<CustomerOrder>(
+    (RelationalQueryContext)queryContext, 
+    RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> Dictionary<IProperty, int> { [Property: CustomerOrder.Id (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: CustomerOrder.CreatedBy (int?), 1], [Property: CustomerOrder.CreatedDate (DateTime?) ValueGenerated.OnAdd, 2], [Property: CustomerOrder.CustomerEmail (string) Required, 3], [Property: CustomerOrder.CustomerName (string) Required, 4], [Property: CustomerOrder.CustomerPhoneNo (string) Required, 5], [Property: CustomerOrder.IsApplied (bool) Required ValueGenerated.OnAdd, 6], [Property: CustomerOrder.IsDeleted (bool) Required, 7], [Property: CustomerOrder.ModifiedBy (int?), 8], [Property: CustomerOrder.ModifiedDate (DateTime?), 9], [Property: CustomerOrder.OTP (string) Required, 10], [Property: CustomerOrder.OrderId (int?) FK Index, 11] }
+        SELECT c.Id, c.CreatedBy, c.CreatedDate, c.CustomerEmail, c.CustomerName, c.CustomerPhoneNo, c.IsApplied, c.IsDeleted, c.ModifiedBy, c.ModifiedDate, c.OTP, c.OrderId
+        FROM CustomerOrder AS c
+        WHERE (lower(c.CustomerEmail) == @__ToLower_0) && Not(c.IsApplied)), 
+    null, 
+    Func<QueryContext, DbDataReader, ResultContext, SingleQueryResultCoordinator, CustomerOrder>, 
+    CMS.Repository.Contexts.AppDbContext, 
+    False, 
+    False, 
+    True
+)'
+2025-10-28 18:11:39.778 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.778 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.779 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:11:39.779 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:39.779 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:39.779 +05:30 [DBG] Executing DbCommand [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CreatedBy", c."CreatedDate", c."CustomerEmail", c."CustomerName", c."CustomerPhoneNo", c."IsApplied", c."IsDeleted", c."ModifiedBy", c."ModifiedDate", c."OTP", c."OrderId"
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:11:39.780 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CreatedBy", c."CreatedDate", c."CustomerEmail", c."CustomerName", c."CustomerPhoneNo", c."IsApplied", c."IsDeleted", c."ModifiedBy", c."ModifiedDate", c."OTP", c."OrderId"
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:11:39.781 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.781 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:11:39.781 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.781 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:39.781 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.781 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.781 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:11:39.781 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:39.781 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:39.781 +05:30 [DBG] Executing DbCommand [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CreatedBy", c."CreatedDate", c."CustomerEmail", c."CustomerName", c."CustomerPhoneNo", c."IsApplied", c."IsDeleted", c."ModifiedBy", c."ModifiedDate", c."OTP", c."OrderId"
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:11:39.782 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__ToLower_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CreatedBy", c."CreatedDate", c."CustomerEmail", c."CustomerName", c."CustomerPhoneNo", c."IsApplied", c."IsDeleted", c."ModifiedBy", c."ModifiedDate", c."OTP", c."OrderId"
+FROM "CustomerOrder" AS c
+WHERE lower(c."CustomerEmail") = @__ToLower_0 AND NOT (c."IsApplied")
+2025-10-28 18:11:39.782 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.782 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:11:39.782 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.782 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:39.863 +05:30 [DBG] Context 'AppDbContext' started tracking 'CustomerOrder' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:39.864 +05:30 [DBG] Context 'AppDbContext' started tracking 'CustomerOrder' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:39.864 +05:30 [DBG] Context 'AppDbContext' started tracking 'CustomerOrder' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:39.864 +05:30 [DBG] Context 'AppDbContext' started tracking 'CustomerOrder' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:39.864 +05:30 [DBG] Context 'AppDbContext' started tracking 'CustomerOrder' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:39.868 +05:30 [DBG] SaveChanges starting for 'AppDbContext'.
+2025-10-28 18:11:39.871 +05:30 [DBG] DetectChanges starting for 'AppDbContext'.
+2025-10-28 18:11:39.880 +05:30 [DBG] DetectChanges completed for 'AppDbContext'.
+2025-10-28 18:11:39.951 +05:30 [DBG] Executing 5 update commands as a batch.
+2025-10-28 18:11:39.954 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.954 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.955 +05:30 [DBG] Beginning transaction with isolation level 'Unspecified'.
+2025-10-28 18:11:39.959 +05:30 [DBG] Began transaction with isolation level 'ReadCommitted'.
+2025-10-28 18:11:39.961 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:11:39.961 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:39.962 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (1ms).
+2025-10-28 18:11:39.962 +05:30 [DBG] Executing DbCommand [Parameters=[@p11='?' (DbType = Int32), @p0='?' (DbType = Int32), @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?', @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = Int32), @p8='?' (DbType = DateTime), @p9='?', @p10='?' (DbType = Int32), @p23='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = DateTime), @p14='?', @p15='?', @p16='?', @p17='?' (DbType = Boolean), @p18='?' (DbType = Boolean), @p19='?' (DbType = Int32), @p20='?' (DbType = DateTime), @p21='?', @p22='?' (DbType = Int32), @p35='?' (DbType = Int32), @p24='?' (DbType = Int32), @p25='?' (DbType = DateTime), @p26='?', @p27='?', @p28='?', @p29='?' (DbType = Boolean), @p30='?' (DbType = Boolean), @p31='?' (DbType = Int32), @p32='?' (DbType = DateTime), @p33='?', @p34='?' (DbType = Int32), @p47='?' (DbType = Int32), @p36='?' (DbType = Int32), @p37='?' (DbType = DateTime), @p38='?', @p39='?', @p40='?', @p41='?' (DbType = Boolean), @p42='?' (DbType = Boolean), @p43='?' (DbType = Int32), @p44='?' (DbType = DateTime), @p45='?', @p46='?' (DbType = Int32), @p59='?' (DbType = Int32), @p48='?' (DbType = Int32), @p49='?' (DbType = DateTime), @p50='?', @p51='?', @p52='?', @p53='?' (DbType = Boolean), @p54='?' (DbType = Boolean), @p55='?' (DbType = Int32), @p56='?' (DbType = DateTime), @p57='?', @p58='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "CustomerOrder" SET "CreatedBy" = @p0, "CreatedDate" = @p1, "CustomerEmail" = @p2, "CustomerName" = @p3, "CustomerPhoneNo" = @p4, "IsApplied" = @p5, "IsDeleted" = @p6, "ModifiedBy" = @p7, "ModifiedDate" = @p8, "OTP" = @p9, "OrderId" = @p10
+WHERE "Id" = @p11;
+UPDATE "CustomerOrder" SET "CreatedBy" = @p12, "CreatedDate" = @p13, "CustomerEmail" = @p14, "CustomerName" = @p15, "CustomerPhoneNo" = @p16, "IsApplied" = @p17, "IsDeleted" = @p18, "ModifiedBy" = @p19, "ModifiedDate" = @p20, "OTP" = @p21, "OrderId" = @p22
+WHERE "Id" = @p23;
+UPDATE "CustomerOrder" SET "CreatedBy" = @p24, "CreatedDate" = @p25, "CustomerEmail" = @p26, "CustomerName" = @p27, "CustomerPhoneNo" = @p28, "IsApplied" = @p29, "IsDeleted" = @p30, "ModifiedBy" = @p31, "ModifiedDate" = @p32, "OTP" = @p33, "OrderId" = @p34
+WHERE "Id" = @p35;
+UPDATE "CustomerOrder" SET "CreatedBy" = @p36, "CreatedDate" = @p37, "CustomerEmail" = @p38, "CustomerName" = @p39, "CustomerPhoneNo" = @p40, "IsApplied" = @p41, "IsDeleted" = @p42, "ModifiedBy" = @p43, "ModifiedDate" = @p44, "OTP" = @p45, "OrderId" = @p46
+WHERE "Id" = @p47;
+UPDATE "CustomerOrder" SET "CreatedBy" = @p48, "CreatedDate" = @p49, "CustomerEmail" = @p50, "CustomerName" = @p51, "CustomerPhoneNo" = @p52, "IsApplied" = @p53, "IsDeleted" = @p54, "ModifiedBy" = @p55, "ModifiedDate" = @p56, "OTP" = @p57, "OrderId" = @p58
+WHERE "Id" = @p59;
+2025-10-28 18:11:39.967 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@p11='?' (DbType = Int32), @p0='?' (DbType = Int32), @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?', @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = Int32), @p8='?' (DbType = DateTime), @p9='?', @p10='?' (DbType = Int32), @p23='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = DateTime), @p14='?', @p15='?', @p16='?', @p17='?' (DbType = Boolean), @p18='?' (DbType = Boolean), @p19='?' (DbType = Int32), @p20='?' (DbType = DateTime), @p21='?', @p22='?' (DbType = Int32), @p35='?' (DbType = Int32), @p24='?' (DbType = Int32), @p25='?' (DbType = DateTime), @p26='?', @p27='?', @p28='?', @p29='?' (DbType = Boolean), @p30='?' (DbType = Boolean), @p31='?' (DbType = Int32), @p32='?' (DbType = DateTime), @p33='?', @p34='?' (DbType = Int32), @p47='?' (DbType = Int32), @p36='?' (DbType = Int32), @p37='?' (DbType = DateTime), @p38='?', @p39='?', @p40='?', @p41='?' (DbType = Boolean), @p42='?' (DbType = Boolean), @p43='?' (DbType = Int32), @p44='?' (DbType = DateTime), @p45='?', @p46='?' (DbType = Int32), @p59='?' (DbType = Int32), @p48='?' (DbType = Int32), @p49='?' (DbType = DateTime), @p50='?', @p51='?', @p52='?', @p53='?' (DbType = Boolean), @p54='?' (DbType = Boolean), @p55='?' (DbType = Int32), @p56='?' (DbType = DateTime), @p57='?', @p58='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "CustomerOrder" SET "CreatedBy" = @p0, "CreatedDate" = @p1, "CustomerEmail" = @p2, "CustomerName" = @p3, "CustomerPhoneNo" = @p4, "IsApplied" = @p5, "IsDeleted" = @p6, "ModifiedBy" = @p7, "ModifiedDate" = @p8, "OTP" = @p9, "OrderId" = @p10
+WHERE "Id" = @p11;
+UPDATE "CustomerOrder" SET "CreatedBy" = @p12, "CreatedDate" = @p13, "CustomerEmail" = @p14, "CustomerName" = @p15, "CustomerPhoneNo" = @p16, "IsApplied" = @p17, "IsDeleted" = @p18, "ModifiedBy" = @p19, "ModifiedDate" = @p20, "OTP" = @p21, "OrderId" = @p22
+WHERE "Id" = @p23;
+UPDATE "CustomerOrder" SET "CreatedBy" = @p24, "CreatedDate" = @p25, "CustomerEmail" = @p26, "CustomerName" = @p27, "CustomerPhoneNo" = @p28, "IsApplied" = @p29, "IsDeleted" = @p30, "ModifiedBy" = @p31, "ModifiedDate" = @p32, "OTP" = @p33, "OrderId" = @p34
+WHERE "Id" = @p35;
+UPDATE "CustomerOrder" SET "CreatedBy" = @p36, "CreatedDate" = @p37, "CustomerEmail" = @p38, "CustomerName" = @p39, "CustomerPhoneNo" = @p40, "IsApplied" = @p41, "IsDeleted" = @p42, "ModifiedBy" = @p43, "ModifiedDate" = @p44, "OTP" = @p45, "OrderId" = @p46
+WHERE "Id" = @p47;
+UPDATE "CustomerOrder" SET "CreatedBy" = @p48, "CreatedDate" = @p49, "CustomerEmail" = @p50, "CustomerName" = @p51, "CustomerPhoneNo" = @p52, "IsApplied" = @p53, "IsDeleted" = @p54, "ModifiedBy" = @p55, "ModifiedDate" = @p56, "OTP" = @p57, "OrderId" = @p58
+WHERE "Id" = @p59;
+2025-10-28 18:11:39.974 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.974 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 6ms reading results.
+2025-10-28 18:11:39.977 +05:30 [DBG] Committing transaction.
+2025-10-28 18:11:39.981 +05:30 [DBG] Committed transaction.
+2025-10-28 18:11:39.983 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:39.983 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:39.985 +05:30 [DBG] Disposing transaction.
+2025-10-28 18:11:39.995 +05:30 [DBG] An entity of type 'CustomerOrder' tracked by 'AppDbContext' changed state from '"Modified"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:39.996 +05:30 [DBG] An entity of type 'CustomerOrder' tracked by 'AppDbContext' changed state from '"Modified"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:39.996 +05:30 [DBG] An entity of type 'CustomerOrder' tracked by 'AppDbContext' changed state from '"Modified"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:39.996 +05:30 [DBG] An entity of type 'CustomerOrder' tracked by 'AppDbContext' changed state from '"Modified"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:39.996 +05:30 [DBG] An entity of type 'CustomerOrder' tracked by 'AppDbContext' changed state from '"Modified"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:39.998 +05:30 [DBG] SaveChanges completed for 'AppDbContext' with 5 entities written to the database.
+2025-10-28 18:11:40.031 +05:30 [DBG] Context 'AppDbContext' started tracking 'Order' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:40.036 +05:30 [DBG] Context 'AppDbContext' started tracking 'CustomerOrder' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:40.038 +05:30 [DBG] SaveChanges starting for 'AppDbContext'.
+2025-10-28 18:11:40.039 +05:30 [DBG] DetectChanges starting for 'AppDbContext'.
+2025-10-28 18:11:40.044 +05:30 [DBG] DetectChanges completed for 'AppDbContext'.
+2025-10-28 18:11:40.056 +05:30 [DBG] Executing 2 update commands as a batch.
+2025-10-28 18:11:40.056 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:40.056 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:40.056 +05:30 [DBG] Beginning transaction with isolation level 'Unspecified'.
+2025-10-28 18:11:40.056 +05:30 [DBG] Began transaction with isolation level 'ReadCommitted'.
+2025-10-28 18:11:40.056 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:11:40.057 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:40.057 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:40.057 +05:30 [DBG] Executing DbCommand [Parameters=[@p11='?' (DbType = Int32), @p0='?' (DbType = Int32), @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?', @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = Int32), @p8='?' (DbType = DateTime), @p9='?', @p10='?' (DbType = Int32), @p21='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = DateTime), @p14='?' (DbType = Boolean), @p15='?' (DbType = Boolean), @p16='?' (DbType = Int32), @p17='?' (DbType = DateTime), @p18='?' (DbType = DateTime), @p19='?' (DbType = Int32), @p20='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "CustomerOrder" SET "CreatedBy" = @p0, "CreatedDate" = @p1, "CustomerEmail" = @p2, "CustomerName" = @p3, "CustomerPhoneNo" = @p4, "IsApplied" = @p5, "IsDeleted" = @p6, "ModifiedBy" = @p7, "ModifiedDate" = @p8, "OTP" = @p9, "OrderId" = @p10
+WHERE "Id" = @p11;
+UPDATE "Order" SET "CreatedBy" = @p12, "CreatedDate" = @p13, "IsComplete" = @p14, "IsDeleted" = @p15, "ModifiedBy" = @p16, "ModifiedDate" = @p17, "OrderDate" = @p18, "TableId" = @p19, "TotalAmount" = @p20
+WHERE "Id" = @p21;
+2025-10-28 18:11:40.061 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p11='?' (DbType = Int32), @p0='?' (DbType = Int32), @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?', @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = Int32), @p8='?' (DbType = DateTime), @p9='?', @p10='?' (DbType = Int32), @p21='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = DateTime), @p14='?' (DbType = Boolean), @p15='?' (DbType = Boolean), @p16='?' (DbType = Int32), @p17='?' (DbType = DateTime), @p18='?' (DbType = DateTime), @p19='?' (DbType = Int32), @p20='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "CustomerOrder" SET "CreatedBy" = @p0, "CreatedDate" = @p1, "CustomerEmail" = @p2, "CustomerName" = @p3, "CustomerPhoneNo" = @p4, "IsApplied" = @p5, "IsDeleted" = @p6, "ModifiedBy" = @p7, "ModifiedDate" = @p8, "OTP" = @p9, "OrderId" = @p10
+WHERE "Id" = @p11;
+UPDATE "Order" SET "CreatedBy" = @p12, "CreatedDate" = @p13, "IsComplete" = @p14, "IsDeleted" = @p15, "ModifiedBy" = @p16, "ModifiedDate" = @p17, "OrderDate" = @p18, "TableId" = @p19, "TotalAmount" = @p20
+WHERE "Id" = @p21;
+2025-10-28 18:11:40.061 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:40.061 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:11:40.061 +05:30 [DBG] Committing transaction.
+2025-10-28 18:11:40.062 +05:30 [DBG] Committed transaction.
+2025-10-28 18:11:40.062 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:40.063 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:40.063 +05:30 [DBG] Disposing transaction.
+2025-10-28 18:11:40.063 +05:30 [DBG] An entity of type 'CustomerOrder' tracked by 'AppDbContext' changed state from '"Modified"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:40.064 +05:30 [DBG] An entity of type 'Order' tracked by 'AppDbContext' changed state from '"Modified"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2025-10-28 18:11:40.064 +05:30 [DBG] SaveChanges completed for 'AppDbContext' with 2 entities written to the database.
+2025-10-28 18:11:40.065 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:11:40.065 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:11:40.065 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:11:40.065 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:11:40.065 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:11:40.065 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:11:40.065 +05:30 [INF] Executed action CMS.API.Controllers.OrderController.MarkAsPaid (CMS.API) in 384.8135ms
+2025-10-28 18:11:40.065 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.OrderController.MarkAsPaid (CMS.API)'
+2025-10-28 18:11:40.066 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:11:40.066 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:40.066 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:40.067 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:50611/api/order/mark-as-paid?orderId=19&isDiscount=true&totalAmount=130.5 - 200 null application/json; charset=utf-8 390.3738ms
+2025-10-28 18:11:40.067 +05:30 [DBG] Connection id "0HNGM3SE87DGE" received FIN.
+2025-10-28 18:11:40.068 +05:30 [DBG] Connection id "0HNGM3SE87DGE" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:11:40.068 +05:30 [DBG] Connection id "0HNGM3SE87DGE" disconnecting.
+2025-10-28 18:11:40.070 +05:30 [DBG] Connection id "0HNGM3SE87DGE", Request id "0HNGM3SE87DGE:00000001": started reading request body.
+2025-10-28 18:11:40.072 +05:30 [DBG] Connection id "0HNGM3SE87DGE" bad request data: "Unexpected end of request content."
+Microsoft.AspNetCore.Server.Kestrel.Core.BadHttpRequestException: Unexpected end of request content.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.Http1ContentLengthMessageBody.TryReadInternal(ReadResult& readResult)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.Http1MessageBody.OnConsumeAsync()
+2025-10-28 18:11:40.073 +05:30 [DBG] Connection id "0HNGM3SE87DGE", Request id "0HNGM3SE87DGE:00000001": done reading request body.
+2025-10-28 18:11:40.073 +05:30 [DBG] Connection id "0HNGM3SE87DGE" stopped.
+2025-10-28 18:11:40.158 +05:30 [DBG] Connection id "0HNGM3SE87DGF" accepted.
+2025-10-28 18:11:40.158 +05:30 [DBG] Connection id "0HNGM3SE87DGF" started.
+2025-10-28 18:11:40.159 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:50611/api/order/order-by-table?tableId=7 - null null
+2025-10-28 18:11:40.159 +05:30 [DBG] 2 candidate(s) found for the request path '/api/order/order-by-table'
+2025-10-28 18:11:40.159 +05:30 [DBG] Endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)' with route pattern 'api/Order/order-by-table' is valid for the request path '/api/order/order-by-table'
+2025-10-28 18:11:40.159 +05:30 [DBG] Endpoint 'Fallback {*path:nonfile}' with route pattern '{*path:nonfile}' is valid for the request path '/api/order/order-by-table'
+2025-10-28 18:11:40.159 +05:30 [DBG] Request matched endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)'
+2025-10-28 18:11:40.159 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:11:40.159 +05:30 [DBG] Static files was skipped as the request already matched an endpoint.
+2025-10-28 18:11:40.159 +05:30 [INF] Executing endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)'
+2025-10-28 18:11:40.159 +05:30 [INF] Route matched with {action = "GetOrderByTableId", controller = "Order"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetOrderByTableIdAsync(Int32, System.Threading.CancellationToken) on controller CMS.API.Controllers.OrderController (CMS.API).
+2025-10-28 18:11:40.159 +05:30 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2025-10-28 18:11:40.159 +05:30 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2025-10-28 18:11:40.159 +05:30 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:11:40.159 +05:30 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2025-10-28 18:11:40.159 +05:30 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)","CMS.API.FilterAttributes.ModelStateValidatorAttribute (Order: 0)"]
+2025-10-28 18:11:40.159 +05:30 [DBG] Executing controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:11:40.160 +05:30 [DBG] Entity Framework Core 8.0.11 initialized 'AppDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:8.0.11+52a6b9f2ddd23fcabd1c673b4a2e273495129481' with options: None
+2025-10-28 18:11:40.160 +05:30 [DBG] Executed controller factory for controller CMS.API.Controllers.OrderController (CMS.API)
+2025-10-28 18:11:40.160 +05:30 [DBG] Attempting to bind parameter 'tableId' of type 'System.Int32' ...
+2025-10-28 18:11:40.160 +05:30 [DBG] Attempting to bind parameter 'tableId' of type 'System.Int32' using the name 'tableId' in request data ...
+2025-10-28 18:11:40.160 +05:30 [DBG] Done attempting to bind parameter 'tableId' of type 'System.Int32'.
+2025-10-28 18:11:40.160 +05:30 [DBG] Done attempting to bind parameter 'tableId' of type 'System.Int32'.
+2025-10-28 18:11:40.160 +05:30 [DBG] Attempting to validate the bound parameter 'tableId' of type 'System.Int32' ...
+2025-10-28 18:11:40.160 +05:30 [DBG] Done attempting to validate the bound parameter 'tableId' of type 'System.Int32'.
+2025-10-28 18:11:40.160 +05:30 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:11:40.160 +05:30 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:11:40.160 +05:30 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2025-10-28 18:11:40.160 +05:30 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2025-10-28 18:11:40.161 +05:30 [DBG] Creating DbConnection.
+2025-10-28 18:11:40.161 +05:30 [DBG] Created DbConnection. (0ms).
+2025-10-28 18:11:40.161 +05:30 [DBG] Opening connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:40.161 +05:30 [DBG] Opened connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:40.161 +05:30 [DBG] Creating DbCommand for 'ExecuteReader'.
+2025-10-28 18:11:40.161 +05:30 [DBG] Created DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:40.161 +05:30 [DBG] Initialized DbCommand for 'ExecuteReader' (0ms).
+2025-10-28 18:11:40.161 +05:30 [DBG] Executing DbCommand [Parameters=[@__tableId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."TableId", t."TotalAmount", t."IsComplete", t0."Id", t0."OrderId", t0."MenuItemId", t0."Price", t0."Quantity", t0."Notes", t0."Name", t0."Id0"
+FROM (
+    SELECT o."Id", o."TableId", o."TotalAmount", o."IsComplete"
+    FROM "Order" AS o
+    WHERE o."TableId" = @__tableId_0 AND NOT (o."IsComplete")
+    LIMIT 1
+) AS t
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t0 ON t."Id" = t0."OrderId"
+ORDER BY t."Id", t0."Id"
+2025-10-28 18:11:40.162 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__tableId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."TableId", t."TotalAmount", t."IsComplete", t0."Id", t0."OrderId", t0."MenuItemId", t0."Price", t0."Quantity", t0."Notes", t0."Name", t0."Id0"
+FROM (
+    SELECT o."Id", o."TableId", o."TotalAmount", o."IsComplete"
+    FROM "Order" AS o
+    WHERE o."TableId" = @__tableId_0 AND NOT (o."IsComplete")
+    LIMIT 1
+) AS t
+LEFT JOIN (
+    SELECT o0."Id", o0."OrderId", o0."MenuItemId", o0."Price", o0."Quantity", o0."Notes", m."Name", m."Id" AS "Id0"
+    FROM "OrderItem" AS o0
+    INNER JOIN "MenuItem" AS m ON o0."MenuItemId" = m."Id"
+) AS t0 ON t."Id" = t0."OrderId"
+ORDER BY t."Id", t0."Id"
+2025-10-28 18:11:40.163 +05:30 [DBG] Closing data reader to 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:40.163 +05:30 [DBG] A data reader for 'CSM' on server 'tcp://Localhost:5432' is being disposed after spending 0ms reading results.
+2025-10-28 18:11:40.163 +05:30 [DBG] Closing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:40.163 +05:30 [DBG] Closed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:40.164 +05:30 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2025-10-28 18:11:40.164 +05:30 [DBG] No information found on request to perform content negotiation.
+2025-10-28 18:11:40.164 +05:30 [DBG] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+2025-10-28 18:11:40.164 +05:30 [DBG] Attempting to select the first formatter in the output formatters list which can write the result.
+2025-10-28 18:11:40.164 +05:30 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2025-10-28 18:11:40.164 +05:30 [INF] Executing ObjectResult, writing value of type 'CMS.Common.Models.ApiResponse'.
+2025-10-28 18:11:40.164 +05:30 [INF] Executed action CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API) in 4.9225ms
+2025-10-28 18:11:40.165 +05:30 [INF] Executed endpoint 'CMS.API.Controllers.OrderController.GetOrderByTableIdAsync (CMS.API)'
+2025-10-28 18:11:40.165 +05:30 [DBG] 'AppDbContext' disposed.
+2025-10-28 18:11:40.165 +05:30 [DBG] Disposing connection to database 'CSM' on server 'tcp://Localhost:5432'.
+2025-10-28 18:11:40.165 +05:30 [DBG] Disposed connection to database 'CSM' on server 'tcp://Localhost:5432' (0ms).
+2025-10-28 18:11:40.166 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:50611/api/order/order-by-table?tableId=7 - 200 null application/json; charset=utf-8 6.8986ms
+2025-10-28 18:11:40.167 +05:30 [DBG] Connection id "0HNGM3SE87DGF" disconnecting.
+2025-10-28 18:11:40.167 +05:30 [DBG] Connection id "0HNGM3SE87DGF" stopped.
+2025-10-28 18:11:40.167 +05:30 [DBG] Connection id "0HNGM3SE87DGF" received FIN.
+2025-10-28 18:11:40.167 +05:30 [DBG] Connection id "0HNGM3SE87DGF" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:12:12.662 +05:30 [DBG] Connection id "0HNGM3SE87DG2" disconnecting.
+2025-10-28 18:12:12.662 +05:30 [DBG] Connection id "0HNGM3SE87DG2" stopped.
+2025-10-28 18:12:12.662 +05:30 [DBG] Connection id "0HNGM3SE87DG2" sending FIN because: "The Socket transport's send loop completed gracefully."
+2025-10-28 18:24:13.043 +05:30 [INF] Application is shutting down...
+2025-10-28 18:24:13.044 +05:30 [DBG] Hosting stopping
+2025-10-28 18:24:13.052 +05:30 [DBG] Hosting stopped

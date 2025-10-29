@@ -1,5 +1,5 @@
+using System.Data;
 using System.Net;
-using System.Security.Cryptography.X509Certificates;
 using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
@@ -7,8 +7,8 @@ using CMS.Repository.Interfaces;
 using CMS.Service.DTOs.Menu;
 using CMS.Service.Interfaces;
 using Microsoft.AspNetCore.Http;
-using Riok.Mapperly.Abstractions;
 using Service.Common.Mappings;
+using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
@@ -53,7 +53,7 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             Message = "Menu fetched successfully",
             Data = menuItemLists
         };
-    }        
+    }
     #endregion
 
     #region AddMenuAsync
@@ -62,12 +62,7 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
         bool check = await AnyAsync(x => x.Title.ToLower().Equals(dto.MenuName.ToLower()) && !x.IsDeleted, cancellationToken);
         if (check)
         {
-            return new ApiResponse()
-            {
-                Success = false,
-                StatusCode = (int)HttpStatusCode.BadRequest,
-                Message = "Menu with this name already exists"
-            };
+            throw new DuplicateNameException(ErrorMessages.MenuWithThisNameExists);
         }
         Menu menu = MapperlyMapper.Map<MenuItemListDTO, Menu>(dto);
         menu.CreatedDate = DateTime.UtcNow;
@@ -76,9 +71,9 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
         {
             Success = true,
             StatusCode = (int)HttpStatusCode.OK,
-            Message = "Menu added successfully"
+            Message = SuccessMessages.MenuAddedSuccessfully
         };
-    }   
+    }
     #endregion
 
     #region EditMenuAsync
@@ -87,12 +82,7 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
         bool check = await AnyAsync(x => x.Title.ToLower().Equals(dto.MenuName.ToLower()) && !x.IsDeleted && x.Id != dto.MenuId, cancellationToken);
         if (check)
         {
-            return new ApiResponse()
-            {
-                Success = false,
-                StatusCode = (int)HttpStatusCode.BadRequest,
-                Message = "Menu with this name already exists"
-            };
+            throw new DuplicateNameException(ErrorMessages.MenuWithThisNameExists);
         }
         Menu menu = MapperlyMapper.Map<MenuItemListDTO, Menu>(dto);
         menu.Id = dto.MenuId;
@@ -102,33 +92,24 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
         {
             Success = true,
             StatusCode = (int)HttpStatusCode.OK,
-            Message = "Menu edited successfully"
+            Message = SuccessMessages.MenuEditdSuccessfully
         };
-    }        
+    }
     #endregion
 
     #region ChangeMenuActive
     public async Task<ApiResponse> ChangeMenuActive(int menuId, CancellationToken cancellationToken)
     {
-        Menu? menu = await GetFirstOrDefaultAsync(menuId, cancellationToken);
-        if (menu is not null)
-        {
-            menu.IsActive = !menu.IsActive;
-            await UpdateAsync(menu, false, cancellationToken);
-            return new ApiResponse()
-            {
-                Success = true,
-                StatusCode = (int)HttpStatusCode.OK,
-                Message = "Menu is active"
-            };
-        }
+        Menu menu = await GetFirstOrDefaultAsync(menuId, cancellationToken) ?? throw new NullReferenceException(ErrorMessages.MenuWithIdDoesntExists);
+        menu.IsActive = !menu.IsActive;
+        await UpdateAsync(menu, false, cancellationToken);
         return new ApiResponse()
         {
-            Success = false,
-            StatusCode = (int)HttpStatusCode.BadRequest,
-            Message = "Menu with this id does'nt exists"
+            Success = true,
+            StatusCode = (int)HttpStatusCode.OK,
+            Message = menu.IsActive ? SuccessMessages.MenuIsActive : SuccessMessages.MenuIsInActive
         };
-    }        
+    }
     #endregion
 
     #region DeleteMenuAsync
@@ -137,12 +118,7 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
         bool check = await AnyAsync(x => x.Id == menuId, cancellationToken);
         if (!check)
         {
-            return new ApiResponse()
-            {
-                Success = false,
-                StatusCode = (int)HttpStatusCode.NotFound,
-                Message = "Id not present"
-            };
+            throw new NullReferenceException(ErrorMessages.MenuWithIdDoesntExists);
         }
         await menuItemService.DeleteMenuItemsByMenuId(menuId, cancellationToken);
         await RemoveAsync(menuId, cancellationToken);
@@ -150,9 +126,9 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
         {
             Success = true,
             StatusCode = (int)HttpStatusCode.OK,
-            Message = "Menu deleted successfully"
+            Message = SuccessMessages.MenuDeletedSuccessfully
         };
-    }        
+    }
     #endregion
 
     #region GetAllMenuAsync
@@ -177,10 +153,10 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
         {
             Success = true,
             StatusCode = (int)HttpStatusCode.OK,
-            Message = "Menu fetched successfully",
+            Message = SuccessMessages.MenuFetchedSuccessfully,
             Data = menuList
         };
-    }        
+    }
     #endregion
 
     private static string GenerateImageUrl(string? imageFileName, IHttpContextAccessor httpContext)

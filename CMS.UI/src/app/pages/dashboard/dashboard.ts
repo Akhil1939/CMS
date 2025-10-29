@@ -8,6 +8,7 @@ import { ChartConfiguration, ChartOptions } from 'chart.js';
 import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
 import { RestaurantService } from '../../shared/services/restaurant-service';
 import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-dashboard',
@@ -18,6 +19,7 @@ import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
 export class Dashboard implements OnInit {
   private http = inject(HttpClient);
   private restaurantService = inject(RestaurantService);
+  private cookieService = inject(CookieService);
   dashboardData?: DashboardResponseInterface;
   resturantInfo!: RestaurantConfigInterface;
 

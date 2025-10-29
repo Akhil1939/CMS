@@ -5,13 +5,21 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CMS.API.Controllers;
 
-public class OrderController(IOrderService orderService, IJwtService jwtService): BaseController
+public class OrderController(IOrderService orderService, IJwtService jwtService, ILogger<OrderController> _logger): BaseController
 {
     [HttpPost]
     public async Task<IActionResult> CreateOrder([FromBody] AddOrderDTO dto, CancellationToken cancellationToken)
     {
-        string customerToken = Request.Cookies["CustomerToken"]!;
-        int customerOrderId = Int32.Parse(jwtService.GetClaimValue(Request.Cookies["CustomerToken"]!, "CustomerOrderID"));
+        string? customerToken = Request.Headers["CustomerToken"].FirstOrDefault();
+        
+        if (string.IsNullOrEmpty(customerToken))
+            return BadRequest("Missing token cookie.");
+
+        string? customerOrderIdClaim = jwtService.GetClaimValue(customerToken, "CustomerOrderID");
+
+        if (string.IsNullOrEmpty(customerOrderIdClaim) || !int.TryParse(customerOrderIdClaim, out int customerOrderId))
+            return BadRequest("Invalid or missing CustomerOrderID in token.");
+        
         ApiResponse response = await orderService.AddOrderAsync(dto, customerOrderId, cancellationToken);
         return ResponseHandler(response);
     }

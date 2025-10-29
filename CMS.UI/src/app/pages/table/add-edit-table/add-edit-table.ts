@@ -96,7 +96,7 @@ export class AddEditTable implements OnInit {
       },
       error: (err) => {
         this.isSubmitting = false;
-        this.toastrService.error(err.error?.message || 'Something went wrong');
+        this.toastrService.error(err.error.error || 'Something went wrong');
       }
     })
   }

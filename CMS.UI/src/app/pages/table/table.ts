@@ -20,6 +20,9 @@ import { QRCodeComponent } from 'angularx-qrcode';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ViewOrder } from './view-order/view-order';
 import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
+import { ConfirmationService } from '../../shared/services/confirmation-service';
+import { DELETETABLECONFIG } from './constants';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-table',
@@ -31,6 +34,8 @@ export class Table implements OnInit {
   private http = inject(HttpClient);
   private dailog = inject(MatDialog);
   private restaurantService = inject(RestaurantService);
+  private confirmationService = inject(ConfirmationService);
+  private toastrService = inject(ToastrService);
   searchControl = new FormControl('');
   tableData!: TableResponseInterface[];
   totalRecords!: number;
@@ -115,6 +120,20 @@ export class Table implements OnInit {
         }
       }
     }, 100);
+  }
+
+  deleteTable(tableId: number) {
+    this.confirmationService.confirm(DELETETABLECONFIG).then(confirmed => {
+      if(confirmed) {
+        this.http.delete<ApiResponse<any>>(`${API_ENDPOINT_CONSTANTS.TABLE.DELETE}?tableId=${tableId}`).subscribe({
+          next: (res) => {
+            res.success ? this.toastrService.success(res.message) : null;
+            this.getData();
+          },
+          error: (err) =>  this.toastrService.error(err.error.error || 'Something went wrong')
+        })
+      }
+    })
   }
 
   openViewOrderDailog = (tableId: number) => openDailog(this.dailog, ViewOrder, '500px', { tableId: tableId}).subscribe();

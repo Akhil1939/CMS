@@ -44,5 +44,6 @@ export const API_ENDPOINT_CONSTANTS = {
     GET: '/api/table',
     POST: '/api/table',
     PATCH: '/api/table',
+    DELETE: '/api/table',
   }
 }

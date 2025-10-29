@@ -1,6 +1,6 @@
+using System.Data;
 using System.Linq.Expressions;
 using System.Net;
-using System.Security.Cryptography.X509Certificates;
 using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
@@ -8,6 +8,7 @@ using CMS.Repository.Interfaces;
 using CMS.Service.DTOs.Table;
 using CMS.Service.Interfaces;
 using Service.Common.Mappings;
+using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
@@ -71,8 +72,8 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
     {
         return orderBy.ToLower() switch
         {
-            "tableName" => x => x.TableName,
-            "tableCapacity" => x => x.TableCapacity,
+            "tablename" => x => x.TableName,
+            "tablecapacity" => x => x.TableCapacity,
             _ => x => x.Id
         };
     }        
@@ -93,11 +94,7 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
     {
         bool check = await AnyAsync(x => x.RestaurantId == dto.RestaurantId && !x.IsDeleted && x.TableName.ToLower().Equals(dto.TableName.ToLower()), cancellationToken);
         if(check){
-            return new ApiResponse(){
-                Success = false,
-                Message = "Table with the same name already exists",
-                StatusCode = (int)HttpStatusCode.BadRequest
-            };
+            throw new DuplicateNameException(ErrorMessages.TableNameAlreadyExists);
         }
         Table table = MapperlyMapper.Map<TableDTO, Table>(dto);
 
@@ -117,7 +114,7 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
         await AddAsync(table, false, cancellationToken);
         return new ApiResponse(){
             Success = true,
-            Message = "Table added successfully",
+            Message = SuccessMessages.TableAddedSuccessfully,
             StatusCode = (int)HttpStatusCode.OK
         };
     }
@@ -130,11 +127,7 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
             x => !x.IsDeleted && x.Id != dto.TableId && x.RestaurantId == dto.RestaurantId && x.TableName.ToLower().Equals(dto.TableName.ToLower()), cancellationToken
         );
         if(check) {
-            return new ApiResponse(){
-                Success = false,
-                Message = "Table with the same name already exists",
-                StatusCode = (int)HttpStatusCode.BadRequest
-            };
+            throw new DuplicateNameException(ErrorMessages.TableNameAlreadyExists);
         }
         Table? t = await GetFirstOrDefaultAsync(dto.TableId, cancellationToken);
         Table table = MapperlyMapper.Map<TableDTO, Table>(dto);
@@ -155,7 +148,7 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
         await UpdateAsync(table, false, cancellationToken);
         return new ApiResponse(){
             Success = true,
-            Message = "Table updated successfully",
+            Message = SuccessMessages.TableEditedSuccessfully,
             StatusCode = (int)HttpStatusCode.OK
         };
     }        
@@ -167,16 +160,12 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
         bool check = await AnyAsync(x => x.Id == tableId && !x.IsDeleted && x.IsAvailable, cancellationToken);
         if(!check)
         {
-            return new ApiResponse(){
-                Success = false,
-                Message = "Table with this id does'nt exists",
-                StatusCode = (int)HttpStatusCode.BadRequest
-            };
+            throw new NullReferenceException(ErrorMessages.TableIdNotExists);
         }
         await RemoveAsync(tableId, cancellationToken);
         return new ApiResponse(){
             Success = true,
-            Message = "Table deleted successfully",
+            Message = SuccessMessages.TableDeletedSuccessfully,
             StatusCode = (int)HttpStatusCode.OK
         };
     }        

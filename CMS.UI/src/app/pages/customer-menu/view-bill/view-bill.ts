@@ -36,7 +36,6 @@ export class ViewBill implements OnInit {
       next: (res) => {
         this.billDetails = res.data;
         this.isLoading = false;
-        console.log("Bill Details - ", this.billDetails);
       },
       error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')
     })
@@ -64,7 +63,6 @@ export class ViewBill implements OnInit {
 
   markAsPaid() {
     this.isSubmiting = true;
-    debugger
     const params = new HttpParams()
     .set('orderId', this.data.orderId)
     .set('isDiscount', this.billDetails.isDiscount)

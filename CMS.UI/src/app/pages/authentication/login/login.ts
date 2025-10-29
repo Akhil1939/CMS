@@ -53,7 +53,9 @@ export class Login implements OnInit {
           this.router.navigate([`/${ROUTE_CONSTANT.DASHBOARD}`]);
         }
       },
-      error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')
+      error: (err) =>{
+        this.toastrService.error(err.error.error || 'Something went wrong')
+      }
     });
   }
 

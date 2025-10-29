@@ -1,3 +1,4 @@
+using System.Data;
 using System.Globalization;
 using System.Net;
 using CMS.Common.Models;
@@ -8,6 +9,7 @@ using CMS.Service.DTOs.Dashboard;
 using CMS.Service.DTOs.Menu;
 using CMS.Service.Interfaces;
 using Service.Common.Mappings;
+using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
@@ -19,12 +21,7 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
         bool check = await AnyAsync(x => !x.IsDeleted && x.Name.ToLower().Equals(dto.MenuName.ToLower()), cancellationToken);
         if (check)
         {
-            return new ApiResponse()
-            {
-                Success = false,
-                StatusCode = (int)HttpStatusCode.BadRequest,
-                Message = "Menu item with same name already exists"
-            };
+            throw new DuplicateNameException(ErrorMessages.MenuItemAlreadyExists);
         }
         MenuItem menuItem = MapperlyMapper.Map<MenuItemDTO, MenuItem>(dto);
 
@@ -46,7 +43,7 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
         {
             Success = true,
             StatusCode = (int)HttpStatusCode.OK,
-            Message = "Menu item added succesfully"
+            Message = SuccessMessages.MenuItemAddedSuccessfully
         };
     }        
     #endregion
@@ -70,12 +67,7 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
         bool check = await AnyAsync(x => !x.IsDeleted && x.Name.ToLower().Equals(dto.MenuName.ToLower()) && x.Id != dto.MenuItemId, cancellationToken);
         if (check)
         {
-            return new ApiResponse()
-            {
-                Success = false,
-                StatusCode = (int)HttpStatusCode.BadRequest,
-                Message = "Menu item with same name already exists"
-            };
+            throw new DuplicateNameException(ErrorMessages.MenuItemAlreadyExists);
         }
         MenuItem? item = await GetFirstOrDefaultAsync(dto.MenuItemId, cancellationToken);
         MenuItem menuItem = MapperlyMapper.Map<MenuItemDTO, MenuItem>(dto);
@@ -98,7 +90,7 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
         {
             Success = true,
             StatusCode = (int)HttpStatusCode.OK,
-            Message = "Menu item edited succesfully"
+            Message = SuccessMessages.MenuItemEditedSuccessfully
         };
     } 
     #endregion
@@ -109,19 +101,14 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
         bool check = await AnyAsync(x => x.Id == menuItemId, cancellationToken);
         if (!check)
         {
-            return new ApiResponse()
-            {
-                Success = false,
-                StatusCode = (int)HttpStatusCode.NotFound,
-                Message = "Id not present"
-            };
+            throw new NullReferenceException(ErrorMessages.MenuItemIdNotExists);
         }
         await RemoveAsync(menuItemId, cancellationToken);
         return new ApiResponse()
         {
             Success = true,
             StatusCode = (int)HttpStatusCode.OK,
-            Message = "Menu item deleted succesfully"
+            Message = SuccessMessages.MenuItemDeletedSuccessfully
         };
     }    
     #endregion

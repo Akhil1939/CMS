@@ -29,7 +29,7 @@
   <button matMiniFab aria-label="Example icon button with a menu icon" class="me-3" (click)="openAddEditTableDailog(row)" [matTooltip]="'Edit Table'">
     <mat-icon>edit</mat-icon>
   </button>
-  <button matMiniFab aria-label="Example icon button with a menu icon" class="me-3" [matTooltip]="'Delete Table'">
+  <button matMiniFab aria-label="Example icon button with a menu icon" class="me-3" (click)="deleteTable(row.tableId)" [matTooltip]="'Delete Table'">
     <mat-icon>delete</mat-icon>
   </button>
   <button matMiniFab aria-label="Example icon button with a menu icon" (click)="downloadQRCode(row)" class="me-3" [matTooltip]="'Download QR'">

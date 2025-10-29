@@ -31,8 +31,6 @@ export class Menu implements OnInit {
   private confirmationService = inject(ConfirmationService);
   private toastrService = inject(ToastrService);
   menuData!: MenuInterface[];
-  url = "https://localhost:50611/user-menu";
-  showQR = false;
 
   ngOnInit(): void {
     this.getMenuData();
@@ -41,7 +39,7 @@ export class Menu implements OnInit {
   getMenuData(){
     this.http.get<ApiResponse<MenuInterface[]>>(API_ENDPOINT_CONSTANTS.MENU.GET).subscribe({
       next: (res) => this.menuData = res.data,
-      error: (err) => this.toastrService.error('Error fetching data')
+      error: () => this.toastrService.error('Error fetching data')
     });
   }
 
@@ -60,7 +58,7 @@ export class Menu implements OnInit {
             res.success ? this.toastrService.success(res.message) : null;
             this.getMenuData();
           },
-          error: (err) =>  this.toastrService.error(err.error?.message || 'Something went wrong')
+          error: (err) =>  this.toastrService.error(err.error.error || 'Something went wrong')
         });
       }
     });
@@ -75,7 +73,7 @@ export class Menu implements OnInit {
             res.success ? this.toastrService.success(res.message) : null;
             this.getMenuData();
           },
-          error: (err) =>  this.toastrService.error(err.error?.message || 'Something went wrong')
+          error: (err) =>  this.toastrService.error(err.error.error || 'Something went wrong')
         });
       }
     });
@@ -87,12 +85,7 @@ export class Menu implements OnInit {
         res.success ? this.toastrService.success(res.message) : null;
         this.getMenuData();
       },
-      error: (err) =>  this.toastrService.error(err.error?.message || 'Something went wrong')
+      error: (err) =>  this.toastrService.error(err.error.error || 'Something went wrong')
     });
   }
-
-  generateQR() {
-    this.showQR = !this.showQR;
-  }
-
 }

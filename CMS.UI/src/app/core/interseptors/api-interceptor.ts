@@ -4,16 +4,27 @@ import { Router } from '@angular/router';
 import { catchError, finalize, throwError } from 'rxjs';
 import { LoaderService } from '../../shared/services/loader-service';
 import { ROUTE_CONSTANT } from '../../shared/constants';
+import { TokenService } from '../../shared/services/token-service';
 
 export const apiInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const loader = inject(LoaderService);
+  const tokenService = inject(TokenService);
+  const customerToken = tokenService.getCustomerToken();
+  const { accessToken, refreshToken } = tokenService.getTokens();
 
-  const modifiedReq = req.clone({
-    withCredentials: true
-  });
+  let headers = req.headers;
+  if (customerToken) {
+    headers = headers.set('CustomerToken', customerToken);
+  }
+  if(accessToken && refreshToken) {
+    headers = headers.set('AccessToken', accessToken);
+    headers = headers.set('RefreshToken', refreshToken);
+  }
 
-  if (req.url.includes('refresh-token') || req.url.includes('validate-token') || req.url.includes('menuList')) {
+  const modifiedReq = req.clone({ headers, withCredentials: true });
+
+  if (req.url.includes('refresh-token') || req.url.includes('validate-token')) {
     return next(req);
   }
 

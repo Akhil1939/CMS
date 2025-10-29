@@ -48,7 +48,10 @@ export class AddEditMenu implements OnInit {
   }
 
   submit() {
-    if (this.menuForm.invalid) return;
+    if (this.menuForm.invalid){
+      this.menuForm.markAllAsTouched();
+      return;
+    }
     this.isSubmitting = true;
     const request$ = this.data?.menuId ? this.EditMenu() : this.AddMenu();
     request$.subscribe({
@@ -59,7 +62,7 @@ export class AddEditMenu implements OnInit {
       },
       error: (err) => {
         this.isSubmitting = false;
-        this.toastrService.error(err.error?.message || 'Something went wrong');
+        this.toastrService.error(err.error.error || 'Something went wrong');
       }
     })
   }

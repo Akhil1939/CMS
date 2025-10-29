@@ -104,7 +104,8 @@ export class MenuItemAddEdit implements OnInit {
       },
       error: (err) => {
         this.isSubmitting = false;
-        this.toastrService.error(err.error?.message || 'Something went wrong');
+        console.log("Menu item err - ",err);
+        this.toastrService.error(err.error.error || 'Something went wrong');
       }
     })
   }

@@ -18,6 +18,7 @@ public class CustomerOrderService(ICustomerOrderRepository repository, IWebHostE
     {
         CustomerOrder customerOrder = MapperlyMapper.Map<CustomerOrderDTO, CustomerOrder>(dto);
         customerOrder.OTP = new Random().Next(1000, 9999).ToString();
+        customerOrder.IsApplied = false;
         customerOrder.CreatedDate = DateTime.UtcNow;
         await AddAsync(customerOrder, false, cancellationToken);
         string emailTempletPath = Path.Combine(env.WebRootPath, "EmailTemplets", "CustomerOTPEmailTemplte.html");

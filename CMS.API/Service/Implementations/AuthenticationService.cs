@@ -8,6 +8,7 @@ using CMS.Service.DTOs.Authentication;
 using CMS.Service.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Service.Common.Mappings;
+using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
@@ -28,6 +29,8 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
         dto.Email = dto.Email.ToLower();
         User user = MapperlyMapper.Map<RegistrationDTO, User>(dto);
         user.PasswordHash = hashPassword;
+        user.RoleId = 1;
+        user.RestaurantId = 1;
         await AddAsync(user, false, cancellationToken);
         return new ApiResponse { Message = "User registered successfully", Success = true, StatusCode = (int)HttpStatusCode.OK };
     }        
@@ -36,20 +39,16 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
     #region LoginAsync
     public async Task<ApiResponse> LoginAsync(LoginDTO dto, CancellationToken cancellationToken)
     {
-        // string email = dto.Email.ToLower();
         User? user = await GetFirstOrDefaultAsync(
             new Filters<User>() { 
                 Filter = x => x.Email.ToLower().Equals(dto.Email.ToLower()),
                 IncludeExpressions = [ x => x.Restaurant! ]
             }
             , cancellationToken
-        );
-
-        if (user is null)
-            return new ApiResponse { Message = "User with this email does'nt exists", Success = false, StatusCode = (int)HttpStatusCode.BadRequest };
+        ) ?? throw new NullReferenceException(ErrorMessages.UserDoesntExists);
 
         if (!BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
-            return new ApiResponse { Message = "Invalid password", Success = false, StatusCode = (int)HttpStatusCode.BadRequest };
+            throw new UnauthorizedAccessException("Invalid password");
 
         string accessToken = jwtService.GenerateJwtToken(user.Name, user.Id.ToString(), dto.RememberMe);
         string refreshToken = jwtService.GenerateRefreshTokenJwt(user.Name, user.Id.ToString(), dto.RememberMe);

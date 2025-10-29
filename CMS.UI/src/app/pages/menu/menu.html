@@ -3,15 +3,7 @@
     <h1 class="mb-3">Menu</h1>
     <div class="me-2 d-flex justify-content-center align-items-center">
       <button matButton="filled" class="me-2" (click)="openAddEditMenuDailog()"><mat-icon>add</mat-icon>Add Menu</button>
-      <button matButton="filled" (click)="generateQR()">Generate QR</button>
     </div>
-  </div>
-  <div class="mt-3" *ngIf="showQR">
-    <qrcode
-      [qrdata]="url"
-      [width]="200"
-      [errorCorrectionLevel]="'M'">
-    </qrcode>
   </div>
   <div class="px-3">
     @if(menuData){

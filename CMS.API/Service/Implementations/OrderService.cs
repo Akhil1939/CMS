@@ -10,79 +10,79 @@ using CMS.Service.Interfaces;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Service.Common.Mappings;
+using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
-public class OrderService(IOrderRepository repository, IOrderItemService orderItemService, ICustomerOrderService customerOrderService, IWebHostEnvironment env, IEmailService emailService):GenericService<Order, AddOrderDTO>(repository) , IOrderService
+public class OrderService(IOrderRepository repository, IOrderItemService orderItemService, ICustomerOrderService customerOrderService, IWebHostEnvironment env, IEmailService emailService) : GenericService<Order, AddOrderDTO>(repository), IOrderService
 {
     #region AddOrder
     public async Task<ApiResponse> AddOrderAsync([FromBody] AddOrderDTO dto, int customerOrderId, CancellationToken cancellationToken)
     {
-        if(dto.OrderId == 0)
+        if (dto.OrderId == 0)
         {
             Order order = MapperlyMapper.Map<AddOrderDTO, Order>(dto);
             order.CreatedDate = DateTime.UtcNow;
             order.OrderDate = DateTime.UtcNow;
             order = await AddAsyncWithId(order, false, cancellationToken);
-            if(order is not null)
+            if (order is not null)
             {
                 await customerOrderService.AddOrderIdToCustomerOrder(customerOrderId, order.Id, cancellationToken);
-                return new ApiResponse(){
+                return new ApiResponse()
+                {
                     Success = true,
                     StatusCode = (int)HttpStatusCode.OK,
-                    Message = "Order placed successfully"
+                    Message = SuccessMessages.OrderPlaced
                 };
             }
-            return new ApiResponse(){
+            return new ApiResponse()
+            {
                 Success = false,
                 StatusCode = (int)HttpStatusCode.BadRequest,
-                Message = "Error placing order"
+                Message = ErrorMessages.ErrorOrder
             };
         }
-        else 
+        else
         {
-            Order? order = await GetFirstOrDefaultAsync(new Filters<Order>(){
-                Filter = x => x.Id == dto.OrderId && x.CustomerOrder.Id == customerOrderId
-            }, cancellationToken);
-
-            if(order is not null)
+            Order order = await GetFirstOrDefaultAsync(new Filters<Order>()
             {
-                order.ModifiedDate = DateTime.UtcNow;
-                order.TotalAmount = dto.TotalAmount;
-                await UpdateAsync(order, false, cancellationToken);
-                await orderItemService.DeleteOrderItemsAsync(dto.DeleteOrderItemIds, cancellationToken);
-                List<OrderItem> orderItems = MapperlyMapper.Map<OrderItemDTO, OrderItem>(dto.OrderItems).ToList();
-                foreach (var item in orderItems)
-                {
-                    item.OrderId = order.Id;
-                }
-                await orderItemService.AddOrderItemsAsync(orderItems, cancellationToken);
-                return new ApiResponse(){
-                    Success = true,
-                    StatusCode = (int)HttpStatusCode.OK,
-                    Message = "Order edited successfully"
-                };
+                Filter = x => x.Id == dto.OrderId && x.CustomerOrder.Id == customerOrderId
+            }, cancellationToken) ?? throw new NullReferenceException(ErrorMessages.NoOrderExists);
+
+            order.ModifiedDate = DateTime.UtcNow;
+            order.TotalAmount = dto.TotalAmount;
+            await UpdateAsync(order, false, cancellationToken);
+            await orderItemService.DeleteOrderItemsAsync(dto.DeleteOrderItemIds, cancellationToken);
+            List<OrderItem> orderItems = MapperlyMapper.Map<OrderItemDTO, OrderItem>(dto.OrderItems).ToList();
+            foreach (var item in orderItems)
+            {
+                item.OrderId = order.Id;
             }
-            return new ApiResponse(){
-                Success = false,
-                StatusCode = (int)HttpStatusCode.NotFound,
-                Message = "No such order exists"
+            await orderItemService.AddOrderItemsAsync(orderItems, cancellationToken);
+            return new ApiResponse()
+            {
+                Success = true,
+                StatusCode = (int)HttpStatusCode.OK,
+                Message = SuccessMessages.OrderEdited
             };
         }
-    }   
+    }
     #endregion
 
     #region GetOrderByTableId
     public async Task<ApiResponse> GetOrderByTableIdAsync(int tableId, CancellationToken cancellationToken)
     {
-        Order? orders = await GetFirstOrDefaultAsync(new Filters<Order>() {
+        Order? orders = await GetFirstOrDefaultAsync(new Filters<Order>()
+        {
             Filter = x => x.TableId == tableId && !x.IsComplete,
-            Select = x => new(){
+            Select = x => new()
+            {
                 Id = x.Id,
                 TableId = x.TableId,
                 TotalAmount = x.TotalAmount,
                 IsComplete = x.IsComplete,
-                OrderItems = x.OrderItems.Select(oi => new OrderItem(){
+                OrderItems = x.OrderItems.Select(oi => new OrderItem()
+                {
                     Id = oi.Id,
                     OrderId = oi.OrderId,
                     MenuItemId = oi.MenuItemId,
@@ -96,18 +96,20 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
                 }).ToList()
             }
         }, cancellationToken);
-        
-        if(orders is not null)
+
+        if (orders is not null)
         {
             AddOrderDTO orderData = MapperlyMapper.Map<Order, AddOrderDTO>(orders);
-            return new ApiResponse(){
+            return new ApiResponse()
+            {
                 Success = true,
                 StatusCode = (int)HttpStatusCode.OK,
                 Message = "Order fetched successfully",
                 Data = orderData
             };
         }
-        return new ApiResponse(){
+        return new ApiResponse()
+        {
             Success = true,
             StatusCode = (int)HttpStatusCode.OK,
             Message = "Order fetched successfully"
@@ -118,15 +120,19 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
     #region GetOrderByOrderId
     public async Task<ApiResponse> GetOrderByOrderId(int orderId, CancellationToken cancellationToken)
     {
-        Order? order = await GetFirstOrDefaultAsync(new Filters<Order>() {
+        Order? order = await GetFirstOrDefaultAsync(new Filters<Order>()
+        {
             Filter = x => x.Id == orderId,
-            Select = x => new() {
+            Select = x => new()
+            {
                 Id = x.Id,
-                Table = new Table() {
-                    TableName = x.Table.TableName 
+                Table = new Table()
+                {
+                    TableName = x.Table.TableName
                 },
                 TotalAmount = x.TotalAmount,
-                OrderItems = x.OrderItems.Select(oi => new OrderItem(){
+                OrderItems = x.OrderItems.Select(oi => new OrderItem()
+                {
                     Id = oi.Id,
                     OrderId = oi.OrderId,
                     MenuItemId = oi.MenuItemId,
@@ -138,22 +144,26 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
                         Name = oi.MenuItem.Name
                     }
                 }).ToList(),
-                CustomerOrder = new CustomerOrder() {
+                CustomerOrder = new CustomerOrder()
+                {
                     CustomerName = x.CustomerOrder.CustomerName,
                     CustomerEmail = x.CustomerOrder.CustomerEmail,
                     CustomerPhoneNo = x.CustomerOrder.CustomerPhoneNo
                 }
             }
-        }, cancellationToken); 
+        }, cancellationToken);
 
-        if(order is not null) {
+        if (order is not null)
+        {
             BillDTO billDTO = MapperlyMapper.Map<Order, BillDTO>(order);
             bool checkDiscount = await customerOrderService.CheckIsDiscountApplicable(order.CustomerOrder.CustomerEmail, cancellationToken);
-            if(checkDiscount) {
+            if (checkDiscount)
+            {
                 billDTO.IsDiscount = true;
                 billDTO.DiscountPrecentage = 10;
             }
-            return new ApiResponse(){
+            return new ApiResponse()
+            {
                 Success = true,
                 StatusCode = (int)HttpStatusCode.OK,
                 Message = "Order details fetched successfully",
@@ -161,7 +171,8 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
             };
         }
 
-        return new ApiResponse(){
+        return new ApiResponse()
+        {
             Success = false,
             StatusCode = (int)HttpStatusCode.NotFound,
             Message = "No such order exists"
@@ -186,7 +197,8 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
             .Replace("{DiscountedAmmount}", GenerateDiscountSectionHtml(dto));
 
         await emailService.SendAsyncEmail(dto.CustomerEmail, "Bill Details", htmlBody);
-        return new ApiResponse(){
+        return new ApiResponse()
+        {
             StatusCode = (int)HttpStatusCode.OK,
             Success = true,
             Message = "Email sent succcessfully"
@@ -196,7 +208,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
     private static string GenerateOrderItemsHtml(IEnumerable<OrderItemDTO> orderItems)
     {
         var sb = new StringBuilder();
-        
+
         foreach (var item in orderItems)
         {
             sb.AppendLine($@"
@@ -207,10 +219,10 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
                     <td style='padding: 8px; border-bottom: 1px solid #ddd; text-align: right; padding: 10px; border-bottom: 1px solid #ddd;'>{(item.Quantity * item.Price).ToString("C")}</td>
                 </tr>");
         }
-        
+
         return sb.ToString();
     }
-    
+
     private static string GenerateDiscountSectionHtml(BillDTO dto)
     {
         if (!dto.IsDiscount)
@@ -224,8 +236,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
         sb.Append($@"
             <div class='total-section' style='background: #ecf0f1; padding: 15px; border-radius: 5px; text-align: right; font-size: 18px; font-weight: bold;'>
                 Discounted Amount: {discountedAmmount}
-            </div>
-        ");
+            </div>");
 
         return sb.ToString();
     }
@@ -234,29 +245,34 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
     #region MarkAsPaidAsync
     public async Task<ApiResponse> MarkAsPaidAsync(int orderId, bool isDiscount, decimal totalAmount, CancellationToken cancellationToken)
     {
-        Order? order = await GetFirstOrDefaultAsync(new Filters<Order>{
+        Order? order = await GetFirstOrDefaultAsync(new Filters<Order>
+        {
             Filter = x => x.Id == orderId && !x.IsComplete,
-            IncludeExpressions = [ x => x.CustomerOrder ]
+            IncludeExpressions = [x => x.CustomerOrder]
         }, cancellationToken);
-        if(order is not null) {
-            if(isDiscount) {
+        if (order is not null)
+        {
+            if (isDiscount)
+            {
                 await customerOrderService.MarkCustomerOrderIsApplied(order.CustomerOrder.CustomerEmail, cancellationToken);
             }
             order.IsComplete = true;
             order.TotalAmount = isDiscount ? totalAmount : order.TotalAmount;
             await UpdateAsync(order, false, cancellationToken);
-            return new ApiResponse(){
+            return new ApiResponse()
+            {
                 Success = true,
                 StatusCode = (int)HttpStatusCode.OK,
                 Message = "Order paid"
             };
         }
-        return new ApiResponse(){
+        return new ApiResponse()
+        {
             Success = false,
             StatusCode = (int)HttpStatusCode.NotFound,
             Message = "No such order exists"
         };
-    }    
+    }
     #endregion
 
 }

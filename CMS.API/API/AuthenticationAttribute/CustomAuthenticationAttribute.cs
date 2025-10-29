@@ -11,8 +11,8 @@ public class CustomAuthenticationAttribute : Attribute, IAsyncAuthorizationFilte
     public async Task OnAuthorizationAsync(AuthorizationFilterContext context)
     {
         HttpContext httpContext = context.HttpContext;
-        String? accessToken = httpContext.Request.Cookies["AccessToken"];
-        String? refreshToken = httpContext.Request.Cookies["RefreshToken"];
+        String? accessToken = httpContext.Request.Headers["AccessToken"].FirstOrDefault();
+        String? refreshToken = httpContext.Request.Headers["RefreshToken"].FirstOrDefault();
 
         IAuthenticationService? authService = httpContext.RequestServices.GetService<IAuthenticationService>();
         IJwtService? jwtService = httpContext.RequestServices.GetService<IJwtService>();

@@ -38,8 +38,8 @@ public class AuthenticationController(IAuthenticationService authenticationServi
     public async Task<IActionResult> RefreshToken(CancellationToken cancellationToken)
     {
         RefreshTokenDTO refreshTokenDTO = new(){
-            RefreshToken = Request.Cookies["RefreshToken"],
-            RememberMe = Convert.ToBoolean(jwtService.GetClaimValue(Request.Cookies["RefreshToken"]!, "RememberMe"))
+            RefreshToken = Request.Headers["RefreshToken"].FirstOrDefault(),
+            RememberMe = Convert.ToBoolean(jwtService.GetClaimValue(Request.Headers["RefreshToken"].FirstOrDefault()!, "RememberMe"))
         };
         
         ApiResponse response = await authenticationService.RefreshTokenAsync(refreshTokenDTO, cancellationToken);
@@ -58,7 +58,7 @@ public class AuthenticationController(IAuthenticationService authenticationServi
     [HttpGet("validate-token")]
     public async Task<IActionResult> ValidateToken(CancellationToken cancellationToken)
     {
-        ValidateAccessTokenDTO dto = new(){ AccessToken = Request.Cookies["AccessToken"], RefreshToken = Request.Cookies["RefreshToken"] };
+        ValidateAccessTokenDTO dto = new(){ AccessToken = Request.Headers["AccessToken"].FirstOrDefault(), RefreshToken = Request.Headers["RefreshToken"].FirstOrDefault() };
         ApiResponse response = await authenticationService.ValidateToken(dto, cancellationToken);
         if (response.StatusCode == (int)HttpStatusCode.Unauthorized)
         {

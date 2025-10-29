@@ -23,6 +23,7 @@ import { TokenService } from '../../shared/services/token-service';
 import { CustomerAuth } from './customer-auth/customer-auth';
 import { ViewBill } from './view-bill/view-bill';
 import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-customer-menu',
@@ -37,6 +38,7 @@ export class CustomerMenu implements OnInit {
   private restaurantService = inject(RestaurantService);
   private route = inject(ActivatedRoute);
   private tokenService = inject(TokenService);
+  private cookieService = inject(CookieService);
   originalCart: CartItem[] = [];
   menuData!: MenuInterface[];
   cart: CartItem[] = [];
@@ -181,13 +183,13 @@ export class CustomerMenu implements OnInit {
       totalAmount: this.getTotalPrice()
     };
 
-    this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.ORDER.POST, order).subscribe({
+    this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.ORDER.POST, order, {withCredentials: true}).subscribe({
       next: (res) => {
         res.success ? this.toastrService.success(res.message, 'Success') : null;
         this.getOrder();
       },
       error: (err) => {
-        this.toastrService.error(err.error?.message || 'Something went wrong');
+        this.toastrService.error(err.error.error || 'Something went wrong');
       }
     });
   }
