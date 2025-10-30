@@ -1,0 +1,77 @@
+<h2 mat-dialog-title class="ms-3">
+  Book Table ({{data.tableName}})
+</h2>
+<form [formGroup]="bookingForm" (ngSubmit)="submit()">
+  <mat-dialog-content>
+    <div class="mb-2">
+      <img [src]="data.imgUrl" alt="Table image" class="table-img" />
+    </div>
+    <div>
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="full-width w-100">
+            <mat-label>{{bookingLabel.CUSTOMER_NAME}}</mat-label>
+            <input matInput formControlName="{{bookingFormControl.CUSTOMER_NAME}}" placeholder="Enter your name" type="text">
+            @if (bookingForm.get(bookingFormControl.CUSTOMER_NAME)?.hasError('required')) {
+              <mat-error>Customer name is required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="full-width w-100">
+            <mat-label>{{bookingLabel.CUSTOMER_EMAIL}}</mat-label>
+            <input matInput formControlName="{{bookingFormControl.CUSTOMER_EMAIL}}" placeholder="Enter email" type="email">
+            @if (bookingForm.get(bookingFormControl.CUSTOMER_EMAIL)?.hasError('email')) {
+              <mat-error>Enter valid email address</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width w-100">
+        <mat-label>{{bookingLabel.CUSTOMER_PHONE_NO}}</mat-label>
+        <input matInput formControlName="{{bookingFormControl.CUSTOMER_PHONE_NO}}" placeholder="Enter phone no" type="text">
+        @if (bookingForm.get(bookingFormControl.CUSTOMER_PHONE_NO)?.hasError('required')) {
+          <mat-error>Phone number is required</mat-error>
+        }
+        @else if (bookingForm.get(bookingFormControl.CUSTOMER_PHONE_NO)?.hasError('invalidLength')) {
+          <mat-error>Phone number should be of 10 digits</mat-error>
+        }
+        @else if (bookingForm.get(bookingFormControl.CUSTOMER_PHONE_NO)?.hasError('invalidPhone')) {
+          <mat-error>Phone number is invalid</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="col-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{bookingLabel.BOOKING_DATE}}</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="{{bookingFormControl.BOOKING_DATE}}" readonly placeholder="Select date" [min]="minDate" [max]="maxDate"/>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          @if (bookingForm.get(bookingFormControl.BOOKING_DATE)?.hasError('required')) {
+            <mat-error>Booking date is required</mat-error>
+          }
+        </mat-form-field>
+      </div>
+      @if (bookingForm.get(bookingFormControl.START_TIME)?.value && bookingForm.get(bookingFormControl.END_TIME)?.value) {
+        <div class="mb-2">
+          <div class="timming-note">
+            <small><strong>Selected Slots: </strong> {{bookingForm.get(bookingFormControl.START_TIME)?.value | timeFormatPipe:'12hr'}} - {{bookingForm.get(bookingFormControl.END_TIME)?.value | timeFormatPipe:'12hr'}} </small>
+          </div>
+        </div>
+      }
+      <button mat-flat-button type="button" (click)="openAvailableSlotsDailog()" [disabled]="bookingForm.get(bookingFormControl.BOOKING_DATE)?.hasError('required')">
+        Enter Slot
+      </button>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="bookingForm.invalid || isSubmitting">
+      @if (!isSubmitting) {<span>Submit</span>}
+      @else if (isSubmitting) {
+        <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
+      }
+    </button>
+  </mat-dialog-actions>
+</form>

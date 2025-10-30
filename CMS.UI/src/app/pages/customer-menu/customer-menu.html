@@ -1,0 +1,108 @@
+<div class="px-3 menu-background">
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+
+    <div>
+      <h1 class="heading">Menu</h1>
+      @if (tableName) {
+        <div class="table-info">
+          <small class="text-muted">Table: {{tableName}}</small>
+        </div>
+      }
+    </div>
+
+    @if (tableId) {
+      <div class="cart-section">
+        <button mat-icon-button [matBadge]="getTotalItems()" matBadgeColor="warn"
+                [matMenuTriggerFor]="cartMenu" class="me-2 mt-2" [matTooltip]="'View cart'">
+          <mat-icon>shopping_cart</mat-icon>
+        </button>
+
+        <button mat-raised-button color="primary" (click)="orderPlaceClicked()" class="me-2 mt-1"
+                [disabled]="cart.length === 0 || !tableId || !tableName || isCartUnchanged()" [matTooltip]="'Click to place order'">
+          Place Order (₹{{getTotalPrice() | number:'1.0-2'}})
+        </button>
+
+        <button mat-raised-button color="primary" [matTooltip]="'Get Bill'" (click)="openViewBillDailog()"
+                [disabled]="!isCartUnchanged() || cart.length === 0 || !tableId || !tableName" class="mt-1">
+          <mat-icon>receipt_long</mat-icon>
+          Get Bill
+        </button>
+      </div>
+    }
+
+  </div>
+
+  <mat-menu #cartMenu="matMenu" class="cart-menu">
+    <div class="p-3">
+      <h4>Your Order</h4>
+      @if (cart.length === 0) {
+        <div class="text-center p-3"><p>Your cart is empty</p></div>
+      }
+      <div *ngFor="let item of cart" class="cart-item d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <strong>{{item.menuItemName}}</strong>
+          <br>
+          <small>₹{{item.price}} x {{item.quantity}}</small>
+        </div>
+        <div class="d-flex align-items-center">
+          <button mat-icon-button (click)="updateQuantity(item.menuItemId, item.quantity - 1)">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span class="mx-2">{{item.quantity}}</span>
+          <button mat-icon-button (click)="updateQuantity(item.menuItemId, item.quantity + 1)">
+            <mat-icon>add</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="removeFromCart(item.menuItemId)" class="ms-2">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+      @if (cart.length > 0) {
+        <div class="border-top pt-2 mt-2">
+          <strong>Total: ₹{{getTotalPrice() | number:'1.0-2'}}</strong>
+        </div>
+      }
+    </div>
+  </mat-menu>
+
+  <div class="px-1">
+    @if (menuData) {
+      @for (menu of menuData; track $index) {
+        <div class="menu-section mb-4 p-2 rounded shadow-sm">
+          <div class="menu-header d-flex justify-content-between align-items-center mb-2">
+            <h3 class="menu-title">{{ menu.menuName }}</h3>
+            <small class="text-muted">{{ menu.description }}</small>
+          </div>
+
+          <table class="table table-borderless align-middle mb-0 table-responsive">
+            <thead>
+              <tr class="border-bottom">
+                <th style="width: 200px;">Name</th>
+                <th style="width: 100px;">Price</th>
+                <th style="width: 100px;" class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (menuItem of menu.menuItems; track $index) {
+                <tr class="menu-item-row">
+                  <td class="fw-medium">{{ menuItem.menuName }}</td>
+                  <td class="fw-medium">₹{{ menuItem.price | number:'1.0-2' }}</td>
+                  <td class="text-center">
+                    @if (tableId) {
+                      <button mat-icon-button color="primary" (click)="addToCart(menuItem)" class="me-2" [matTooltip]="'Click to add to cart'">
+                        <mat-icon>add_shopping_cart</mat-icon>
+                      </button>
+                    }
+                    <button mat-icon-button color="primary" (click)="openRatingDailog(menuItem)" class="me-2" [matTooltip]="'Click to view details'">
+                      <mat-icon>info</mat-icon>
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </div>
+</div>
