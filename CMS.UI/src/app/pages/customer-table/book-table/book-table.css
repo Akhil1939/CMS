@@ -5,3 +5,12 @@
   border-radius: 10px;
   border: 1px solid black;
 }
+
+.timming-note {
+  margin-top: 3px;
+  padding: 8px 12px;
+  background-color: rgb(241, 202, 174);
+  border: 1px solid #d4aea7;
+  border-radius: 4px;
+  color: #a73b28;
+}

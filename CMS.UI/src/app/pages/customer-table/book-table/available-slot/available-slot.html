@@ -29,53 +29,64 @@
           <mat-form-field appearance="outline" class="time-field">
             <mat-label>Start Time</mat-label>
             <input matInput type="time" formControlName="startTime" min="10:00" max="21:00" step="900">
-            <mat-error *ngIf="timeForm.get('startTime')?.hasError('required')">
-              Start time is required
-            </mat-error>
+            @if (timeForm.get('startTime')?.hasError('required')) {
+              <mat-error>Start time is required</mat-error>
+            }
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="time-field">
             <mat-label>End Time</mat-label>
             <input matInput type="time" formControlName="endTime" min="10:30" max="22:00" step="900">
-            <mat-error *ngIf="timeForm.get('endTime')?.hasError('required')">
-              End time is required
-            </mat-error>
+            @if (timeForm.get('endTime')?.hasError('required')) {
+              <mat-error>End time is required</mat-error>
+            }
           </mat-form-field>
         </div>
 
         <!-- Validation Message -->
-        <div *ngIf="validationError" class="validation-error">
-          <mat-error>{{ validationError }}</mat-error>
-        </div>
+        @if (validationError) {
+          <div class="validation-error">
+            <mat-error>{{ validationError }}</mat-error>
+          </div>
+        }
 
         <!-- Success Message -->
-        <div *ngIf="isTimeValid && !validationError" class="validation-success">
-          <mat-icon>check_circle</mat-icon>
-          <span>Time slot is available!</span>
-        </div>
+        @if (isTimeValid && !validationError) {
+          <div class="validation-success">
+            <mat-icon>check_circle</mat-icon>
+            <span>Time slot is available!</span>
+          </div>
+        }
 
         <!-- Buffer Note -->
         <div class="buffer-note">
           <small><strong>Note:</strong> 15-minute buffer is required before and after existing bookings</small>
         </div>
+
+        <!-- Buffer Note -->
+        <div class="timming-note">
+          <small><strong>Restaurant Timing:</strong> {{resturantInfo.RESTAURANT_START_TIME | timeFormatPipe:'12hr'}} - {{resturantInfo.RESTAURANT_END_TIME | timeFormatPipe:'12hr'}} </small>
+        </div>
       </form>
     </div>
 
     <!-- Suggested Times -->
-    <div *ngIf="bookedSlots.length > 0" class="suggested-times">
-      <h5>Suggested Available Times:</h5>
-      <div class="suggestions">
-        @for (suggestion of getSuggestedTimes(); track $index) {
-          <button
-            mat-stroked-button
-            (click)="useSuggestion(suggestion)"
-            class="suggestion-btn"
-            [class.selected]="timeForm.value.startTime === suggestion.startTime && timeForm.value.endTime === suggestion.endTime">
-            {{suggestion.startTime | timeFormatPipe:'12hr'}} - {{suggestion.endTime | timeFormatPipe:'12hr'}}
-          </button>
-        }
-      </div>
-    </div>
+     @if (bookedSlots.length > 0) {
+       <div class="suggested-times">
+         <h5>Suggested Available Times:</h5>
+         <div class="suggestions">
+           @for (suggestion of getSuggestedTimes(); track $index) {
+             <button
+               mat-stroked-button
+               (click)="useSuggestion(suggestion)"
+               class="suggestion-btn"
+               [class.selected]="timeForm.value.startTime === suggestion.startTime && timeForm.value.endTime === suggestion.endTime">
+               {{suggestion.startTime | timeFormatPipe:'12hr'}} - {{suggestion.endTime | timeFormatPipe:'12hr'}}
+             </button>
+           }
+         </div>
+       </div>
+     }
 
   </div>
 </mat-dialog-content>

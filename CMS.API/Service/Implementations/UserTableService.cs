@@ -4,11 +4,11 @@ using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
 using CMS.Repository.Interfaces;
-using CMS.Service.DTOs.Table;
+using CMS.Service.DTOs.Dashboard;
 using CMS.Service.DTOs.UserTable;
 using CMS.Service.Interfaces;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Query.Expressions.Internal;
 using Service.Common.Mappings;
+using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
@@ -19,11 +19,7 @@ public class UserTableService(IBookedTableRepository repository, ITableService t
         bool check = await tableService.CheckTableIsAvailable(dto.RestaurantId, dto.TableId, cancellationToken);
         if (!check)
         {
-            return new ApiResponse(){
-                Success = false,
-                Message = "Table is not available",
-                StatusCode = (int)HttpStatusCode.BadRequest
-            };
+            throw new NullReferenceException(ErrorMessages.TableNotAvailable);
         }
         BookedTable bookedTable = MapperlyMapper.Map<BookTableDTO, BookedTable>(dto);
         bookedTable.BookingDate = dto.Bookingdate;
@@ -75,6 +71,27 @@ public class UserTableService(IBookedTableRepository repository, ITableService t
             Data = bookedSlots,
             StatusCode = (int)HttpStatusCode.OK
         };
+    }
+
+    public async Task<List<BookedTableData>> GetTodaysBooking(int restaurantId, CancellationToken cancellationToken)
+    {
+        DateOnly currentDate = DateOnly.FromDateTime(DateTime.Now);
+        IEnumerable<BookedTable> bookedTables = await GetAllAsync(new Filters<BookedTable>{
+            Filter = x => x.Table.RestaurantId == restaurantId && x.BookingDate == currentDate,
+            Select = x => new BookedTable
+            {
+                CustomerPhoneNo = x.CustomerPhoneNo,
+                CustomerName = x.CustomerName,
+                StartTime = x.StartTime,
+                EndTime = x.EndTime,
+                Table = new Table() {
+                    TableName = x.Table.TableName
+                }
+            },
+            OrderBy = [ x => x.StartTime, x => x.EndTime ]
+        }, cancellationToken);
+        IEnumerable<BookedTableData> bookedTableList = MapperlyMapper.Map<BookedTable, BookedTableData>(bookedTables);
+        return bookedTableList.ToList();
     }
     
 }

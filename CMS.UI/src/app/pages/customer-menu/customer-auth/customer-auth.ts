@@ -55,6 +55,10 @@ export class CustomerAuth implements OnInit {
   }
 
   submit(): void{
+    if(this.customerLoginForm.invalid) {
+      this.customerLoginForm.markAllAsTouched();
+      return;
+    }
     this.isSubmitting = true;
     this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.CUSTOMER_ORDER.POST, this.customerLoginForm.value).subscribe({
       next: (res) => {
@@ -70,6 +74,10 @@ export class CustomerAuth implements OnInit {
   }
 
   verifyOTP(): void{
+    if(this.customerOTPForm.invalid){
+      this.customerLoginForm.markAllAsTouched();
+      return;
+    }
     this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.CUSTOMER_ORDER.CHECK_OTP, this.customerOTPForm.value).subscribe({
       next: (res) => {
         if(res.success){
@@ -77,7 +85,7 @@ export class CustomerAuth implements OnInit {
           this.dialogRef.close(true);
         }
       },
-      error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')
+      error: (err) => this.toastrService.error(err.error.error || 'Something went wrong')
     })
   }
 

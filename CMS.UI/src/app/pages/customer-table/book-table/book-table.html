@@ -12,18 +12,18 @@
           <mat-form-field appearance="outline" class="full-width w-100">
             <mat-label>{{bookingLabel.CUSTOMER_NAME}}</mat-label>
             <input matInput formControlName="{{bookingFormControl.CUSTOMER_NAME}}" placeholder="Enter your name" type="text">
-            <mat-error *ngIf="bookingForm.get(bookingFormControl.CUSTOMER_NAME)?.hasError('required')">
-              Customer name is required
-            </mat-error>
+            @if (bookingForm.get(bookingFormControl.CUSTOMER_NAME)?.hasError('required')) {
+              <mat-error>Customer name is required</mat-error>
+            }
           </mat-form-field>
         </div>
         <div class="col-md-6">
           <mat-form-field appearance="outline" class="full-width w-100">
             <mat-label>{{bookingLabel.CUSTOMER_EMAIL}}</mat-label>
             <input matInput formControlName="{{bookingFormControl.CUSTOMER_EMAIL}}" placeholder="Enter email" type="email">
-            <mat-error *ngIf="bookingForm.get(bookingFormControl.CUSTOMER_EMAIL)?.hasError('email')">
-              Enter valid email address
-            </mat-error>
+            @if (bookingForm.get(bookingFormControl.CUSTOMER_EMAIL)?.hasError('email')) {
+              <mat-error>Enter valid email address</mat-error>
+            }
           </mat-form-field>
         </div>
       </div>
@@ -31,15 +31,15 @@
       <mat-form-field appearance="outline" class="full-width w-100">
         <mat-label>{{bookingLabel.CUSTOMER_PHONE_NO}}</mat-label>
         <input matInput formControlName="{{bookingFormControl.CUSTOMER_PHONE_NO}}" placeholder="Enter phone no" type="text">
-        <mat-error *ngIf="bookingForm.get(bookingFormControl.CUSTOMER_PHONE_NO)?.hasError('required')">
-          Phone number is required
-        </mat-error>
-        <mat-error *ngIf="bookingForm.get(bookingFormControl.CUSTOMER_PHONE_NO)?.hasError('invalidLength')">
-          Phone number should be of 10 digits
-        </mat-error>
-        <mat-error *ngIf="bookingForm.get(bookingFormControl.CUSTOMER_PHONE_NO)?.hasError('invalidPhone')">
-          Phone number is invalid
-        </mat-error>
+        @if (bookingForm.get(bookingFormControl.CUSTOMER_PHONE_NO)?.hasError('required')) {
+          <mat-error>Phone number is required</mat-error>
+        }
+        @else if (bookingForm.get(bookingFormControl.CUSTOMER_PHONE_NO)?.hasError('invalidLength')) {
+          <mat-error>Phone number should be of 10 digits</mat-error>
+        }
+        @else if (bookingForm.get(bookingFormControl.CUSTOMER_PHONE_NO)?.hasError('invalidPhone')) {
+          <mat-error>Phone number is invalid</mat-error>
+        }
       </mat-form-field>
 
       <div class="col-12">
@@ -48,41 +48,30 @@
           <input matInput [matDatepicker]="picker" formControlName="{{bookingFormControl.BOOKING_DATE}}" readonly placeholder="Select date" [min]="minDate" [max]="maxDate"/>
           <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
-          <mat-error *ngIf="bookingForm.get(bookingFormControl.BOOKING_DATE)?.hasError('required')">
-            Booking date is required
-          </mat-error>
+          @if (bookingForm.get(bookingFormControl.BOOKING_DATE)?.hasError('required')) {
+            <mat-error>Booking date is required</mat-error>
+          }
         </mat-form-field>
       </div>
+      @if (bookingForm.get(bookingFormControl.START_TIME)?.value && bookingForm.get(bookingFormControl.END_TIME)?.value) {
+        <div class="mb-2">
+          <div class="timming-note">
+            <small><strong>Selected Slots: </strong> {{bookingForm.get(bookingFormControl.START_TIME)?.value | timeFormatPipe:'12hr'}} - {{bookingForm.get(bookingFormControl.END_TIME)?.value | timeFormatPipe:'12hr'}} </small>
+          </div>
+        </div>
+      }
       <button mat-flat-button type="button" (click)="openAvailableSlotsDailog()" [disabled]="bookingForm.get(bookingFormControl.BOOKING_DATE)?.hasError('required')">
         Enter Slot
       </button>
-      <!-- <div class="row g-3 align-items-center">
-        <div class="col-12 col-md-6">
-          <mat-form-field appearance="outline" class="w-100">
-            <mat-label>{{bookingLabel.START_TIME}}</mat-label>
-            <input matInput type="time" formControlName="{{bookingFormControl.START_TIME}}">
-            <mat-error *ngIf="bookingForm.get(bookingFormControl.START_TIME)?.hasError('required')">
-              Start time is required
-            </mat-error>
-          </mat-form-field>
-        </div>
-        <div class="col-12 col-md-6">
-          <mat-form-field appearance="outline" class="w-100">
-            <mat-label>{{bookingLabel.END_TIME}}</mat-label>
-            <input matInput type="time" formControlName="{{bookingFormControl.END_TIME}}">
-            <mat-error *ngIf="bookingForm.get(bookingFormControl.END_TIME)?.hasError('required')">
-              End time is required
-            </mat-error>
-          </mat-form-field>
-        </div>
-      </div> -->
     </div>
   </mat-dialog-content>
   <mat-dialog-actions align="end">
     <button mat-button type="button" (click)="cancel()">Cancel</button>
     <button mat-flat-button color="primary" type="submit" [disabled]="bookingForm.invalid || isSubmitting">
-      <span *ngIf="!isSubmitting">Submit</span>
-      <mat-progress-spinner *ngIf="isSubmitting" diameter="20" mode="indeterminate"></mat-progress-spinner>
+      @if (!isSubmitting) {<span>Submit</span>}
+      @else if (isSubmitting) {
+        <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
+      }
     </button>
   </mat-dialog-actions>
 </form>

@@ -1,37 +1,43 @@
 <div class="px-3 menu-background">
-  <div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+
     <div>
       <h1 class="heading">Menu</h1>
-      <div *ngIf="tableName" class="table-info">
-        <small class="text-muted">Table: {{tableName}}</small>
+      @if (tableName) {
+        <div class="table-info">
+          <small class="text-muted">Table: {{tableName}}</small>
+        </div>
+      }
+    </div>
+
+    @if (tableId) {
+      <div class="cart-section">
+        <button mat-icon-button [matBadge]="getTotalItems()" matBadgeColor="warn"
+                [matMenuTriggerFor]="cartMenu" class="me-2 mt-2" [matTooltip]="'View cart'">
+          <mat-icon>shopping_cart</mat-icon>
+        </button>
+
+        <button mat-raised-button color="primary" (click)="orderPlaceClicked()" class="me-2 mt-1"
+                [disabled]="cart.length === 0 || !tableId || !tableName || isCartUnchanged()" [matTooltip]="'Click to place order'">
+          Place Order (₹{{getTotalPrice() | number:'1.0-2'}})
+        </button>
+
+        <button mat-raised-button color="primary" [matTooltip]="'Get Bill'" (click)="openViewBillDailog()"
+                [disabled]="!isCartUnchanged() || cart.length === 0 || !tableId || !tableName" class="mt-1">
+          <mat-icon>receipt_long</mat-icon>
+          Get Bill
+        </button>
       </div>
-    </div>
+    }
 
-    <div class="cart-section" *ngIf="tableId">
-      <button mat-icon-button [matBadge]="getTotalItems()" matBadgeColor="warn"
-              [matMenuTriggerFor]="cartMenu" class="me-2 mt-2" [matTooltip]="'View cart'">
-        <mat-icon>shopping_cart</mat-icon>
-      </button>
-
-      <button mat-raised-button color="primary" (click)="orderPlaceClicked()" class="me-2"
-              [disabled]="cart.length === 0 || !tableId || !tableName || isCartUnchanged()" [matTooltip]="'Click to place order'">
-        Place Order (₹{{getTotalPrice() | number:'1.0-2'}})
-      </button>
-
-      <button mat-raised-button color="primary" [matTooltip]="'Get Bill'" (click)="openViewBillDailog()"
-              [disabled]="!isCartUnchanged() || cart.length === 0 || !tableId || !tableName">
-        <mat-icon>receipt_long</mat-icon>
-        Get Bill
-      </button>
-    </div>
   </div>
 
   <mat-menu #cartMenu="matMenu" class="cart-menu">
     <div class="p-3">
       <h4>Your Order</h4>
-      <div *ngIf="cart.length === 0" class="text-center p-3">
-        <p>Your cart is empty</p>
-      </div>
+      @if (cart.length === 0) {
+        <div class="text-center p-3"><p>Your cart is empty</p></div>
+      }
       <div *ngFor="let item of cart" class="cart-item d-flex justify-content-between align-items-center mb-2">
         <div>
           <strong>{{item.menuItemName}}</strong>
@@ -51,9 +57,11 @@
           </button>
         </div>
       </div>
-      <div *ngIf="cart.length > 0" class="border-top pt-2 mt-2">
-        <strong>Total: ₹{{getTotalPrice() | number:'1.0-2'}}</strong>
-      </div>
+      @if (cart.length > 0) {
+        <div class="border-top pt-2 mt-2">
+          <strong>Total: ₹{{getTotalPrice() | number:'1.0-2'}}</strong>
+        </div>
+      }
     </div>
   </mat-menu>
 
@@ -80,9 +88,11 @@
                   <td class="fw-medium">{{ menuItem.menuName }}</td>
                   <td class="fw-medium">₹{{ menuItem.price | number:'1.0-2' }}</td>
                   <td class="text-center">
-                    <button mat-icon-button color="primary" (click)="addToCart(menuItem)" class="me-2" [matTooltip]="'Click to add to cart'" *ngIf="tableId">
-                      <mat-icon>add_shopping_cart</mat-icon>
-                    </button>
+                    @if (tableId) {
+                      <button mat-icon-button color="primary" (click)="addToCart(menuItem)" class="me-2" [matTooltip]="'Click to add to cart'">
+                        <mat-icon>add_shopping_cart</mat-icon>
+                      </button>
+                    }
                     <button mat-icon-button color="primary" (click)="openRatingDailog(menuItem)" class="me-2" [matTooltip]="'Click to view details'">
                       <mat-icon>info</mat-icon>
                     </button>

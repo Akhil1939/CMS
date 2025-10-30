@@ -2,7 +2,8 @@ export const API_ENDPOINT_CONSTANTS = {
   AUTHENTICATION: {
     LOGOUT: '/api/authentication/logout',
     LOGIN: '/api/authentication/login',
-    REGISTER: '/api/authentication/register'
+    REGISTER: '/api/authentication/register',
+    REFRESHTOKEN: '/api/authentication/refresh-token'
   },
   USERMENU: {
     GET: '/api/usermenu'

@@ -45,13 +45,15 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
         else
         {
             Order order = await GetFirstOrDefaultAsync(new Filters<Order>()
-            {
-                Filter = x => x.Id == dto.OrderId && x.CustomerOrder.Id == customerOrderId
-            }, cancellationToken) ?? throw new NullReferenceException(ErrorMessages.NoOrderExists);
+                {Filter = x => x.Id == dto.OrderId && x.CustomerOrder.Id == customerOrderId}
+                , cancellationToken) ?? throw new NullReferenceException(ErrorMessages.NoOrderExists);
 
-            order.ModifiedDate = DateTime.UtcNow;
-            order.TotalAmount = dto.TotalAmount;
-            await UpdateAsync(order, false, cancellationToken);
+            await UpdateAsync(new Filters<Order>() {
+                Filter = x => x.Id == dto.OrderId && x.CustomerOrder.Id == customerOrderId,
+                UpdateExpression = SetPropertyCalls => SetPropertyCalls
+                    .SetProperty(o => o.ModifiedDate, DateTime.UtcNow)
+                    .SetProperty(o => o.TotalAmount, dto.TotalAmount)
+            }, cancellationToken);
             await orderItemService.DeleteOrderItemsAsync(dto.DeleteOrderItemIds, cancellationToken);
             List<OrderItem> orderItems = MapperlyMapper.Map<OrderItemDTO, OrderItem>(dto.OrderItems).ToList();
             foreach (var item in orderItems)
@@ -120,7 +122,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
     #region GetOrderByOrderId
     public async Task<ApiResponse> GetOrderByOrderId(int orderId, CancellationToken cancellationToken)
     {
-        Order? order = await GetFirstOrDefaultAsync(new Filters<Order>()
+        Order order = await GetFirstOrDefaultAsync(new Filters<Order>()
         {
             Filter = x => x.Id == orderId,
             Select = x => new()
@@ -151,31 +153,21 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
                     CustomerPhoneNo = x.CustomerOrder.CustomerPhoneNo
                 }
             }
-        }, cancellationToken);
+        }, cancellationToken) ?? throw new NullReferenceException(ErrorMessages.NoOrderExists);
 
-        if (order is not null)
+        BillDTO billDTO = MapperlyMapper.Map<Order, BillDTO>(order);
+        bool checkDiscount = await customerOrderService.CheckIsDiscountApplicable(order.CustomerOrder.CustomerEmail, cancellationToken);
+        if (checkDiscount)
         {
-            BillDTO billDTO = MapperlyMapper.Map<Order, BillDTO>(order);
-            bool checkDiscount = await customerOrderService.CheckIsDiscountApplicable(order.CustomerOrder.CustomerEmail, cancellationToken);
-            if (checkDiscount)
-            {
-                billDTO.IsDiscount = true;
-                billDTO.DiscountPrecentage = 10;
-            }
-            return new ApiResponse()
-            {
-                Success = true,
-                StatusCode = (int)HttpStatusCode.OK,
-                Message = "Order details fetched successfully",
-                Data = billDTO
-            };
+            billDTO.IsDiscount = true;
+            billDTO.DiscountPrecentage = 10;
         }
-
         return new ApiResponse()
         {
-            Success = false,
-            StatusCode = (int)HttpStatusCode.NotFound,
-            Message = "No such order exists"
+            Success = true,
+            StatusCode = (int)HttpStatusCode.OK,
+            Message = "Order details fetched successfully",
+            Data = billDTO
         };
     }
     #endregion
@@ -245,32 +237,28 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
     #region MarkAsPaidAsync
     public async Task<ApiResponse> MarkAsPaidAsync(int orderId, bool isDiscount, decimal totalAmount, CancellationToken cancellationToken)
     {
-        Order? order = await GetFirstOrDefaultAsync(new Filters<Order>
+        Order order = await GetFirstOrDefaultAsync(new Filters<Order>
         {
             Filter = x => x.Id == orderId && !x.IsComplete,
             IncludeExpressions = [x => x.CustomerOrder]
-        }, cancellationToken);
-        if (order is not null)
+        }, cancellationToken) ?? throw new NullReferenceException(ErrorMessages.NoOrderExists);
+        if (isDiscount)
         {
-            if (isDiscount)
-            {
-                await customerOrderService.MarkCustomerOrderIsApplied(order.CustomerOrder.CustomerEmail, cancellationToken);
-            }
-            order.IsComplete = true;
-            order.TotalAmount = isDiscount ? totalAmount : order.TotalAmount;
-            await UpdateAsync(order, false, cancellationToken);
-            return new ApiResponse()
-            {
-                Success = true,
-                StatusCode = (int)HttpStatusCode.OK,
-                Message = "Order paid"
-            };
+            await customerOrderService.MarkCustomerOrderIsApplied(order.CustomerOrder.CustomerEmail, cancellationToken);
         }
+        // order.IsComplete = true;
+        // order.TotalAmount = isDiscount ? totalAmount : order.TotalAmount;
+        await UpdateAsync(new Filters<Order>() {
+            Filter = x => x.Id == orderId && !x.IsComplete,
+            UpdateExpression = SetPropertyCalls => SetPropertyCalls
+                .SetProperty(o => o.IsComplete, true)
+                .SetProperty(o => o.TotalAmount, isDiscount ? totalAmount : order.TotalAmount)
+        }, cancellationToken);
         return new ApiResponse()
         {
-            Success = false,
-            StatusCode = (int)HttpStatusCode.NotFound,
-            Message = "No such order exists"
+            Success = true,
+            StatusCode = (int)HttpStatusCode.OK,
+            Message = "Order paid"
         };
     }
     #endregion

@@ -84,10 +84,15 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
         {
             throw new DuplicateNameException(ErrorMessages.MenuWithThisNameExists);
         }
-        Menu menu = MapperlyMapper.Map<MenuItemListDTO, Menu>(dto);
-        menu.Id = dto.MenuId;
-        menu.ModifiedDate = DateTime.UtcNow;
-        await UpdateAsync(dto.MenuId, dto, false, cancellationToken);
+        int id = await UpdateAsync(new Filters<Menu>()
+        {
+            Filter = x => x.Id == dto.MenuId && !x.IsDeleted,
+            UpdateExpression = SetPropertyCalls => SetPropertyCalls
+                .SetProperty(m => m.Title, dto.MenuName)
+                .SetProperty(m => m.Description, dto.Description)
+                .SetProperty(m => m.RestaurantId, dto.RestaurantId)
+                .SetProperty(m => m.ModifiedDate, DateTime.UtcNow)
+        }, cancellationToken);
         return new ApiResponse()
         {
             Success = true,
@@ -101,13 +106,16 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
     public async Task<ApiResponse> ChangeMenuActive(int menuId, CancellationToken cancellationToken)
     {
         Menu menu = await GetFirstOrDefaultAsync(menuId, cancellationToken) ?? throw new NullReferenceException(ErrorMessages.MenuWithIdDoesntExists);
-        menu.IsActive = !menu.IsActive;
-        await UpdateAsync(menu, false, cancellationToken);
+        await UpdateAsync(new Filters<Menu>() {
+            Filter = x => x.Id == menuId,
+            UpdateExpression = SetPropertyCalls => SetPropertyCalls
+                .SetProperty(m => m.IsActive, !menu.IsActive)
+        }, cancellationToken);
         return new ApiResponse()
         {
             Success = true,
             StatusCode = (int)HttpStatusCode.OK,
-            Message = menu.IsActive ? SuccessMessages.MenuIsActive : SuccessMessages.MenuIsInActive
+            Message = menu.IsActive ? SuccessMessages.MenuIsInActive : SuccessMessages.MenuIsActive
         };
     }
     #endregion

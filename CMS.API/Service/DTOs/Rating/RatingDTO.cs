@@ -2,21 +2,21 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CMS.Service.DTOs.Rating;
 
-public sealed class RatingDTO
+public sealed record RatingDTO
 {
-    [Required]
+    [Required(ErrorMessage = "Menu item id is required")]
     public int MenuItemId { get; set; }
 
-    [Required]
-    [Range(1,5)]
+    [Required(ErrorMessage = "Ratting is required")]
+    [Range(1, 5, ErrorMessage = "Ratting should be between 1 to 5")]
     public decimal Score { get; set; }
 
-    [MaxLength(200)]
+    [MaxLength(200, ErrorMessage = "Comment should not be greater then 200")]
     public string? Comment { get; set; }
 
-    [MaxLength(70)]
+    [MaxLength(70, ErrorMessage = "Customer name cannot be greater then 70")]
     public string? CustomerName { get; set; }
     
-    [MaxLength(100)]
+    [MaxLength(100, ErrorMessage = "Customer email can not be greater then 100")]
     public string? CustomerEmail { get; set; }
 }

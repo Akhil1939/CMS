@@ -2,11 +2,11 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CMS.Service.DTOs.Authentication;
 
-public sealed class LoginDTO
+public sealed record LoginDTO
 {
-    [Required]
+    [Required(ErrorMessage = "Email is required")]
     public string Email { get; set; } = string.Empty;
-    [Required]
+    [Required(ErrorMessage = "Password is required")]
     public string Password { get; set; } = string.Empty;
     public bool RememberMe { get; set; }
 }

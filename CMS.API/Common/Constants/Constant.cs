@@ -27,6 +27,13 @@ public static class Constant
         public const string TableIdNotExists = "Table with this id does'nt exists.";
         public const string ErrorOrder = "Error placing order.";
         public const string NoOrderExists = "No such order exists.";
+        public const string ReEnterOTP = "Re enter OTP.";
+        public const string TableNotAvailable = "Table is not available.";
+        public const string RegisteratExistingUser = "User with this credentials already exists.";
+        public const string RefreshTokenIsEmpty = "Refresh token is empty.";
+        public const string UserNotFound = "No user found.";
+        public const string InValidRefreshToken = "Invalid refresh token.";
+        public const string InValidAccessToken = "Access token is invalid.";
     }
 
     public static class SuccessMessages
@@ -42,7 +49,7 @@ public static class Constant
         public const string MenuFetchedSuccessfully = "Menu fetched successfully.";
         public const string MenuItemAddedSuccessfully = "Menu item added succesfully.";
         public const string MenuItemEditedSuccessfully = "Menu item edited succesfully.";
-        public const string MenuItemDeletedSuccessfully = "Menu item edited succesfully.";
+        public const string MenuItemDeletedSuccessfully = "Menu item deleted succesfully.";
         public const string TableAddedSuccessfully = "Table added successfully.";
         public const string TableEditedSuccessfully = "Table updated successfully.";
         public const string TableDeletedSuccessfully = "Table deleted successfully.";

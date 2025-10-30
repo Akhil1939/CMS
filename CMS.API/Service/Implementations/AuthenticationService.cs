@@ -1,4 +1,4 @@
-using System.Linq.Expressions;
+using System.Data;
 using System.Net;
 using CMS.Common.Models;
 using CMS.Repository.Criteria;
@@ -23,7 +23,7 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
         }, cancellationToken);
         if (users.Any())
         {
-            return new ApiResponse { Message = "User with this credentials already exists", Success = false, StatusCode = (int)HttpStatusCode.BadRequest };
+            throw new DuplicateNameException(ErrorMessages.RegisteratExistingUser);
         }
         string hashPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
         dto.Email = dto.Email.ToLower();
@@ -70,37 +70,33 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
     public async Task<ApiResponse> RefreshTokenAsync(RefreshTokenDTO dto, CancellationToken cancellationToken)
     {
         if (String.IsNullOrEmpty(dto.RefreshToken))
-            return new ApiResponse { Message = "Refresh token is empty", Success = false, StatusCode = (int)HttpStatusCode.BadRequest };
+            throw new NullReferenceException(ErrorMessages.RefreshTokenIsEmpty);
 
         if (jwtService.IsRefreshTokenValid(dto.RefreshToken))
         {
             int userId = Int32.Parse(jwtService.GetClaimValue(dto.RefreshToken, "UserID"));
-            User? user = await GetFirstOrDefaultAsync(
+            User user = await GetFirstOrDefaultAsync(
                 new Filters<User>() { 
                     Filter = x => x.Id == userId,
                     IncludeExpressions = [ x => x.Restaurant! ]
                 }
                 , cancellationToken
-            );
-            if (user is not null)
+            ) ?? throw new UnauthorizedAccessException(ErrorMessages.UserNotFound);
+            string accessToken = jwtService.GenerateJwtToken(user.Name, user.Id.ToString(), dto.RememberMe);
+            string refreshToken = jwtService.GenerateRefreshTokenJwt(user.Name, user.Id.ToString(), dto.RememberMe);
+            string logoUrl = $"{httpaccessor.HttpContext?.Request.Scheme}://{httpaccessor.HttpContext?.Request.Host}/CafeImages/{user.Restaurant?.LogoURL}";
+            return new ApiResponse
             {
-                string accessToken = jwtService.GenerateJwtToken(user.Name, user.Id.ToString(), dto.RememberMe);
-                string refreshToken = jwtService.GenerateRefreshTokenJwt(user.Name, user.Id.ToString(), dto.RememberMe);
-                string logoUrl = $"{httpaccessor.HttpContext?.Request.Scheme}://{httpaccessor.HttpContext?.Request.Host}/CafeImages/{user.Restaurant?.LogoURL}";
-                return new ApiResponse
-                {
-                    Message = "Refresh token successfull",
-                    Success = true,
-                    StatusCode = (int)HttpStatusCode.OK,
-                    Data = new LoginResponseDTO { 
-                        AccessToken = accessToken, RefreshToken = refreshToken, RememberMe = true,
-                        ResturantId = user.RestaurantId, ResturantName = user.Restaurant!.Name, ResturantLogo = logoUrl  
-                    }
-                };
-            }
-            return new ApiResponse { Message = "No user found", Success = false, StatusCode = (int)HttpStatusCode.Unauthorized };
+                Message = "Refresh token successfull",
+                Success = true,
+                StatusCode = (int)HttpStatusCode.OK,
+                Data = new LoginResponseDTO { 
+                    AccessToken = accessToken, RefreshToken = refreshToken, RememberMe = true,
+                    ResturantId = user.RestaurantId, ResturantName = user.Restaurant!.Name, ResturantLogo = logoUrl  
+                }
+            };
         }
-        return new ApiResponse { Message = "Invalid refresh token", Success = false, StatusCode = (int)HttpStatusCode.Unauthorized };
+        throw new UnauthorizedAccessException(ErrorMessages.InValidRefreshToken);
     }        
     #endregion
 
@@ -112,7 +108,7 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
         (bool? isValid, bool? isExpired, _) = jwtService.ValidateToken(dto.AccessToken!);
         if ((bool)!isValid! && isExpired == null)
         {
-            return new ApiResponse { Message = "Access token is invalid", Success = false, StatusCode = (int)HttpStatusCode.Unauthorized };
+            throw new UnauthorizedAccessException(ErrorMessages.InValidAccessToken);
         }
         int userId = Int32.Parse(jwtService.GetClaimValue(dto.RefreshToken!, "UserID"));
         User? user = await GetFirstOrDefaultAsync(
@@ -127,7 +123,7 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
         return new ApiResponse { Message = "Access token is valid", Success = true, StatusCode = (int)HttpStatusCode.OK, 
             Data = new ValidateTokenResponseDTO(){ 
                 IsValid = isValid, IsExpired = isExpired, IsRememberMe = isRememberMe,
-                ResturantId = user.RestaurantId, ResturantName = user.Restaurant!.Name, ResturantLogo = logoUrl  
+                ResturantId = user?.RestaurantId, ResturantName = user?.Restaurant!.Name, ResturantLogo = logoUrl  
             }};
     }        
     #endregion

@@ -21,11 +21,10 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
     headers = headers.set('AccessToken', accessToken);
     headers = headers.set('RefreshToken', refreshToken);
   }
-
   const modifiedReq = req.clone({ headers, withCredentials: true });
 
-  if (req.url.includes('refresh-token') || req.url.includes('validate-token')) {
-    return next(req);
+  if (req.url.includes('refresh-token') || req.url.includes('validate-token')|| req.url.includes('menuList')) {
+    return next(modifiedReq);
   }
 
   loader.show();

@@ -13,9 +13,9 @@
           <input matInput formControlName="{{registerControl.NAME}}" placeholder="Enter your name" type="text" >
           <mat-icon matSuffix>person</mat-icon>
           <!-- Validation Messages -->
-          <mat-error *ngIf="registerForm.get(registerControl.NAME)?.hasError('required')">
-            Name is required
-          </mat-error>
+           @if (registerForm.get(registerControl.NAME)?.hasError('required')) {
+             <mat-error>Name is required</mat-error>
+           }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width w-100">
@@ -23,12 +23,12 @@
           <input matInput formControlName="{{registerControl.EMAIL}}" placeholder="Enter your email" type="email" >
           <mat-icon matSuffix>email</mat-icon>
           <!-- Validation Messages -->
-          <mat-error *ngIf="registerForm.get(registerControl.EMAIL)?.hasError('required')">
-            Email is required
-          </mat-error>
-          <mat-error *ngIf="registerForm.get(registerControl.EMAIL)?.hasError('email')">
-            Please enter a valid email address
-          </mat-error>
+           @if (registerForm.get(registerControl.EMAIL)?.hasError('required')) {
+             <mat-error>Email is required</mat-error>
+           }
+           @else if (registerForm.get(registerControl.EMAIL)?.hasError('email')) {
+             <mat-error>Please enter a valid email address</mat-error>
+           }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width w-100">
@@ -36,12 +36,12 @@
           <input matInput formControlName="{{registerControl.PHONE}}" placeholder="Enter your phone no." type="text">
           <mat-icon matSuffix>call</mat-icon>
           <!-- Validation Messages -->
-          <mat-error *ngIf="registerForm.get(registerControl.PHONE)?.hasError('invalidLength')">
-            Phone number should be of 10 digits
-          </mat-error>
-          <mat-error *ngIf="registerForm.get(registerControl.PHONE)?.hasError('invalidPhone')">
-            Phone number is invalid
-          </mat-error>
+           @if (registerForm.get(registerControl.PHONE)?.hasError('invalidLength')) {
+             <mat-error>Phone number should be of 10 digits</mat-error>
+           }
+           @else if (registerForm.get(registerControl.PHONE)?.hasError('invalidPhone')) {
+             <mat-error>Phone number is invalid</mat-error>
+           }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width w-100" appPasswordToggle>
@@ -49,21 +49,21 @@
           <input matInput formControlName="{{registerControl.PASSWORD}}" placeholder="Enter your password" type="password">
           <mat-icon matSuffix>visibility_off</mat-icon>
           <!-- Validation Messages -->
-          <mat-error *ngIf="registerForm.get(registerControl.PASSWORD)?.hasError('required')">
-            Password is required
-          </mat-error>
-          <mat-error *ngIf="registerForm.get(registerControl.PASSWORD)?.hasError('noUpperCase')">
-            Password must have one upper case
-          </mat-error>
-          <mat-error *ngIf="registerForm.get(registerControl.PASSWORD)?.hasError('noLowerCase')">
-            Password must have one lower case
-          </mat-error>
-          <mat-error *ngIf="registerForm.get(registerControl.PASSWORD)?.hasError('noSpecialChar')">
-            Password must have one special character
-          </mat-error>
-          <mat-error *ngIf="registerForm.get(registerControl.PASSWORD)?.hasError('tooShort')">
-            Password must be of 8 leters
-          </mat-error>
+          @if (registerForm.get(registerControl.PASSWORD)?.hasError('required')) {
+            <mat-error>Password is required</mat-error>
+          }
+          @if (registerForm.get(registerControl.PASSWORD)?.hasError('noUpperCase')) {
+            <mat-error>Password must have one upper case</mat-error>
+          }
+          @if (registerForm.get(registerControl.PASSWORD)?.hasError('noLowerCase')) {
+            <mat-error>Password must have one lower case</mat-error>
+          }
+          @if (registerForm.get(registerControl.PASSWORD)?.hasError('noSpecialChar')) {
+            <mat-error>Password must have one special character</mat-error>
+          }
+          @if (registerForm.get(registerControl.PASSWORD)?.hasError('tooShort')) {
+            <mat-error>Password must be of 8 letters</mat-error>
+          }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width w-100" appPasswordToggle>
@@ -71,25 +71,25 @@
           <input matInput formControlName="{{registerControl.CONFIRMPASSWORD}}" placeholder="Enter confirm password" type="password">
           <mat-icon matSuffix>visibility_off</mat-icon>
           <!-- Validation Messages -->
-          <mat-error *ngIf="registerForm.get(registerControl.CONFIRMPASSWORD)?.hasError('required')">
-            Password is required
-          </mat-error>
-          <mat-error *ngIf="registerForm.get(registerControl.CONFIRMPASSWORD)?.hasError('noUpperCase')">
-            Password must have one upper case
-          </mat-error>
-          <mat-error *ngIf="registerForm.get(registerControl.CONFIRMPASSWORD)?.hasError('noLowerCase')">
-            Password must have one lower case
-          </mat-error>
-          <mat-error *ngIf="registerForm.get(registerControl.CONFIRMPASSWORD)?.hasError('noSpecialChar')">
-            Password must have one special character
-          </mat-error>
-          <mat-error *ngIf="registerForm.get(registerControl.CONFIRMPASSWORD)?.hasError('tooShort')">
-            Password must be of 8 leters
-          </mat-error>
-          <!-- <mat-error *ngIf="registerForm.hasError('passwordsMismatch')">
-            Passowrd and confirm password does'nt match
-          </mat-error> -->
+          @if (registerForm.get(registerControl.CONFIRMPASSWORD)?.hasError('required')) {
+            <mat-error>Confirm password is required</mat-error>
+          }
+          @if (registerForm.get(registerControl.CONFIRMPASSWORD)?.hasError('noUpperCase')) {
+            <mat-error>Confirm password must have one upper case</mat-error>
+          }
+          @if (registerForm.get(registerControl.CONFIRMPASSWORD)?.hasError('noLowerCase')) {
+            <mat-error>Confirm password must have one lower case</mat-error>
+          }
+          @if (registerForm.get(registerControl.CONFIRMPASSWORD)?.hasError('noSpecialChar')) {
+            <mat-error>Confirm password must have one special character</mat-error>
+          }
+          @if (registerForm.get(registerControl.CONFIRMPASSWORD)?.hasError('tooShort')) {
+            <mat-error>Confirm password must be of 8 letters</mat-error>
+          }
         </mat-form-field>
+        @if (registerForm.hasError('passwordsMismatch')) {
+          <mat-error>Password and confirm password does'nt match</mat-error>
+        }
 
       </div>
 

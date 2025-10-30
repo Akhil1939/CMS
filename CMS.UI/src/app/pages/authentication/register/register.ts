@@ -53,6 +53,10 @@ export class Register implements OnInit {
   };
 
   submit(){
+    if(this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
     this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.AUTHENTICATION.REGISTER, this.registerForm.value).subscribe({
       next: (res) => {
         if(res.success){
@@ -60,7 +64,7 @@ export class Register implements OnInit {
           this.router.navigate([`/${ROUTE_CONSTANT.LOGIN}`]);
         }
       },
-      error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')
+      error: (err) => this.toastrService.error(err.error.error || 'Something went wrong')
     })
   }
 }

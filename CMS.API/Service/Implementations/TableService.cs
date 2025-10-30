@@ -129,23 +129,29 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
         if(check) {
             throw new DuplicateNameException(ErrorMessages.TableNameAlreadyExists);
         }
-        Table? t = await GetFirstOrDefaultAsync(dto.TableId, cancellationToken);
-        Table table = MapperlyMapper.Map<TableDTO, Table>(dto);
-        table.TableImagePath = t?.TableImagePath;
+        Table t = await GetFirstOrDefaultAsync(dto.TableId, cancellationToken) ?? throw new NullReferenceException(ErrorMessages.TableIdNotExists);
+
+        string fileName = "";
         if (dto.ImgUrl != null && dto.ImgUrl.Length > 0)
         {
             string uploadFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "TableImages");
             if (!Directory.Exists(uploadFolder)) Directory.CreateDirectory(uploadFolder);
-            string fileName = $"{Guid.NewGuid()}_{Path.GetFileName(dto.ImgUrl.FileName)}";
+            fileName = $"{Guid.NewGuid()}_{Path.GetFileName(dto.ImgUrl.FileName)}";
             string filePath = Path.Combine(uploadFolder, fileName);
             using (var stream = new FileStream(filePath, FileMode.Create))
             {
                 await dto.ImgUrl.CopyToAsync(stream, cancellationToken);
             }
-            table.TableImagePath = fileName;
         }
-        table.ModifiedDate = DateTime.UtcNow;
-        await UpdateAsync(table, false, cancellationToken);
+        await UpdateAsync(new Filters<Table>() {
+            Filter = x => x.Id == dto.TableId,
+            UpdateExpression = SetPropertyCalls => SetPropertyCalls
+                .SetProperty(t => t.RestaurantId, dto.RestaurantId)
+                .SetProperty(t => t.TableName, dto.TableName)
+                .SetProperty(t => t.TableCapacity, dto.TableCapacity)
+                .SetProperty(t => t.IsAvailable, dto.IsAvailable)
+                .SetProperty(t => t.TableImagePath, dto.ImgUrl != null && dto.ImgUrl.Length > 0 ? fileName : t.TableImagePath)
+        }, cancellationToken);
         return new ApiResponse(){
             Success = true,
             Message = SuccessMessages.TableEditedSuccessfully,
@@ -212,9 +218,12 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
         Table? table = await GetFirstOrDefaultAsync(tableId, cancellationToken);
         if (table != null)
         {
-            table.IsAvailable = false;
-            table.ModifiedDate = DateTime.UtcNow;
-            await UpdateAsync(table, false, cancellationToken);
+            await UpdateAsync(new Filters<Table>() {
+                Filter = x => x.Id == tableId,
+                UpdateExpression = SetPropertyCalls => SetPropertyCalls
+                    .SetProperty(t => t.IsAvailable, false)
+                    .SetProperty(t => t.ModifiedDate, DateTime.UtcNow)
+            }, cancellationToken);
         }
     }    
     #endregion

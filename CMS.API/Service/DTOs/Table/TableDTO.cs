@@ -3,14 +3,15 @@ using Microsoft.AspNetCore.Http;
 
 namespace CMS.Service.DTOs.Table;
 
-public sealed class TableDTO
+public sealed record TableDTO
 {
     public int TableId { get; set; }
-    [Required]
+    [Required(ErrorMessage = "Restaurant id is required")]
     public int RestaurantId { get; set; }
-    [Required]
+    [Required(ErrorMessage = "Table name is required")]
+    [MaxLength(70, ErrorMessage = "Table name cannot be more then 70")]
     public string TableName { get; set; } = string.Empty;
-    [Required]
+    [Required(ErrorMessage = "Table capacity is required")]
     public int TableCapacity { get; set; }
     public string? TableImageUrl { get; set; }
     public IFormFile? ImgUrl { get; set; }

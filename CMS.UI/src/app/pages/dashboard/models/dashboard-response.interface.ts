@@ -1,10 +1,19 @@
 export interface DashboardResponseInterface {
   totalMenuItem: number,
   availableMenuItems: number,
-  topRatedMenuItems: TopRatedMenuItemInterface[]
+  topRatedMenuItems: TopRatedMenuItemInterface[],
+  bookedTableDatas: BookedTableData[]
 }
 
 export interface TopRatedMenuItemInterface {
   name: string,
   averageRating: number
+}
+
+export interface BookedTableData {
+  tableName: string,
+  startTime: string,
+  endTime: string,
+  customerName: string,
+  phoneNo: string
 }

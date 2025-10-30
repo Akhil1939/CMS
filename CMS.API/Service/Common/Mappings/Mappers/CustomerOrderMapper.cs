@@ -1,6 +1,5 @@
 using CMS.Repository.Entities;
 using CMS.Service.DTOs.CustomerOrder;
-using CMS.Service.DTOs.Order;
 using Riok.Mapperly.Abstractions;
 
 namespace Service.Common.Mappings;

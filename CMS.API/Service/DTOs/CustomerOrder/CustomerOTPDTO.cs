@@ -4,8 +4,8 @@ namespace CMS.Service.DTOs.CustomerOrder;
 
 public class CustomerOTPDTO
 {
-    [Required]
+    [Required(ErrorMessage = "Customer order id is required")]
     public int CustomerOrderId { get; set; }
-    [Required]
+    [Required(ErrorMessage = "OTP is required")]
     public string OTP { get; set; } = string.Empty;
 }

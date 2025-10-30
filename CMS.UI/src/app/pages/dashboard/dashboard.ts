@@ -8,19 +8,24 @@ import { ChartConfiguration, ChartOptions } from 'chart.js';
 import { RestaurantConfigInterface } from '../../shared/models/restaurant-config.interface';
 import { RestaurantService } from '../../shared/services/restaurant-service';
 import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
-import { CookieService } from 'ngx-cookie-service';
+import { TimeFormatService } from '../../shared/services/time-format-service';
+import { GenericTable } from '../../shared/components/generic-table/generic-table';
+import { TABLE_COLUMN } from './constants';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, NgChartsModule],
+  imports: [CommonModule, NgChartsModule, GenericTable],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
 export class Dashboard implements OnInit {
   private http = inject(HttpClient);
+  private timeFormatService = inject(TimeFormatService);
   private restaurantService = inject(RestaurantService);
-  private cookieService = inject(CookieService);
-  dashboardData?: DashboardResponseInterface;
+  private toastrService = inject(ToastrService);
+  dashboardData!: DashboardResponseInterface;
+  tableColumns = TABLE_COLUMN;
   resturantInfo!: RestaurantConfigInterface;
 
   public barChartOptions: ChartOptions<'bar'> = {
@@ -57,10 +62,21 @@ export class Dashboard implements OnInit {
     this.http.get<ApiResponse<DashboardResponseInterface>>(`${API_ENDPOINT_CONSTANTS.DASHBOARD.GET}?restaurantId=${this.resturantInfo.RESTAURANT_ID}`).subscribe({
       next: (res) => {
         this.dashboardData = res.data
+        if (this.dashboardData.bookedTableDatas) {
+          this.formatBookingTime();
+        }
         this.loadChart();
       },
-      error: (err) => console.error("Error fetching dashboard data - ", err)
+      error: () => this.toastrService.success('Error fetching dashboard data')
     })
+  }
+
+  private formatBookingTime() {
+    this.dashboardData.bookedTableDatas = this.dashboardData.bookedTableDatas.map(table => ({
+      ...table,
+      startTime: this.timeFormatService.transform(table.startTime, '12hr'),
+      endTime: this.timeFormatService.transform(table.endTime, '12hr'),
+    }))
   }
 
   private loadChart() {

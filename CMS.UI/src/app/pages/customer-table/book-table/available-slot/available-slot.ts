@@ -18,7 +18,7 @@ import { API_ENDPOINT_CONSTANTS } from '../../../../shared/constants';
 
 @Component({
   selector: 'app-available-slot',
-  imports: [CommonModule, MatDialogModule, MatButtonModule, TimeFormatPipePipe, MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatIconModule],
+  imports: [CommonModule, MatDialogModule, MatButtonModule, TimeFormatPipePipe, MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatIconModule, TimeFormatPipePipe],
   templateUrl: './available-slot.html',
   styleUrl: './available-slot.css'
 })
@@ -208,6 +208,7 @@ export class AvailableSlot implements OnInit {
 
   confirmSelection(): void {
     if (this.timeForm.invalid) {
+      this.timeForm.markAllAsTouched();
       this.toastrService.error('Please enter both start and end time');
       return;
     }

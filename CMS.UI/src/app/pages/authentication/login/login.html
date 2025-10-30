@@ -13,12 +13,12 @@
           <input matInput formControlName="{{loginFormControl.EMAIL}}" placeholder="Enter your email" type="email" >
           <mat-icon matSuffix>email</mat-icon>
           <!-- Validation Messages -->
-          <mat-error *ngIf="loginForm.get(loginFormControl.EMAIL)?.hasError('required')">
-            Email is required
-          </mat-error>
-          <mat-error *ngIf="loginForm.get(loginFormControl.EMAIL)?.hasError('email')">
-            Please enter a valid email address
-          </mat-error>
+           @if(loginForm.get(loginFormControl.EMAIL)?.hasError('required')) {
+             <mat-error>Email is required</mat-error>
+           }
+           @if (loginForm.get(loginFormControl.EMAIL)?.hasError('email')) {
+             <mat-error>Please enter a valid email address</mat-error>
+           }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width w-100" appPasswordToggle>
@@ -26,9 +26,9 @@
           <input matInput formControlName="{{loginFormControl.PASSWORD}}" placeholder="Enter your password" type="password">
           <mat-icon matSuffix>visibility_off</mat-icon>
           <!-- Validation Messages -->
-          <mat-error *ngIf="loginForm.get(loginFormControl.PASSWORD)?.hasError('required')">
-            Password is required
-          </mat-error>
+           @if (loginForm.get(loginFormControl.PASSWORD)?.hasError('required')) {
+             <mat-error>Password is required</mat-error>
+           }
         </mat-form-field>
 
         <mat-checkbox formControlName="{{loginFormControl.REMEMBERME}}">

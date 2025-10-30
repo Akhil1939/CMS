@@ -5,7 +5,7 @@
 
   <div class="px-1">
     <div class="table-grid">
-      <ng-container *ngIf="tableData && tableData.length > 0; else noData">
+      @if (tableData && tableData.length > 0) {
         <div
           class="table-card"
           *ngFor="let table of tableData"
@@ -19,11 +19,10 @@
             <span class="status">{{ table.isAvailable ? 'Available' : 'Occupied' }}</span>
           </div>
         </div>
-      </ng-container>
-
-      <ng-template #noData>
+      }
+      @else {
         <div class="text-center text-muted mt-4">No tables found.</div>
-      </ng-template>
+      }
     </div>
   </div>
 </div>

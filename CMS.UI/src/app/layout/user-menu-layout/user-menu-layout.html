@@ -32,6 +32,8 @@
     </div>
   </div>
 </nav>
-<mat-progress-bar mode="indeterminate" class="progress-under-navbar" *ngIf="loading"></mat-progress-bar>
+@if(loading) {
+  <mat-progress-bar mode="indeterminate" class="progress-under-navbar"></mat-progress-bar>
+}
 <div class="navbar-spacer" style="height: 57px;"></div>
 <router-outlet></router-outlet>

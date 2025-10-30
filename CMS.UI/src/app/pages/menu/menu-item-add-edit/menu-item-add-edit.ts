@@ -47,7 +47,7 @@ export class MenuItemAddEdit implements OnInit {
       menuId: this.fb.control(this.data?.menuId ?? null, Validators.required),
       menuName: this.fb.control(this.data?.menuName ?? '', Validators.required),
       menuDesc: this.fb.control(this.data?.menuDesc ?? ''),
-      price: this.fb.control(this.data?.price ?? null, Validators.required),
+      price: this.fb.control(this.data?.price ?? null, [Validators.required, Validators.min(1)]),
       menuImgLink: this.fb.control(this.data?.menuImgLink ?? null),
       imgUrl: this.fb.control(null),
       isActive: this.fb.control(this.data?.isActive ?? false)
@@ -93,7 +93,10 @@ export class MenuItemAddEdit implements OnInit {
   }
 
   submit() {
-    if (this.menuItemForm.invalid) return;
+    if (this.menuItemForm.invalid) {
+      this.menuItemForm.markAllAsTouched();
+      return;
+    }
     this.isSubmitting = true;
     const request$ = this.data?.menuItemId ? this.editMenuItem() : this.addMenuItem();
     request$.subscribe({

@@ -2,121 +2,139 @@
   Bill Details
 </h2>
 <mat-dialog-content>
-  <div *ngIf="billDetails">
-    <div class="row mb-4">
-      <div class="col-md-6">
-        <h5 class="text-primary">Order #{{billDetails.orderId}}</h5>
-        <p class="mb-1"><strong>Table Name:</strong> {{billDetails.tableName}}</p>
+  @if (billDetails) {
+    <div>
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <h5 class="text-primary">Order #{{billDetails.orderId}}</h5>
+          <p class="mb-1"><strong>Table Name:</strong> {{billDetails.tableName}}</p>
+        </div>
+        <div class="col-md-6 text-end">
+          <h4 class="text-success">Total: ₹{{billDetails.totalAmount | number:'1.2-2'}}</h4>
+        </div>
       </div>
-      <div class="col-md-6 text-end">
-        <h4 class="text-success">Total: ₹{{billDetails.totalAmount | number:'1.2-2'}}</h4>
+
+      <div style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
+        <div class="row">
+          <div class="col-12">
+            <h6 class="border-bottom pb-2">Order Items</h6>
+            @if (billDetails.orderItems.length === 0) {
+              <div class="alert alert-info">No items in this order.</div>
+            }
+            <div *ngFor="let item of billDetails.orderItems" class="card mb-3">
+              <div class="card-body">
+                <div class="row align-items-center">
+                  <div class="col-5">
+                    <h6 class="card-title mb-1">{{item.menuItemName}}</h6>
+                    <p class="card-text text-muted mb-0">Item ID: {{item.menuItemId}}</p>
+                    @if (item.notes) {
+                      <p class="card-text mb-0">
+                        <small><strong>Notes:</strong> {{item.notes}}</small>
+                      </p>
+                    }
+                  </div>
+                  <div class="col-3 text-center">
+                    <span class="badge bg-primary rounded-pill">Qty: {{item.quantity}}</span>
+                  </div>
+                  <div class="col-4 text-end px-0 pe-2">
+                    <strong class="text-success">₹{{(item.price * item.quantity) | number:'1.2-2'}}</strong>
+                    <div class="text-muted small">₹{{item.price | number:'1.2-2'}} each</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      @if (billDetails.orderItems.length > 0) {
+        <div class="row mt-4">
+          <div class="col-12">
+            <div class="card bg-light">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-4">
+                    <strong>Total Items:</strong> {{getTotalItems()}}
+                  </div>
+                  <div class="col-sm-8 text-end">
+                    <h5 class="text-success mb-0">Grand Total: ₹{{billDetails.totalAmount | number:'1.2-2'}}</h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (billDetails.orderItems.length > 0 && billDetails.isDiscount) {
+        <div class="row mt-1">
+          <div class="col-12">
+            <div class="card bg-light">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-6">
+                    <strong>Discount percentage :</strong> {{billDetails.discountPrecentage}}%
+                  </div>
+                  <div class="col-6 text-end">
+                    <h5 class="text-success mb-0">Discounted Price: ₹{{getDiscountedPrice() | number:'1.2-2'}}</h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @else if (!billDetails && !isLoading) {
+    <div>
+      <div class="col-12">
+        <div class="card bg-light">
+          <div class="card-body">
+            <div class="row">
+              <div class="d-flex justify-content-center align-items-center">
+                <h2>No Order</h2>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  }
 
-    <div style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
+  @else if (isLoading) {
+    <div class="container-fluid">
       <div class="row">
-        <div class="col-12">
-          <h6 class="border-bottom pb-2">Order Items</h6>
-          <div *ngIf="billDetails.orderItems.length === 0" class="alert alert-info">
-            No items in this order.
+        <div class="col-12 text-center">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading order...</span>
           </div>
-          <div *ngFor="let item of billDetails.orderItems" class="card mb-3">
-            <div class="card-body">
-              <div class="row align-items-center">
-                <div class="col-md-6">
-                  <h6 class="card-title mb-1">{{item.menuItemName}}</h6>
-                  <p class="card-text text-muted mb-0">Item ID: {{item.menuItemId}}</p>
-                  <p class="card-text mb-0" *ngIf="item.notes">
-                    <small><strong>Notes:</strong> {{item.notes}}</small>
-                  </p>
-                </div>
-                <div class="col-md-3 text-center">
-                  <span class="badge bg-primary rounded-pill">Qty: {{item.quantity}}</span>
-                </div>
-                <div class="col-md-3 text-end">
-                  <strong class="text-success">₹{{(item.price * item.quantity) | number:'1.2-2'}}</strong>
-                  <div class="text-muted small">₹{{item.price | number:'1.2-2'}} each</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <p class="mt-2">Loading bill details...</p>
         </div>
       </div>
     </div>
-
-    <div class="row mt-4" *ngIf="billDetails.orderItems.length > 0">
-      <div class="col-12">
-        <div class="card bg-light">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-6">
-                <strong>Total Items:</strong> {{getTotalItems()}}
-              </div>
-              <div class="col-6 text-end">
-                <h5 class="text-success mb-0">Grand Total: ₹{{billDetails.totalAmount | number:'1.2-2'}}</h5>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="row mt-1" *ngIf="billDetails.orderItems.length > 0 && billDetails.isDiscount">
-      <div class="col-12">
-        <div class="card bg-light">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-6">
-                <strong>Discount percentage :</strong> {{billDetails.discountPrecentage}}%
-              </div>
-              <div class="col-6 text-end">
-                <h5 class="text-success mb-0">Discounted Price: ₹{{getDiscountedPrice() | number:'1.2-2'}}</h5>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div *ngIf="!billDetails && !isLoading">
-    <div class="col-12">
-      <div class="card bg-light">
-        <div class="card-body">
-          <div class="row">
-            <div class="d-flex justify-content-center align-items-center">
-              <h2>No Order</h2>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="container-fluid" *ngIf="isLoading">
-    <div class="row">
-      <div class="col-12 text-center">
-        <div class="spinner-border text-primary" role="status">
-          <span class="visually-hidden">Loading order...</span>
-        </div>
-        <p class="mt-2">Loading bill details...</p>
-      </div>
-    </div>
-  </div>
+  }
 
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
-  <button mat-button type="button" (click)="cancel()">Cancel</button>
-  <button mat-flat-button color="primary" type="button" [disabled]="isSending" (click)="sendBillEmail()">
-    <span *ngIf="!isSending">Get Bill in Email</span>
-    <mat-progress-spinner *ngIf="isSending" diameter="20" mode="indeterminate"></mat-progress-spinner>
+<mat-dialog-actions>
+  <button mat-button class="mt-1" type="button" (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" type="button" class="mt-1" [disabled]="isSending" (click)="sendBillEmail()">
+    @if (!isSending) {<span>Get Bill in Email</span>}
+    @else if (isSending) {
+      <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
+    }
   </button>
-  <button mat-flat-button color="primary" type="button" [disabled]="isSubmiting" (click)="markAsPaid()">
-    <span *ngIf="!isSubmiting" class="d-flex justify-content-center align-items-center">
-      <mat-icon class="me-1">payment</mat-icon>
-      Pay Now
-    </span>
-    <mat-progress-spinner *ngIf="isSubmiting" diameter="20" mode="indeterminate"></mat-progress-spinner>
+  <button mat-flat-button color="primary" type="button" class="mt-1" [disabled]="isSubmiting" (click)="markAsPaid()">
+    @if (!isSubmiting) {
+      <span class="d-flex justify-content-center align-items-center">
+        <mat-icon class="me-1">payment</mat-icon>
+        Pay Now
+      </span>
+    }
+    @if (isSubmiting) {
+      <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
+    }
   </button>
 </mat-dialog-actions>

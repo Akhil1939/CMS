@@ -45,7 +45,10 @@ export class AddRating implements OnInit {
   }
 
   submit() {
-    if(this.ratingForm.invalid) return;
+    if(this.ratingForm.invalid) {
+      this.ratingForm.markAllAsTouched();
+      return;
+    }
     this.isSubmitting = true;
     this.http.post<ApiResponse<any>>(API_ENDPOINT_CONSTANTS.RATING.POST, this.ratingForm.value).subscribe({
       next: (res) => {
@@ -55,7 +58,7 @@ export class AddRating implements OnInit {
       },
       error: (err) => {
         this.isSubmitting = false;
-        this.toastrService.error(err.error?.message || 'Something went wrong')
+        this.toastrService.error(err.error.error || 'Something went wrong')
       }
     })
   }

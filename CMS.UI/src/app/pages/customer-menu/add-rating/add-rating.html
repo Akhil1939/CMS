@@ -38,8 +38,10 @@
   <mat-dialog-actions align="end">
     <button mat-button type="button" (click)="cancel()">Cancel</button>
     <button mat-flat-button color="primary" type="submit" [disabled]="ratingForm.invalid || isSubmitting">
-      <span *ngIf="!isSubmitting">Submit</span>
-      <mat-progress-spinner *ngIf="isSubmitting" diameter="20" mode="indeterminate"></mat-progress-spinner>
+      @if (!isSubmitting) {<span>Submit</span>}
+      @else if (isSubmitting) {
+        <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
+      }
     </button>
   </mat-dialog-actions>
 </form>

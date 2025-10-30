@@ -17,6 +17,7 @@ import { TimeFormatService } from '../../../shared/services/time-format-service'
 import { openDailog } from '../../../shared/utils/dailog-helper';
 import { AvailableSlot } from './available-slot/available-slot';
 import { API_ENDPOINT_CONSTANTS } from '../../../shared/constants';
+import { TimeFormatPipePipe } from '../../../core/pipes/time-format-pipe';
 
 export interface TimeSlot {
   startTime: string;
@@ -32,7 +33,7 @@ export interface TimeSlotDialogData {
 
 @Component({
   selector: 'app-book-table',
-  imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatInputModule, MatFormFieldModule, MatProgressSpinnerModule, MatDatepickerModule, MatNativeDateModule],
+  imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule, MatInputModule, MatFormFieldModule, MatProgressSpinnerModule, MatDatepickerModule, MatNativeDateModule, TimeFormatPipePipe],
   templateUrl: './book-table.html',
   styleUrls: ['./book-table.css'],
   providers: [provideNativeDateAdapter()]
@@ -75,7 +76,10 @@ export class BookTable implements OnInit {
   }
 
   submit() {
-    if(this.bookingForm.invalid) return;
+    if(this.bookingForm.invalid) {
+      this.bookingForm.markAsTouched();
+      return;
+    }
     this.isSubmitting = true;
     const payload = {
       RestaurantId: this.bookingForm.value.restaurantId,
@@ -96,7 +100,7 @@ export class BookTable implements OnInit {
       },
       error: (err) => {
         this.isSubmitting = false;
-        this.toastrService.error(err.error?.message || 'Something went wrong')
+        this.toastrService.error(err.error.error || 'Something went wrong')
       }
     })
   }

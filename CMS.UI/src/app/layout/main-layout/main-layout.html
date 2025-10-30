@@ -56,18 +56,11 @@
     </div>
   </div>
 </nav>
-<mat-progress-bar mode="indeterminate" class="progress-under-navbar" *ngIf="loading"></mat-progress-bar>
+@if(loading)
+{
+  <mat-progress-bar mode="indeterminate" class="progress-under-navbar"></mat-progress-bar>
+}
 <!-- Add spacer to account for fixed navbar -->
 <div class="navbar-spacer" style="height: 76px;"></div>
 
 <router-outlet></router-outlet>
-
-<!-- <div class="loader-overlay" id="loader" *ngIf="loading">
-  <section class="dots-container">
-    <div class="dot"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
-  </section>
-</div> -->

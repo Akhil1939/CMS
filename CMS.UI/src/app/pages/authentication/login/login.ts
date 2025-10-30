@@ -45,6 +45,10 @@ export class Login implements OnInit {
   }
 
   submit() {
+    if(this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
     this.http.post<ApiResponse<LoginResponse>>(API_ENDPOINT_CONSTANTS.AUTHENTICATION.LOGIN, this.loginForm.value).subscribe({
       next: (res) => {
         if(res.success){

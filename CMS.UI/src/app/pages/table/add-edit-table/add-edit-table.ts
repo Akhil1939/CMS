@@ -82,7 +82,10 @@ export class AddEditTable implements OnInit {
   }
 
   submit() {
-    if (this.tableForm.invalid) return;
+    if (this.tableForm.invalid) {
+      this.tableForm.markAllAsTouched();
+      return;
+    }
 
     this.isSubmitting = true;
 

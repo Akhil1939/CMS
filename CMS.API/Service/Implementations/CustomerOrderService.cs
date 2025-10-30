@@ -1,5 +1,4 @@
 using System.Net;
-using System.Security.Cryptography.X509Certificates;
 using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
@@ -8,6 +7,7 @@ using CMS.Service.DTOs.CustomerOrder;
 using CMS.Service.Interfaces;
 using Microsoft.AspNetCore.Hosting;
 using Service.Common.Mappings;
+using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
@@ -40,28 +40,19 @@ public class CustomerOrderService(ICustomerOrderRepository repository, IWebHostE
     #region CheckCustomerOTP
     public async Task<ApiResponse> CheckCustomerOTP(CustomerOTPDTO dto, CancellationToken cancellationToken)
     {
-        CustomerOrder? customerOrder = await GetFirstOrDefaultAsync(new Filters<CustomerOrder>()
+        CustomerOrder customerOrder = await GetFirstOrDefaultAsync(new Filters<CustomerOrder>()
         {
             Filter = x => x.Id == dto.CustomerOrderId && x.OTP == dto.OTP
         }
-            , cancellationToken);
+        , cancellationToken) ?? throw new NullReferenceException(ErrorMessages.ReEnterOTP);
 
-        if (customerOrder is not null)
-        {
-            string customerToken = jwtService.GenerateCustomerToken(customerOrder.CustomerName, customerOrder.Id.ToString(), customerOrder.CustomerEmail);
-            return new ApiResponse()
-            {
-                Success = true,
-                StatusCode = (int)HttpStatusCode.OK,
-                Message = "OTP match success",
-                Data = new { CustomerToken = customerToken }
-            };
-        }
+        string customerToken = jwtService.GenerateCustomerToken(customerOrder.CustomerName, customerOrder.Id.ToString(), customerOrder.CustomerEmail);
         return new ApiResponse()
         {
-            Success = false,
-            StatusCode = (int)HttpStatusCode.BadRequest,
-            Message = "Re enter OTP"
+            Success = true,
+            StatusCode = (int)HttpStatusCode.OK,
+            Message = "OTP match success",
+            Data = new { CustomerToken = customerToken }
         };
     }
     #endregion
@@ -69,12 +60,11 @@ public class CustomerOrderService(ICustomerOrderRepository repository, IWebHostE
     #region AddOrderIdToCustomerOrder
     public async Task AddOrderIdToCustomerOrder(int customerOrderId, int orderId, CancellationToken cancellationToken)
     {
-        CustomerOrder? customerOrder = await GetFirstOrDefaultAsync(customerOrderId, cancellationToken);
-        if (customerOrder is not null)
-        {
-            customerOrder.OrderId = orderId;
-            await UpdateAsync(customerOrder, false, cancellationToken);
-        }
+        await UpdateAsync(new Filters<CustomerOrder>() {
+            Filter = x => x.Id == customerOrderId,
+            UpdateExpression = SetPropertyCalls => SetPropertyCalls
+                .SetProperty(co => co.OrderId, orderId)
+        }, cancellationToken);
     }
     #endregion
 
@@ -125,7 +115,7 @@ public class CustomerOrderService(ICustomerOrderRepository repository, IWebHostE
             order.IsApplied = true;
             order.ModifiedDate = DateTime.UtcNow;
         }
-        
+
         await UpdateRangeAsync(customerOrdersList, false, cancellationToken);
 
         return;

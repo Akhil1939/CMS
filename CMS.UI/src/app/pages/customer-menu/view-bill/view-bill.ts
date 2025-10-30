@@ -37,7 +37,7 @@ export class ViewBill implements OnInit {
         this.billDetails = res.data;
         this.isLoading = false;
       },
-      error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')
+      error: (err) => this.toastrService.error(err.error.error || 'Something went wrong')
     })
   }
 
@@ -53,7 +53,7 @@ export class ViewBill implements OnInit {
         this.toastrService.success(res.message)
         this.isSending = false;
       },
-      error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')
+      error: (err) => this.toastrService.error(err.error.error || 'Something went wrong')
     })
   }
 
@@ -73,7 +73,7 @@ export class ViewBill implements OnInit {
         this.dialogRef.close(true);
         this.isSubmiting = false;
       },
-      error: (err) => this.toastrService.error(err.error?.message || 'Something went wrong')
+      error: (err) => this.toastrService.error(err.error.error || 'Something went wrong')
     })
   }
 

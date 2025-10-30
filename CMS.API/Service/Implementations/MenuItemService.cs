@@ -1,5 +1,4 @@
 using System.Data;
-using System.Globalization;
 using System.Net;
 using CMS.Common.Models;
 using CMS.Repository.Criteria;
@@ -69,23 +68,29 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
         {
             throw new DuplicateNameException(ErrorMessages.MenuItemAlreadyExists);
         }
-        MenuItem? item = await GetFirstOrDefaultAsync(dto.MenuItemId, cancellationToken);
-        MenuItem menuItem = MapperlyMapper.Map<MenuItemDTO, MenuItem>(dto);
-        menuItem.ImageURL = item?.ImageURL;
+        MenuItem item = await GetFirstOrDefaultAsync(dto.MenuItemId, cancellationToken) ?? throw new NullReferenceException(ErrorMessages.MenuWithIdDoesntExists);
+        string fileName = "";
         if (dto.ImgUrl != null && dto.ImgUrl.Length > 0)
         {
             string uploadFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "MenuItemImages");
             if (!Directory.Exists(uploadFolder)) Directory.CreateDirectory(uploadFolder);
-            string fileName = $"{Guid.NewGuid()}_{Path.GetFileName(dto.ImgUrl.FileName)}";
+            fileName = $"{Guid.NewGuid()}_{Path.GetFileName(dto.ImgUrl.FileName)}";
             string filePath = Path.Combine(uploadFolder, fileName);
             using (var stream = new FileStream(filePath, FileMode.Create))
             {
                 await dto.ImgUrl.CopyToAsync(stream, cancellationToken);
             }
-            menuItem.ImageURL = fileName;
         }
-        menuItem.ModifiedDate = DateTime.UtcNow;
-        await UpdateAsync(menuItem, false, cancellationToken);
+        int id = await UpdateAsync(new Filters<MenuItem>() {
+            Filter = x => x.Id == dto.MenuItemId && !x.IsDeleted,
+            UpdateExpression = SetPropertyCalls => SetPropertyCalls
+                .SetProperty(mi => mi.MenuId, dto.MenuId)
+                .SetProperty(mi => mi.Name, dto.MenuName)
+                .SetProperty(mi => mi.Description, dto.MenuDesc)
+                .SetProperty(mi => mi.Price, dto.Price)
+                .SetProperty(mi => mi.ImageURL, dto.ImgUrl != null && dto.ImgUrl.Length > 0 ? fileName : item.ImageURL)
+                .SetProperty(mi => mi.ModifiedDate, DateTime.UtcNow)
+        }, cancellationToken);
         return new ApiResponse()
         {
             Success = true,
@@ -139,7 +144,7 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
             PageNumber = 1,
             PageSize = count,
             IsPageRequest = true,
-            Filter = x => !x.IsDeleted && x.IsActive && x.Menu.RestaurantId == restaurantId,
+            Filter = x => !x.IsDeleted && x.IsActive && x.Menu.RestaurantId == restaurantId && x.Rattings.Count != 0,
             OrderByDescending = [x => x.Rattings.Average(r => r.Score)],
             Select = x => new MenuItem{
                 Name = x.Name,
