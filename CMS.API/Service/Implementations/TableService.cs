@@ -1,7 +1,5 @@
 using System.Data;
 using System.Linq.Expressions;
-using System.Net;
-using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
 using CMS.Repository.Interfaces;
@@ -12,10 +10,10 @@ using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
-public class TableService(ITableRepository tableRepository): GenericService<Table, TableDTO>(tableRepository), ITableService 
+public class TableService(ITableRepository tableRepository, IOrderService orderService): GenericService<Table, TableDTO>(tableRepository), ITableService 
 {
     #region GetTableAsync
-    public async Task<ApiResponse> GetTableAsync(int restaurantId, TableSearchDTO dto, CancellationToken cancellationToken)
+    public async Task<(IEnumerable<TableDTO> tableList, long count)> GetTableAsync(int restaurantId, TableSearchDTO dto, CancellationToken cancellationToken)
     {
         Filters<Table> filters = new() 
         {
@@ -56,14 +54,7 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
 
         (long count, IEnumerable<Table> tables) = await GetAllAsyncWithCount(filters , cancellationToken);
 
-        IEnumerable<TableDTO> tableList = MapperlyMapper.Map<Table, TableDTO>(tables);
-
-        return new ApiResponse(){
-            Success = true,
-            Message = "Table data fetched successfully",
-            StatusCode = (int)HttpStatusCode.OK,
-            Data = new { tables = tableList, count }
-        };
+        return (MapperlyMapper.Map<Table, TableDTO>(tables), count);
     }
     #endregion
 
@@ -90,12 +81,10 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
     #endregion
 
     #region AddTableAsync
-    public async Task<ApiResponse> AddTableAsync(TableDTO dto, CancellationToken cancellationToken)
+    public async Task AddTableAsync(TableDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.RestaurantId == dto.RestaurantId && !x.IsDeleted && x.TableName.ToLower().Equals(dto.TableName.ToLower()), cancellationToken);
-        if(check){
-            throw new DuplicateNameException(ErrorMessages.TableNameAlreadyExists);
-        }
+        if(check) throw new DuplicateNameException(ErrorMessages.TableNameAlreadyExists);
         Table table = MapperlyMapper.Map<TableDTO, Table>(dto);
 
         if (dto.ImgUrl != null && dto.ImgUrl.Length > 0)
@@ -112,16 +101,11 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
         }
         table.CreatedDate = DateTime.UtcNow;
         await AddAsync(table, false, cancellationToken);
-        return new ApiResponse(){
-            Success = true,
-            Message = SuccessMessages.TableAddedSuccessfully,
-            StatusCode = (int)HttpStatusCode.OK
-        };
     }
     #endregion
 
     #region EditTableAsync
-    public async Task<ApiResponse> EditTableAsync(TableDTO dto, CancellationToken cancellationToken)
+    public async Task EditTableAsync(TableDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(
             x => !x.IsDeleted && x.Id != dto.TableId && x.RestaurantId == dto.RestaurantId && x.TableName.ToLower().Equals(dto.TableName.ToLower()), cancellationToken
@@ -130,7 +114,6 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
             throw new DuplicateNameException(ErrorMessages.TableNameAlreadyExists);
         }
         Table t = await GetFirstOrDefaultAsync(dto.TableId, cancellationToken) ?? throw new NullReferenceException(ErrorMessages.TableIdNotExists);
-
         string fileName = "";
         if (dto.ImgUrl != null && dto.ImgUrl.Length > 0)
         {
@@ -152,33 +135,25 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
                 .SetProperty(t => t.IsAvailable, dto.IsAvailable)
                 .SetProperty(t => t.TableImagePath, dto.ImgUrl != null && dto.ImgUrl.Length > 0 ? fileName : t.TableImagePath)
         }, cancellationToken);
-        return new ApiResponse(){
-            Success = true,
-            Message = SuccessMessages.TableEditedSuccessfully,
-            StatusCode = (int)HttpStatusCode.OK
-        };
     }        
     #endregion
 
     #region DeleteTableAsync
-    public async Task<ApiResponse> DeleteTableAsync(int tableId, CancellationToken cancellationToken)
+    public async Task DeleteTableAsync(int tableId, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.Id == tableId && !x.IsDeleted && x.IsAvailable, cancellationToken);
         if(!check)
         {
             throw new NullReferenceException(ErrorMessages.TableIdNotExists);
         }
+        // await userTableService.DeleteBookedTableByTableId(tableId, cancellationToken);
+        await orderService.DeleteOrderByTableId(tableId, cancellationToken);
         await RemoveAsync(tableId, cancellationToken);
-        return new ApiResponse(){
-            Success = true,
-            Message = SuccessMessages.TableDeletedSuccessfully,
-            StatusCode = (int)HttpStatusCode.OK
-        };
     }        
     #endregion
 
     #region GetAllTableAsync
-    public async Task<ApiResponse> GetAllTableAsync(int restaurantId, CancellationToken cancellationToken)
+    public async Task<(IEnumerable<TableDTO> tableList, long count)> GetAllTableAsync(int restaurantId, CancellationToken cancellationToken)
     {
         Filters<Table> filters = new() 
         {
@@ -194,14 +169,7 @@ public class TableService(ITableRepository tableRepository): GenericService<Tabl
         };
         (long count, IEnumerable<Table> tables) = await GetAllAsyncWithCount(filters , cancellationToken);
 
-        IEnumerable<TableDTO> tableList = MapperlyMapper.Map<Table, TableDTO>(tables);
-
-        return new ApiResponse(){
-            Success = true,
-            Message = "Table data fetched successfully",
-            StatusCode = (int)HttpStatusCode.OK,
-            Data = new { tables = tableList, count }
-        };
+        return (MapperlyMapper.Map<Table, TableDTO>(tables), count);
     }        
     #endregion
 

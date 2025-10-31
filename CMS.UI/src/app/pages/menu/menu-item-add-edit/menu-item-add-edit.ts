@@ -45,8 +45,8 @@ export class MenuItemAddEdit implements OnInit {
     this.menuItemForm = this.fb.group<AddEditMenuItemFormInterface>({
       menuItemId: this.fb.control(this.data?.menuItemId ?? null, this.data?.menuItemId ? Validators.required : null),
       menuId: this.fb.control(this.data?.menuId ?? null, Validators.required),
-      menuName: this.fb.control(this.data?.menuName ?? '', Validators.required),
-      menuDesc: this.fb.control(this.data?.menuDesc ?? ''),
+      menuName: this.fb.control(this.data?.menuName ?? '', [Validators.required, Validators.maxLength(100)]),
+      menuDesc: this.fb.control(this.data?.menuDesc ?? '', Validators.maxLength(200)),
       price: this.fb.control(this.data?.price ?? null, [Validators.required, Validators.min(1)]),
       menuImgLink: this.fb.control(this.data?.menuImgLink ?? null),
       imgUrl: this.fb.control(null),

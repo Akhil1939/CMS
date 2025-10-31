@@ -21,7 +21,7 @@ import { API_ENDPOINT_CONSTANTS } from '../../shared/constants';
 
 @Component({
   selector: 'app-menu',
-  imports: [CommonModule, MatButtonModule, MatIconModule, MatCardModule, MatTooltipModule, MatSlideToggleModule, FormsModule, QRCodeComponent],
+  imports: [CommonModule, MatButtonModule, MatIconModule, MatCardModule, MatTooltipModule, MatSlideToggleModule, FormsModule],
   templateUrl: './menu.html',
   styleUrl: './menu.css'
 })

@@ -6,5 +6,5 @@ namespace CMS.Service.Interfaces;
 
 public interface IRatingService: IGenericService<Rating, RatingDTO>
 {
-    Task<ApiResponse> AddRatingAsync(RatingDTO dto, CancellationToken cancellationToken);
+    Task AddRatingAsync(RatingDTO dto, CancellationToken cancellationToken);
 }

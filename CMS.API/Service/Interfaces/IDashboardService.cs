@@ -6,5 +6,5 @@ namespace CMS.Service.Interfaces;
 
 public interface IDashboardService: IGenericService<Menu, DashboardDTO>
 {
-    Task<ApiResponse> GetDashboardData(int restaurantId, CancellationToken cancellationToken);
+    Task<DashboardDTO> GetDashboardData(int restaurantId, CancellationToken cancellationToken);
 }

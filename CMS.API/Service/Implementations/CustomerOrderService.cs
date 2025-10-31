@@ -1,5 +1,3 @@
-using System.Net;
-using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
 using CMS.Repository.Interfaces;
@@ -11,10 +9,10 @@ using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
-public class CustomerOrderService(ICustomerOrderRepository repository, IWebHostEnvironment env, IEmailService emailService, IJwtService jwtService) : GenericService<CustomerOrder, CustomerOrderDTO>(repository), ICustomerOrderService
+public class CustomerOrderService(ICustomerOrderRepository repository, IWebHostEnvironment env, IEmailService emailService, IJwtService jwtService, ICookieService cookieService) : GenericService<CustomerOrder, CustomerOrderDTO>(repository), ICustomerOrderService
 {
     #region AddCustomerToOrderAsync
-    public async Task<ApiResponse> AddCustomerToOrderAsync(CustomerOrderDTO dto, CancellationToken cancellationToken)
+    public async Task<int> AddCustomerToOrderAsync(CustomerOrderDTO dto, CancellationToken cancellationToken)
     {
         CustomerOrder customerOrder = MapperlyMapper.Map<CustomerOrderDTO, CustomerOrder>(dto);
         customerOrder.OTP = new Random().Next(1000, 9999).ToString();
@@ -27,18 +25,12 @@ public class CustomerOrderService(ICustomerOrderRepository repository, IWebHostE
                                         .Replace("{OTP}", customerOrder.OTP);
         await emailService.SendAsyncEmail(dto.CustomerEmail, "Registration OTP", htmlBody);
 
-        return new ApiResponse()
-        {
-            StatusCode = (int)HttpStatusCode.OK,
-            Success = true,
-            Data = new { CustomerOrderId = customerOrder.Id },
-            Message = "Otp sent on email"
-        };
+        return customerOrder.Id;
     }
     #endregion
 
     #region CheckCustomerOTP
-    public async Task<ApiResponse> CheckCustomerOTP(CustomerOTPDTO dto, CancellationToken cancellationToken)
+    public async Task<string> CheckCustomerOTP(CustomerOTPDTO dto, CancellationToken cancellationToken)
     {
         CustomerOrder customerOrder = await GetFirstOrDefaultAsync(new Filters<CustomerOrder>()
         {
@@ -47,13 +39,8 @@ public class CustomerOrderService(ICustomerOrderRepository repository, IWebHostE
         , cancellationToken) ?? throw new NullReferenceException(ErrorMessages.ReEnterOTP);
 
         string customerToken = jwtService.GenerateCustomerToken(customerOrder.CustomerName, customerOrder.Id.ToString(), customerOrder.CustomerEmail);
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = "OTP match success",
-            Data = new { CustomerToken = customerToken }
-        };
+        cookieService.SetCookie("CustomerToken", customerToken, DateTimeOffset.UtcNow.AddDays(3).DateTime);
+        return customerToken;
     }
     #endregion
 
@@ -119,6 +106,19 @@ public class CustomerOrderService(ICustomerOrderRepository repository, IWebHostE
         await UpdateRangeAsync(customerOrdersList, false, cancellationToken);
 
         return;
+    }
+    #endregion
+
+    #region DeleteCustomerOrderByTableId
+    public async Task DeleteCustomerOrderByTableId(int tableId, CancellationToken cancellationToken)
+    {
+        if(await AnyAsync(x => x.Order != null && x.Order.TableId == tableId && !x.Order.IsComplete, cancellationToken))
+        {
+            throw new NullReferenceException("Order on this table is not completed yet.");
+        }
+        await RemoveRangeAsync(new Filters<CustomerOrder>{
+            Filter = x => x.Order != null && x.Order.TableId == tableId
+        }, cancellationToken);
     }
     #endregion
 }

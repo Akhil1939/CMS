@@ -1,7 +1,9 @@
+using System.Net;
 using CMS.Common.Models;
 using CMS.Service.DTOs.CustomerOrder;
 using CMS.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using static CMS.Common.Constants.Constant;
 
 namespace CMS.API.Controllers;
 
@@ -11,8 +13,9 @@ public class CustomerOrderController(ICustomerOrderService customerOrderService)
     [HttpPost]
     public async Task<IActionResult> AddCustomerToOrder([FromBody] CustomerOrderDTO dto, CancellationToken cancellationToken)
     {
-        ApiResponse response = await customerOrderService.AddCustomerToOrderAsync(dto, cancellationToken);
-        return ResponseHandler(response);
+        int customerOrderId = await customerOrderService.AddCustomerToOrderAsync(dto, cancellationToken);
+        return ResponseHandler( new ApiResponse()
+            { StatusCode = (int)HttpStatusCode.OK, Success = true, Data = new { CustomerOrderId = customerOrderId }, Message = SuccessMessages.OTPSent });
     }
     #endregion
 
@@ -20,16 +23,9 @@ public class CustomerOrderController(ICustomerOrderService customerOrderService)
     [HttpPost("check-otp")]
     public async Task<IActionResult> CheckOTP([FromBody] CustomerOTPDTO dto, CancellationToken cancellationToken)
     {
-        ApiResponse response = await customerOrderService.CheckCustomerOTP(dto, cancellationToken);
-        if (response.Success && response.Data != null)
-        {
-            string? customerToken = response.Data.GetType().GetProperty("CustomerToken")?.GetValue(response.Data)?.ToString();
-            if (!string.IsNullOrEmpty(customerToken))
-            {
-                SetCookie("CustomerToken", customerToken);
-            }
-        }
-        return ResponseHandler(response);
+        string customerToken = await customerOrderService.CheckCustomerOTP(dto, cancellationToken);
+        return ResponseHandler(new ApiResponse()
+            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = "OTP match success", Data = new { CustomerToken = customerToken } });
     }
     #endregion
 

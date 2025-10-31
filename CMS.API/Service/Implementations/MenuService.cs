@@ -1,6 +1,4 @@
 using System.Data;
-using System.Net;
-using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
 using CMS.Repository.Interfaces;
@@ -15,7 +13,7 @@ namespace CMS.Service.Implementations;
 public class MenuService(IMenuRepository repository, IJwtService jwtService, IMenuItemService menuItemService, IHttpContextAccessor httpContextAccessor) : GenericService<Menu, MenuItemListDTO>(repository), IMenuService
 {
     #region GetMenuAsync
-    public async Task<ApiResponse> GetMenuAsync(string token, CancellationToken cancellationToken)
+    public async Task<IEnumerable<MenuItemListDTO>> GetMenuAsync(string token, CancellationToken cancellationToken)
     {
         int userId = Int32.Parse(jwtService.GetClaimValue(token, "UserID"));
         (long count, IEnumerable<Menu> menus) = await GetAllAsyncWithCount(
@@ -43,21 +41,12 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             },
             cancellationToken
         );
-
-        IEnumerable<MenuItemListDTO> menuItemLists = MapperlyMapper.Map<Menu, MenuItemListDTO>(menus);
-
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = "Menu fetched successfully",
-            Data = menuItemLists
-        };
+        return MapperlyMapper.Map<Menu, MenuItemListDTO>(menus);
     }
     #endregion
 
     #region AddMenuAsync
-    public async Task<ApiResponse> AddMenuAsync(MenuItemListDTO dto, CancellationToken cancellationToken)
+    public async Task AddMenuAsync(MenuItemListDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.Title.ToLower().Equals(dto.MenuName.ToLower()) && !x.IsDeleted, cancellationToken);
         if (check)
@@ -67,17 +56,11 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
         Menu menu = MapperlyMapper.Map<MenuItemListDTO, Menu>(dto);
         menu.CreatedDate = DateTime.UtcNow;
         await AddAsync(menu, false, cancellationToken);
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = SuccessMessages.MenuAddedSuccessfully
-        };
     }
     #endregion
 
     #region EditMenuAsync
-    public async Task<ApiResponse> EditMenuAsync(MenuItemListDTO dto, CancellationToken cancellationToken)
+    public async Task EditMenuAsync(MenuItemListDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.Title.ToLower().Equals(dto.MenuName.ToLower()) && !x.IsDeleted && x.Id != dto.MenuId, cancellationToken);
         if (check)
@@ -93,17 +76,11 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
                 .SetProperty(m => m.RestaurantId, dto.RestaurantId)
                 .SetProperty(m => m.ModifiedDate, DateTime.UtcNow)
         }, cancellationToken);
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = SuccessMessages.MenuEditdSuccessfully
-        };
     }
     #endregion
 
     #region ChangeMenuActive
-    public async Task<ApiResponse> ChangeMenuActive(int menuId, CancellationToken cancellationToken)
+    public async Task<bool> ChangeMenuActive(int menuId, CancellationToken cancellationToken)
     {
         Menu menu = await GetFirstOrDefaultAsync(menuId, cancellationToken) ?? throw new NullReferenceException(ErrorMessages.MenuWithIdDoesntExists);
         await UpdateAsync(new Filters<Menu>() {
@@ -111,36 +88,29 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             UpdateExpression = SetPropertyCalls => SetPropertyCalls
                 .SetProperty(m => m.IsActive, !menu.IsActive)
         }, cancellationToken);
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = menu.IsActive ? SuccessMessages.MenuIsInActive : SuccessMessages.MenuIsActive
-        };
+        return menu.IsActive;
     }
     #endregion
 
     #region DeleteMenuAsync
-    public async Task<ApiResponse> DeleteMenuAsync(int menuId, CancellationToken cancellationToken)
+    public async Task DeleteMenuAsync(int menuId, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.Id == menuId, cancellationToken);
         if (!check)
         {
             throw new NullReferenceException(ErrorMessages.MenuWithIdDoesntExists);
         }
+        check = await AnyAsync(x => x.Id == menuId && x.MenuItems.Any(mi => mi.OrderItems.Any(oi => !oi.Order.IsComplete)), cancellationToken);
+        if(check) {
+            throw new NullReferenceException("Cannot delete this menu.");
+        }
         await menuItemService.DeleteMenuItemsByMenuId(menuId, cancellationToken);
         await RemoveAsync(menuId, cancellationToken);
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = SuccessMessages.MenuDeletedSuccessfully
-        };
     }
     #endregion
 
     #region GetAllMenuAsync
-    public async Task<ApiResponse> GetAllMenuAsync(string token, CancellationToken cancellationToken)
+    public async Task<IEnumerable<MenuDTO>> GetAllMenuAsync(string token, CancellationToken cancellationToken)
     {
         int userId = Int32.Parse(jwtService.GetClaimValue(token, "UserID"));
         (long count, IEnumerable<Menu> menus) = await GetAllAsyncWithCount(
@@ -155,15 +125,7 @@ public class MenuService(IMenuRepository repository, IJwtService jwtService, IMe
             },
             cancellationToken
         );
-        IEnumerable<MenuDTO> menuList = MapperlyMapper.Map<Menu, MenuDTO>(menus);
-
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = SuccessMessages.MenuFetchedSuccessfully,
-            Data = menuList
-        };
+        return MapperlyMapper.Map<Menu, MenuDTO>(menus);
     }
     #endregion
 

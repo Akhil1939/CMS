@@ -6,5 +6,5 @@ namespace CMS.Service.Interfaces;
 
 public interface IUserMenuService: IGenericService<Menu, MenuItemListDTO>
 {
-    Task<ApiResponse> GetMenuAsync(CancellationToken cancellationToken, int restaurantId = 1);
+    Task<IEnumerable<MenuItemListDTO>> GetMenuAsync(CancellationToken cancellationToken, int restaurantId = 1);
 }

@@ -1,5 +1,3 @@
-using System.Net;
-using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
 using CMS.Repository.Interfaces;
@@ -13,12 +11,12 @@ namespace CMS.Service.Implementations;
 public class UserMenuService(IMenuRepository repository, IHttpContextAccessor httpContextAccessor) : GenericService<Menu, MenuItemListDTO>(repository), IUserMenuService
 {
     #region GetMenuAsync
-    public async Task<ApiResponse> GetMenuAsync(CancellationToken cancellationToken, int restaurantId = 1)
+    public async Task<IEnumerable<MenuItemListDTO>> GetMenuAsync(CancellationToken cancellationToken, int restaurantId = 1)
     {
         (long count, IEnumerable<Menu> menus) = await GetAllAsyncWithCount(
             new Filters<Menu>()
             {
-                Filter = x => x.RestaurantId == restaurantId && !x.IsDeleted,
+                Filter = x => x.RestaurantId == restaurantId && !x.IsDeleted && x.IsActive,
                 Select = x => new()
                 {
                     Id = x.Id,
@@ -38,7 +36,7 @@ public class UserMenuService(IMenuRepository repository, IHttpContextAccessor ht
                         Rattings = mi.Rattings.Select(r => new Rating(){
                             Score = r.Score
                         }).ToList()
-                    }).ToList()
+                    }).Where(mi => mi.IsActive).ToList()
                 }
             },
             cancellationToken
@@ -47,7 +45,7 @@ public class UserMenuService(IMenuRepository repository, IHttpContextAccessor ht
 
         IEnumerable<MenuItemListDTO> menuItemLists = MapperlyMapper.Map<Menu, MenuItemListDTO>(menus);
 
-        menuItemLists = menuItemLists.Select(menuDto => {
+        return menuItemLists.Select(menuDto => {
             Menu m = menus.FirstOrDefault(m => m.Id == menuDto.MenuId)!;
             if(m != null)
             {
@@ -66,14 +64,6 @@ public class UserMenuService(IMenuRepository repository, IHttpContextAccessor ht
             }
             return menuDto;
         }).ToList();
-
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = "Menu fetched successfully",
-            Data = menuItemLists
-        };
     }        
     #endregion
 

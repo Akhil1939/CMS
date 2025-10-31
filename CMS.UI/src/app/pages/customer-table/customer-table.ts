@@ -39,5 +39,5 @@ export class CustomerTable implements OnInit {
   }
 
   tableClick = (tableId: number, tableName: string, restaurantId: number, imgUrl: string) =>
-    openDailog(this.dailog, BookTable, '400px', { tableId: tableId, tableName: tableName, restaurantId: restaurantId, imgUrl: imgUrl }).subscribe(result => result ? this.getTableData() : null);
+    openDailog(this.dailog, BookTable, '600px', { tableId: tableId, tableName: tableName, restaurantId: restaurantId, imgUrl: imgUrl }).subscribe(result => result ? this.getTableData() : null);
 }

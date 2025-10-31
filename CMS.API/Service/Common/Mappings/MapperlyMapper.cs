@@ -3,7 +3,7 @@ using CMS.Service.DTOs.Authentication;
 using Riok.Mapperly.Abstractions;
 namespace Service.Common.Mappings;
 
-[Mapper(AllowNullPropertyAssignment = false)]
+[Mapper(AllowNullPropertyAssignment = false, UseDeepCloning = true, RequiredMappingStrategy = RequiredMappingStrategy.None)]
 public partial class MapperlyMapper
 {
 

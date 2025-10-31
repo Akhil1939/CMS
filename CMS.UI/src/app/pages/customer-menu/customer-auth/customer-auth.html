@@ -16,6 +16,9 @@
            @else if (customerLoginForm.get(customerFormControl.CUSTOMER_EMAIL)?.hasError('email')) {
             <mat-error>Please enter a valid email address</mat-error>
            }
+           @else if (customerLoginForm.get(customerFormControl.CUSTOMER_EMAIL)?.errors?.['maxlength']) {
+            <mat-error>Customer email cannot be more then 100 characters</mat-error>
+           }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width w-100">
@@ -23,9 +26,12 @@
           <input matInput formControlName="{{customerFormControl.CUSTOMER_NAME}}" placeholder="Enter your name" type="text">
           <mat-icon matSuffix>person</mat-icon>
           <!-- Validation Messages -->
-           @if (customerLoginForm.get(customerFormControl.CUSTOMER_NAME)?.hasError('required')) {
-              <mat-error>Name is required</mat-error>
-           }
+          @if (customerLoginForm.get(customerFormControl.CUSTOMER_NAME)?.hasError('required')) {
+             <mat-error>Name is required</mat-error>
+          }
+          @else if (customerLoginForm.get(customerFormControl.CUSTOMER_NAME)?.errors?.['maxlength']) {
+           <mat-error>Name cannot be more then 70 characters</mat-error>
+          }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width w-100">

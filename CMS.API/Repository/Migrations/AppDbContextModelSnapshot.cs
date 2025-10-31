@@ -97,11 +97,13 @@ namespace CMS.Repository.Migrations
 
                     b.Property<string>("CustomerEmail")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("CustomerName")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(70)
+                        .HasColumnType("character varying(70)");
 
                     b.Property<string>("CustomerPhoneNo")
                         .IsRequired()
@@ -609,7 +611,7 @@ namespace CMS.Repository.Migrations
             modelBuilder.Entity("CMS.Repository.Entities.OrderItem", b =>
                 {
                     b.HasOne("CMS.Repository.Entities.MenuItem", "MenuItem")
-                        .WithMany()
+                        .WithMany("OrderItems")
                         .HasForeignKey("MenuItemId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -676,6 +678,8 @@ namespace CMS.Repository.Migrations
 
             modelBuilder.Entity("CMS.Repository.Entities.MenuItem", b =>
                 {
+                    b.Navigation("OrderItems");
+
                     b.Navigation("Rattings");
                 });
 

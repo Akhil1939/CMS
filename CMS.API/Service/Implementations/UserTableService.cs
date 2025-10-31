@@ -1,6 +1,4 @@
 using System.Linq.Expressions;
-using System.Net;
-using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
 using CMS.Repository.Interfaces;
@@ -14,7 +12,7 @@ namespace CMS.Service.Implementations;
 
 public class UserTableService(IBookedTableRepository repository, ITableService tableService): GenericService<BookedTable, BookTableDTO>(repository), IUserTableService
 {
-    public async Task<ApiResponse> BookTableAsync(BookTableDTO dto, CancellationToken cancellationToken)
+    public async Task BookTableAsync(BookTableDTO dto, CancellationToken cancellationToken)
     {
         bool check = await tableService.CheckTableIsAvailable(dto.RestaurantId, dto.TableId, cancellationToken);
         if (!check)
@@ -25,14 +23,9 @@ public class UserTableService(IBookedTableRepository repository, ITableService t
         bookedTable.BookingDate = dto.Bookingdate;
         await AddAsync(bookedTable, false, cancellationToken);
         // await tableService.UpdateTableAvailability(dto.TableId, cancellationToken);
-         return new ApiResponse(){
-            Success = true,
-            Message = "Table added succesfully",
-            StatusCode = (int)HttpStatusCode.OK
-        };
     }
 
-    public async Task<ApiResponse> GetAvailableSlotsAsync(int restaurantId, int tableId, DateOnly bookingDate, CancellationToken cancellationToken)
+    public async Task<IEnumerable<TimeSlot>> GetAvailableSlotsAsync(int restaurantId, int tableId, DateOnly bookingDate, CancellationToken cancellationToken)
     {
         DateOnly currentDate = DateOnly.FromDateTime(DateTime.Now);
         var currentTime = TimeOnly.FromDateTime(DateTime.Now);
@@ -58,19 +51,11 @@ public class UserTableService(IBookedTableRepository repository, ITableService t
             OrderBy = [x => x.StartTime]
         }, cancellationToken);
 
-        IEnumerable<TimeSlot> bookedSlots = bookedTables.Select(bt => new TimeSlot
+        return bookedTables.Select(bt => new TimeSlot
         {
             StartTime = bt.StartTime,
             EndTime = bt.EndTime
         });
-
-        return new ApiResponse()
-        {
-            Success = true,
-            Message = "Available slots fetched successfully",
-            Data = bookedSlots,
-            StatusCode = (int)HttpStatusCode.OK
-        };
     }
 
     public async Task<List<BookedTableData>> GetTodaysBooking(int restaurantId, CancellationToken cancellationToken)
@@ -92,6 +77,13 @@ public class UserTableService(IBookedTableRepository repository, ITableService t
         }, cancellationToken);
         IEnumerable<BookedTableData> bookedTableList = MapperlyMapper.Map<BookedTable, BookedTableData>(bookedTables);
         return bookedTableList.ToList();
+    }
+
+    public async Task DeleteBookedTableByTableId(int tableId, CancellationToken cancellationToken)
+    {
+        await RemoveRangeAsync(new Filters<BookedTable>() {
+            Filter = x => x.TableId == tableId
+        }, cancellationToken);
     }
     
 }

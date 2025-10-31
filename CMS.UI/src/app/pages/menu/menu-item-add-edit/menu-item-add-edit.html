@@ -13,6 +13,9 @@
       @if (menuItemForm.get(menuItemFormControl.MENU_NAME)?.hasError('required')) {
         <mat-error>Title is required</mat-error>
       }
+      @if (menuItemForm.get(menuItemFormControl.MENU_NAME)?.errors?.['maxlength']) {
+        <mat-error>Menu Item name cannot be more then 100 character</mat-error>
+      }
     </mat-form-field>
 
     <div class="row">
@@ -48,6 +51,9 @@
       <textarea matInput formControlName="{{menuItemFormControl.MENU_DESC}}" placeholder="Enter menu item description" rows="3"
         cdkTextareaAutosize cdkAutosizeMinRows="3" cdkAutosizeMaxRows="4">
       </textarea>
+      @if (menuItemForm.get(menuItemFormControl.MENU_DESC)?.errors?.['maxlength']) {
+        <mat-error>Menu item descrption cannot be more then 200 character</mat-error>
+      }
       <mat-hint>Describe your menu item in detail</mat-hint>
     </mat-form-field>
 

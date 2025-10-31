@@ -7,17 +7,26 @@
       <mat-form-field appearance="outline" class="full-width w-100">
         <mat-label>{{ratingLabel.CUSTOMER_NAME}}</mat-label>
         <input matInput formControlName="{{ratingFormControl.CUSTOMER_NAME}}" placeholder="Enter your name" type="text">
+        @if (ratingForm.get(ratingFormControl.CUSTOMER_NAME)?.errors?.['maxlength']) {
+          <mat-error>Name cannot be more then 70 characters</mat-error>
+        }
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width w-100">
         <mat-label>{{ratingLabel.CUSTOMER_EMAIL}}</mat-label>
         <input matInput formControlName="{{ratingFormControl.CUSTOMER_EMAIL}}" placeholder="Enter your email" type="email">
+        @if (ratingForm.get(ratingFormControl.CUSTOMER_EMAIL)?.errors?.['maxlength']) {
+          <mat-error>Email cannot be more then 100 characters</mat-error>
+        }
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width w-100">
         <mat-label>{{ratingLabel.COMMENT}}</mat-label>
         <textarea matInput formControlName="{{ratingFormControl.COMMENT}}" placeholder="Enter comment" rows="2">
         </textarea>
+        @if (ratingForm.get(ratingFormControl.COMMENT)?.errors?.['maxlength']) {
+          <mat-error>Comment cannot be more then 200 characters</mat-error>
+        }
         <mat-hint>Write the comment</mat-hint>
       </mat-form-field>
 

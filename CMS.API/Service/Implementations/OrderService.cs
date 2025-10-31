@@ -14,7 +14,7 @@ using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
-public class OrderService(IOrderRepository repository, IOrderItemService orderItemService, ICustomerOrderService customerOrderService, IWebHostEnvironment env, IEmailService emailService) : GenericService<Order, AddOrderDTO>(repository), IOrderService
+public class OrderService(IOrderRepository repository, IOrderItemService orderItemService, ICustomerOrderService customerOrderService, IWebHostEnvironment env, IEmailService emailService, Lazy<IUserTableService> userTableService) : GenericService<Order, AddOrderDTO>(repository), IOrderService
 {
     #region AddOrder
     public async Task<ApiResponse> AddOrderAsync([FromBody] AddOrderDTO dto, int customerOrderId, CancellationToken cancellationToken)
@@ -72,7 +72,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
     #endregion
 
     #region GetOrderByTableId
-    public async Task<ApiResponse> GetOrderByTableIdAsync(int tableId, CancellationToken cancellationToken)
+    public async Task<AddOrderDTO?> GetOrderByTableIdAsync(int tableId, CancellationToken cancellationToken)
     {
         Order? orders = await GetFirstOrDefaultAsync(new Filters<Order>()
         {
@@ -101,26 +101,14 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
 
         if (orders is not null)
         {
-            AddOrderDTO orderData = MapperlyMapper.Map<Order, AddOrderDTO>(orders);
-            return new ApiResponse()
-            {
-                Success = true,
-                StatusCode = (int)HttpStatusCode.OK,
-                Message = "Order fetched successfully",
-                Data = orderData
-            };
+            return MapperlyMapper.Map<Order, AddOrderDTO>(orders);
         }
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = "Order fetched successfully"
-        };
+        return null;
     }
     #endregion
 
     #region GetOrderByOrderId
-    public async Task<ApiResponse> GetOrderByOrderId(int orderId, CancellationToken cancellationToken)
+    public async Task<BillDTO> GetOrderByOrderId(int orderId, CancellationToken cancellationToken)
     {
         Order order = await GetFirstOrDefaultAsync(new Filters<Order>()
         {
@@ -162,21 +150,14 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
             billDTO.IsDiscount = true;
             billDTO.DiscountPrecentage = 10;
         }
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = "Order details fetched successfully",
-            Data = billDTO
-        };
+        return billDTO;
     }
     #endregion
 
     #region SendBillEmailAsync
-    public async Task<ApiResponse> SendBillEmailAsync(int orderId, CancellationToken cancellationToken)
+    public async Task SendBillEmailAsync(int orderId, CancellationToken cancellationToken)
     {
-        ApiResponse response = await GetOrderByOrderId(orderId, cancellationToken);
-        BillDTO dto = (BillDTO)response.Data!;
+        BillDTO dto = await GetOrderByOrderId(orderId, cancellationToken);
         string emailTemplatePath = Path.Combine(env.WebRootPath, "EmailTemplets", "BillEmailTemplate.html");
         string messageTemplate = await File.ReadAllTextAsync(emailTemplatePath);
         string htmlBody = messageTemplate
@@ -189,12 +170,6 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
             .Replace("{DiscountedAmmount}", GenerateDiscountSectionHtml(dto));
 
         await emailService.SendAsyncEmail(dto.CustomerEmail, "Bill Details", htmlBody);
-        return new ApiResponse()
-        {
-            StatusCode = (int)HttpStatusCode.OK,
-            Success = true,
-            Message = "Email sent succcessfully"
-        };
     }
 
     private static string GenerateOrderItemsHtml(IEnumerable<OrderItemDTO> orderItems)
@@ -235,7 +210,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
     #endregion
 
     #region MarkAsPaidAsync
-    public async Task<ApiResponse> MarkAsPaidAsync(int orderId, bool isDiscount, decimal totalAmount, CancellationToken cancellationToken)
+    public async Task MarkAsPaidAsync(int orderId, bool isDiscount, decimal totalAmount, CancellationToken cancellationToken)
     {
         Order order = await GetFirstOrDefaultAsync(new Filters<Order>
         {
@@ -246,20 +221,26 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
         {
             await customerOrderService.MarkCustomerOrderIsApplied(order.CustomerOrder.CustomerEmail, cancellationToken);
         }
-        // order.IsComplete = true;
-        // order.TotalAmount = isDiscount ? totalAmount : order.TotalAmount;
         await UpdateAsync(new Filters<Order>() {
             Filter = x => x.Id == orderId && !x.IsComplete,
             UpdateExpression = SetPropertyCalls => SetPropertyCalls
                 .SetProperty(o => o.IsComplete, true)
                 .SetProperty(o => o.TotalAmount, isDiscount ? totalAmount : order.TotalAmount)
         }, cancellationToken);
-        return new ApiResponse()
+    }
+    #endregion
+
+    #region DeleteOrderByTableId
+    public async Task DeleteOrderByTableId(int tableId, CancellationToken cancellationToken)
+    {
+        if(await AnyAsync( x => x.TableId == tableId && !x.IsComplete, cancellationToken))
         {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = "Order paid"
-        };
+            throw new NullReferenceException("Order on this table is not completed yet.");
+        }
+        await customerOrderService.DeleteCustomerOrderByTableId(tableId, cancellationToken);
+        await orderItemService.DeleteOrderItemByTableId(tableId, cancellationToken);
+        await userTableService.Value.DeleteBookedTableByTableId(tableId, cancellationToken);
+        await RemoveAsync(new Filters<Order>(){ Filter = x => x.TableId == tableId }, cancellationToken);
     }
     #endregion
 

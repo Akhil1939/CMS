@@ -6,10 +6,10 @@ namespace CMS.Service.Interfaces;
 
 public interface IMenuService: IGenericService<Menu, MenuItemListDTO>
 {
-    Task<ApiResponse> GetMenuAsync(string token, CancellationToken cancellationToken);
-    Task<ApiResponse> AddMenuAsync(MenuItemListDTO dto, CancellationToken cancellationToken);
-    Task<ApiResponse> EditMenuAsync(MenuItemListDTO dto, CancellationToken cancellationToken);
-    Task<ApiResponse> DeleteMenuAsync(int menuId, CancellationToken cancellationToken);
-    Task<ApiResponse> GetAllMenuAsync(string token, CancellationToken cancellationToken);
-    Task<ApiResponse> ChangeMenuActive(int menuId, CancellationToken cancellationToken);
+    Task<IEnumerable<MenuItemListDTO>> GetMenuAsync(string token, CancellationToken cancellationToken);
+    Task AddMenuAsync(MenuItemListDTO dto, CancellationToken cancellationToken);
+    Task EditMenuAsync(MenuItemListDTO dto, CancellationToken cancellationToken);
+    Task DeleteMenuAsync(int menuId, CancellationToken cancellationToken);
+    Task<IEnumerable<MenuDTO>> GetAllMenuAsync(string token, CancellationToken cancellationToken);
+    Task<bool> ChangeMenuActive(int menuId, CancellationToken cancellationToken);
 }

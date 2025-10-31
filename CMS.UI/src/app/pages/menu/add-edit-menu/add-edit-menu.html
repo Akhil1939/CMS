@@ -11,6 +11,9 @@
         @if (menuForm.get(menuFormControl.MENU_NAME)?.hasError('required')) {
           <mat-error>Title of the menu is required</mat-error>
         }
+        @if (menuForm.get(menuFormControl.MENU_NAME)?.errors?.['maxlength']) {
+          <mat-error>Menu name cannot be more than 50 characters</mat-error>
+        }
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width w-100">

@@ -23,9 +23,9 @@ public class CustomAuthenticationAttribute : Attribute, IAsyncAuthorizationFilte
             return;
         }
         ValidateAccessTokenDTO dto = new(){AccessToken = accessToken, RefreshToken = refreshToken};
-        ApiResponse response = await authService.ValidateToken(dto, new CancellationToken());
+        ApiResponse? response = await authService.ValidateToken(dto, new CancellationToken());
 
-        if(!response.Success)
+        if(!response.Success || response is null)
         {
             SetUnauthorized(context);
             return;
@@ -37,13 +37,7 @@ public class CustomAuthenticationAttribute : Attribute, IAsyncAuthorizationFilte
                 RefreshToken = refreshToken,
                 RememberMe = validateTokenResponse.IsRememberMe
             };
-            response = await authService.RefreshTokenAsync(refreshTokenDTO, new CancellationToken());
-            if(!response.Success)
-            {
-                SetUnauthorized(context);
-                return;
-            }
-            LoginResponseDTO loginResponseDTO = (LoginResponseDTO)response.Data!;
+            LoginResponseDTO loginResponseDTO = await authService.RefreshTokenAsync(refreshTokenDTO, new CancellationToken());
             DateTime expirationTime = loginResponseDTO.RememberMe ? DateTime.UtcNow.AddDays(30) : DateTime.UtcNow.AddDays(7);
             httpContext.Response.Cookies.Append("AccessToken", loginResponseDTO.AccessToken, new CookieOptions {
                 HttpOnly = false,

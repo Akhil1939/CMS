@@ -30,7 +30,9 @@
         <!-- Improved card component -->
         <mat-card class="menu-card me-2" appearance="outlined" style="min-width: 280px;">
           <mat-card-header class="card-header">
-            <mat-card-title class="card-title">{{menuItem.menuName}}</mat-card-title>
+            <mat-card-title class="card-title" matTooltip="{{ menuItem.menuName }}" matTooltipPosition="above">
+              {{menuItem.menuName}}
+            </mat-card-title>
             <div class="price-badge">
               <span class="price">{{menuItem.price}} ₹</span>
             </div>

@@ -41,8 +41,8 @@ export class CustomerAuth implements OnInit {
 
   private initializeCustomerLoginForm() {
     this.customerLoginForm = this.fb.group<CustomerLoginFormInterface>({
-      customerName: this.fb.control('', Validators.required),
-      customerEmail: this.fb.control('', [Validators.required, Validators.email]),
+      customerName: this.fb.control('', [Validators.required, Validators.maxLength(70)]),
+      customerEmail: this.fb.control('', [Validators.required, Validators.email, Validators.maxLength(100)]),
       customerPhoneNo: this.fb.control('', [Validators.required, PhoneNumberValidator])
     })
   }

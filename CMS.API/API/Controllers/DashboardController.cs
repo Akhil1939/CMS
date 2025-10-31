@@ -1,5 +1,6 @@
 using CMS.API.AuthenticationAttribute;
 using CMS.Common.Models;
+using CMS.Service.DTOs.Dashboard;
 using CMS.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,8 +13,8 @@ public class DashboardController(IDashboardService dashboardService): BaseContro
     [HttpGet]
     public async Task<IActionResult> GetDashboardData(int restaurantId, CancellationToken cancellationToken)
     {
-        ApiResponse response = await dashboardService.GetDashboardData(restaurantId, cancellationToken);
-        return ResponseHandler(response);
+        DashboardDTO dashboardData = await dashboardService.GetDashboardData(restaurantId, cancellationToken);
+        return ResponseHandler(new ApiResponse() { Success = true, Message = "Dashboard data fetched successfully", StatusCode = 200, Data = dashboardData });
     }   
     #endregion
 }

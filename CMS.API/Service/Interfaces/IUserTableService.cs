@@ -7,7 +7,8 @@ namespace CMS.Service.Interfaces;
 
 public interface IUserTableService: IGenericService<BookedTable, BookTableDTO>
 {
-    Task<ApiResponse> BookTableAsync(BookTableDTO dto, CancellationToken cancellationToken);
-    Task<ApiResponse> GetAvailableSlotsAsync(int restaurantId, int tableId, DateOnly bookingDate, CancellationToken cancellationToken);
+    Task BookTableAsync(BookTableDTO dto, CancellationToken cancellationToken);
+    Task<IEnumerable<TimeSlot>> GetAvailableSlotsAsync(int restaurantId, int tableId, DateOnly bookingDate, CancellationToken cancellationToken);
     Task<List<BookedTableData>> GetTodaysBooking(int restaurantId, CancellationToken cancellationToken);
+    Task DeleteBookedTableByTableId(int tableId, CancellationToken cancellationToken);
 }

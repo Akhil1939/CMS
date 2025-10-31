@@ -47,7 +47,7 @@ export class AddEditTable implements OnInit {
     this.tableForm = this.fb.group<TableFormInterface>({
       restaurantId: this.fb.control(this.data?.restaurantId ?? this.restaurantInfo.RESTAURANT_ID),
       tableId: this.fb.control(this.data?.tableId ?? 0),
-      tableName: this.fb.control(this.data?.tableName ?? '', Validators.required),
+      tableName: this.fb.control(this.data?.tableName ?? '', [Validators.required, Validators.maxLength(70)]),
       tableCapacity: this.fb.control(this.data?.tableCapacity ?? 0, [Validators.required, Validators.min(1)]),
       isAvailable: this.fb.control(this.data?.isAvailable ?? true),
       tableImageUrl: this.fb.control(this.data?.tableImageUrl ?? null),

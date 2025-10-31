@@ -6,14 +6,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CMS.API.Controllers;
 
-public class AuthenticationController(IAuthenticationService authenticationService, IJwtService jwtService) : BaseController
+public class AuthenticationController(IAuthenticationService authenticationService, IJwtService jwtService, ICookieService cookieService) : BaseController
 {
     #region Register
     [HttpPost("register")]
     public async Task<IActionResult> Register([FromBody] RegistrationDTO dto, CancellationToken cancellationToken)
     {
-        ApiResponse response = await authenticationService.RegisterAsync(dto, cancellationToken);
-        return ResponseHandler(response);
+        await authenticationService.RegisterAsync(dto, cancellationToken);
+        return ResponseHandler(new ApiResponse { Message = "User registered successfully", Success = true, StatusCode = (int)HttpStatusCode.OK });
     }        
     #endregion
 
@@ -21,15 +21,8 @@ public class AuthenticationController(IAuthenticationService authenticationServi
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginDTO dto, CancellationToken cancellationToken)
     {
-        ApiResponse response = await authenticationService.LoginAsync(dto, cancellationToken);
-        if (response.StatusCode == 200)
-        {
-            LoginResponseDTO loginResponseDTO = (LoginResponseDTO)response.Data!; 
-            DateTime expirationTime = loginResponseDTO.RememberMe ? DateTime.UtcNow.AddDays(30) : DateTime.UtcNow.AddDays(7);
-            SetCookie("AccessToken", loginResponseDTO.AccessToken, expirationTime);
-            SetCookie("RefreshToken", loginResponseDTO.RefreshToken, expirationTime);
-        }
-        return ResponseHandler(response);
+        LoginResponseDTO loginResponseDTO = await authenticationService.LoginAsync(dto, cancellationToken);
+        return ResponseHandler(new ApiResponse { Message = "Login successfully", Success = true, StatusCode = (int)HttpStatusCode.OK, Data = loginResponseDTO });
     }        
     #endregion
 
@@ -41,16 +34,10 @@ public class AuthenticationController(IAuthenticationService authenticationServi
             RefreshToken = Request.Headers["RefreshToken"].FirstOrDefault(),
             RememberMe = Convert.ToBoolean(jwtService.GetClaimValue(Request.Headers["RefreshToken"].FirstOrDefault()!, "RememberMe"))
         };
-        
-        ApiResponse response = await authenticationService.RefreshTokenAsync(refreshTokenDTO, cancellationToken);
-        if (response.StatusCode == 200)
-        {
-            LoginResponseDTO loginResponseDTO = (LoginResponseDTO)response.Data!; 
-            DateTime expirationTime = loginResponseDTO.RememberMe ? DateTime.UtcNow.AddDays(30) : DateTime.UtcNow.AddDays(7);
-            SetCookie("AccessToken", loginResponseDTO.AccessToken, expirationTime);
-            SetCookie("RefreshToken", loginResponseDTO.RefreshToken, expirationTime);
-        }
-        return ResponseHandler(response);
+        LoginResponseDTO loginResponseDTO = await authenticationService.RefreshTokenAsync(refreshTokenDTO, cancellationToken);
+        return ResponseHandler(new ApiResponse
+            { Message = "Refresh token successfull", Success = true, StatusCode = (int)HttpStatusCode.OK, Data = loginResponseDTO }
+        );
     }        
     #endregion
 
@@ -60,11 +47,7 @@ public class AuthenticationController(IAuthenticationService authenticationServi
     {
         ValidateAccessTokenDTO dto = new(){ AccessToken = Request.Headers["AccessToken"].FirstOrDefault(), RefreshToken = Request.Headers["RefreshToken"].FirstOrDefault() };
         ApiResponse response = await authenticationService.ValidateToken(dto, cancellationToken);
-        if (response.StatusCode == (int)HttpStatusCode.Unauthorized)
-        {
-            RemoveCookie("AccessToken");
-            RemoveCookie("RefreshToken");
-        }
+        if (response.StatusCode == (int)HttpStatusCode.Unauthorized) cookieService.ClearAuthCookies();
         return ResponseHandler(response);
     }        
     #endregion
@@ -73,31 +56,8 @@ public class AuthenticationController(IAuthenticationService authenticationServi
     [HttpGet("logout")]
     public IActionResult Logout()
     {
-        RemoveCookie("AccessToken");
-        RemoveCookie("RefreshToken");
+        cookieService.ClearAuthCookies();
         return Ok();
     }        
     #endregion
-
-    private void SetCookie(string name, string value, DateTime expiryTime)
-    {
-        Response.Cookies.Append(name, value, new CookieOptions
-        {
-            HttpOnly = false,
-            Secure = true,
-            SameSite = SameSiteMode.Strict,
-            Expires = expiryTime
-        });
-    }
-
-    private void RemoveCookie(string name)
-    {
-        Response.Cookies.Delete(name, new CookieOptions
-        {
-            Path = "/",
-            Secure = true,
-            SameSite = SameSiteMode.Strict
-        });
-    }
-
 }

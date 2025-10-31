@@ -10,6 +10,9 @@
         @if (tableForm.get(tableFormControl.TABLE_NAME)?.hasError('required')) {
           <mat-error>Table name is required</mat-error>
         }
+        @if (tableForm.get(tableFormControl.TABLE_NAME)?.errors?.['maxlength']) {
+          <mat-error>Table name cannot be more then 70 characters</mat-error>
+        }
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width w-100 mb-2">

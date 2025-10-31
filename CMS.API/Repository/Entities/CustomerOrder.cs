@@ -8,10 +8,12 @@ namespace CMS.Repository.Entities;
 public class CustomerOrder: AuditableEntity<int>
 {
     [Required]
+    [MaxLength(70)]
     public string CustomerName { get; set; } = string.Empty;
     [Required]
     public string CustomerPhoneNo { get; set; } = string.Empty;
     [Required]
+    [MaxLength(100)]
     public string CustomerEmail { get; set; } = string.Empty;
     public int? OrderId { get; set; }
     [Required]

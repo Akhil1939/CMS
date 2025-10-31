@@ -1,6 +1,4 @@
 using System.Data;
-using System.Net;
-using CMS.Common.Models;
 using CMS.Repository.Criteria;
 using CMS.Repository.Entities;
 using CMS.Repository.Interfaces;
@@ -15,7 +13,7 @@ namespace CMS.Service.Implementations;
 public class MenuItemService(IMenuItemRepository repository) : GenericService<MenuItem, MenuItemDTO>(repository), IMenuItemService
 {
     #region AddMenuItemAsync
-    public async Task<ApiResponse> AddMenuItemAsync(MenuItemDTO dto, CancellationToken cancellationToken)
+    public async Task AddMenuItemAsync(MenuItemDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => !x.IsDeleted && x.Name.ToLower().Equals(dto.MenuName.ToLower()), cancellationToken);
         if (check)
@@ -38,12 +36,6 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
         }
         menuItem.CreatedDate = DateTime.UtcNow;
         await AddAsync(menuItem, false, cancellationToken);
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = SuccessMessages.MenuItemAddedSuccessfully
-        };
     }        
     #endregion
 
@@ -61,7 +53,7 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
     #endregion
 
     #region EditMenuItemAsync
-    public async Task<ApiResponse> EditMenuItemAsync(MenuItemDTO dto, CancellationToken cancellationToken)
+    public async Task EditMenuItemAsync(MenuItemDTO dto, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => !x.IsDeleted && x.Name.ToLower().Equals(dto.MenuName.ToLower()) && x.Id != dto.MenuItemId, cancellationToken);
         if (check)
@@ -88,33 +80,26 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
                 .SetProperty(mi => mi.Name, dto.MenuName)
                 .SetProperty(mi => mi.Description, dto.MenuDesc)
                 .SetProperty(mi => mi.Price, dto.Price)
+                .SetProperty(mi => mi.IsActive, dto.IsActive)
                 .SetProperty(mi => mi.ImageURL, dto.ImgUrl != null && dto.ImgUrl.Length > 0 ? fileName : item.ImageURL)
                 .SetProperty(mi => mi.ModifiedDate, DateTime.UtcNow)
         }, cancellationToken);
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = SuccessMessages.MenuItemEditedSuccessfully
-        };
     } 
     #endregion
 
     #region DeleteMenuItemAsync
-    public async Task<ApiResponse> DeleteMenuItemAsync(int menuItemId, CancellationToken cancellationToken)
+    public async Task DeleteMenuItemAsync(int menuItemId, CancellationToken cancellationToken)
     {
         bool check = await AnyAsync(x => x.Id == menuItemId, cancellationToken);
         if (!check)
         {
             throw new NullReferenceException(ErrorMessages.MenuItemIdNotExists);
         }
+        check = await AnyAsync(x => x.Id == menuItemId && x.OrderItems.Any(oi => !oi.Order.IsComplete), cancellationToken);
+        if(check) {
+            throw new NullReferenceException("Cannor delete this menu item.");
+        }
         await RemoveAsync(menuItemId, cancellationToken);
-        return new ApiResponse()
-        {
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Message = SuccessMessages.MenuItemDeletedSuccessfully
-        };
     }    
     #endregion
 
@@ -155,12 +140,8 @@ public class MenuItemService(IMenuItemRepository repository) : GenericService<Me
         }, cancellationToken);
         menuItems = menuItems.ToList();
 
-        List<TopRatedMenuItemDTO> topRatedMenus = menuItems.Select(x => new TopRatedMenuItemDTO(){
-            Name = x.Name,
-            AverageRating = x.Rattings.Count != 0 ? x.Rattings.Average(r => r.Score) : 0
-        }).ToList();
-
-        return topRatedMenus;
+        return menuItems.Select(x => new TopRatedMenuItemDTO()
+            { Name = x.Name, AverageRating = x.Rattings.Count != 0 ? x.Rattings.Average(r => r.Score) : 0 }).ToList();
     }        
     #endregion
 

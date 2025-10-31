@@ -1,8 +1,10 @@
+using System.Net;
 using CMS.API.AuthenticationAttribute;
 using CMS.Common.Models;
 using CMS.Service.DTOs.Menu;
 using CMS.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using static CMS.Common.Constants.Constant;
 
 namespace CMS.API.Controllers;
 
@@ -13,8 +15,9 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpGet]
     public async Task<IActionResult> GetMenu(CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuService.GetMenuAsync(Request.Headers["RefreshToken"].FirstOrDefault()!, cancellationToken);
-        return ResponseHandler(response);
+        IEnumerable<MenuItemListDTO> menuItemLists = await menuService.GetMenuAsync(Request.Headers["RefreshToken"].FirstOrDefault()!, cancellationToken);
+        return ResponseHandler(new ApiResponse()
+        { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = "Menu fetched successfully", Data = menuItemLists });
     }        
     #endregion
 
@@ -23,8 +26,9 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpGet("menuList")]
     public async Task<IActionResult> GetMenuList(CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuService.GetAllMenuAsync(Request.Headers["RefreshToken"].FirstOrDefault()!, cancellationToken);
-        return ResponseHandler(response);
+        IEnumerable<MenuDTO> menuList = await menuService.GetAllMenuAsync(Request.Headers["RefreshToken"].FirstOrDefault()!, cancellationToken);
+        return ResponseHandler(new ApiResponse()
+            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuFetchedSuccessfully, Data = menuList });
     }   
     #endregion
 
@@ -33,8 +37,9 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpPost("menuItem")]
     public async Task<IActionResult> AddMenuItem(MenuItemDTO dto, CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuItemService.AddMenuItemAsync(dto, cancellationToken);
-        return ResponseHandler(response);
+        await menuItemService.AddMenuItemAsync(dto, cancellationToken);
+        return ResponseHandler(new ApiResponse()
+            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuItemAddedSuccessfully });
     }   
     #endregion
 
@@ -43,8 +48,9 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpPatch("menuItem")]
     public async Task<IActionResult> EditMenuItem(MenuItemDTO dto, CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuItemService.EditMenuItemAsync(dto, cancellationToken);
-        return ResponseHandler(response);
+        await menuItemService.EditMenuItemAsync(dto, cancellationToken);
+        return ResponseHandler(new ApiResponse()
+            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuItemEditedSuccessfully });
     }   
     #endregion
 
@@ -53,8 +59,9 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpDelete("menuItem")]
     public async Task<IActionResult> DeleteMenuItem(int menuItemId, CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuItemService.DeleteMenuItemAsync(menuItemId, cancellationToken);
-        return ResponseHandler(response);
+        await menuItemService.DeleteMenuItemAsync(menuItemId, cancellationToken);
+        return ResponseHandler(new ApiResponse()
+            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuItemDeletedSuccessfully });
     }   
     #endregion
 
@@ -63,8 +70,8 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpPost]
     public async Task<IActionResult> AddMenu(MenuItemListDTO dto, CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuService.AddMenuAsync(dto, cancellationToken);
-        return ResponseHandler(response);
+        await menuService.AddMenuAsync(dto, cancellationToken);
+        return ResponseHandler(new ApiResponse() { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuAddedSuccessfully });
     }   
     #endregion
 
@@ -73,8 +80,8 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpPatch]
     public async Task<IActionResult> EditMenu(MenuItemListDTO dto, CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuService.EditMenuAsync(dto, cancellationToken);
-        return ResponseHandler(response);
+        await menuService.EditMenuAsync(dto, cancellationToken);
+        return ResponseHandler(new ApiResponse() { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuEditdSuccessfully });
     }   
     #endregion
 
@@ -83,8 +90,8 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpDelete]
     public async Task<IActionResult> DeleteMenu(int menuId, CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuService.DeleteMenuAsync(menuId, cancellationToken);
-        return ResponseHandler(response);
+        await menuService.DeleteMenuAsync(menuId, cancellationToken);
+        return ResponseHandler(new ApiResponse() { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuDeletedSuccessfully });
     }    
     #endregion
 
@@ -93,8 +100,9 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     [HttpPatch("isActive")]
     public async Task<IActionResult> EditIsActive(int menuId, CancellationToken cancellationToken)
     {
-        ApiResponse response = await menuService.ChangeMenuActive(menuId, cancellationToken);
-        return ResponseHandler(response);
+        bool activity = await menuService.ChangeMenuActive(menuId, cancellationToken);
+        return ResponseHandler(new ApiResponse()
+            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = activity ? SuccessMessages.MenuIsInActive : SuccessMessages.MenuIsActive });
     }   
     #endregion
 }

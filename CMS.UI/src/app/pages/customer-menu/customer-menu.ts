@@ -90,7 +90,8 @@ export class CustomerMenu implements OnInit {
     })
   }
 
-  openRatingDailog = (menuItem: MenuItemInterface) => openDailog(this.dailog, ViewMenu, '500px', { ...menuItem }).subscribe(result => result ? this.getMenuData() : null);
+  openRatingDailog = (menuItem: MenuItemInterface) =>
+    openDailog(this.dailog, ViewMenu, '500px', { ...menuItem }).subscribe(result => result ? this.getMenuData() : null);
 
   addToCart(menuItem: MenuItemInterface) {
     const existingItem = this.cart.find(item => item.menuItemId === menuItem.menuItemId);
@@ -140,7 +141,7 @@ export class CustomerMenu implements OnInit {
     }
   }
 
-  getTotalItems = (): number => this.cart.reduce((total, item) => total + item.quantity, 0);
+  getTotalItems = (): number => this.cart.reduce((total, item) => total+1, 0);
 
   getTotalPrice = (): number => this.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
 

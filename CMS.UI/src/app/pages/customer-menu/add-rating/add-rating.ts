@@ -38,9 +38,9 @@ export class AddRating implements OnInit {
     this.ratingForm = this.fb.group<ratingFormInterface>({
       menuItemId: this.fb.control(this.data.menuItemId, Validators.required),
       score: this.fb.control(0, [Validators.required, Validators.min(1), Validators.max(5)]),
-      comment: this.fb.control(''),
-      customerName: this.fb.control(''),
-      customerEmail: this.fb.control('', Validators.email)
+      comment: this.fb.control('', Validators.maxLength(200)),
+      customerName: this.fb.control('', Validators.maxLength(70)),
+      customerEmail: this.fb.control('', [Validators.email, Validators.maxLength(100)])
     });
   }
 

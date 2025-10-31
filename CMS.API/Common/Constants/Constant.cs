@@ -55,6 +55,14 @@ public static class Constant
         public const string TableDeletedSuccessfully = "Table deleted successfully.";
         public const string OrderPlaced = "Order placed successfully.";
         public const string OrderEdited = "Order edited successfully.";
+        public const string TableFetchedSuccessfully = "Table data fetched successfully.";
+        public const string RattingAddedSuccessfully = "Ratting added successfully.";
+        public const string TableBookedSuccessfully = "Table booked succesfully.";
+        public const string AvailableSlotsFetchSuccessfully = "Available slots fetched successfully.";
+        public const string OTPSent = "Otp sent on email.";
+        public const string OrderFetchSuccessfully = "Order fetched successfully.";
+        public const string EmailSentSuccessfully = "Email sent succcessfully.";
+        public const string OrderPaid = "Order paid.";
     }
 
 }

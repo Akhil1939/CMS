@@ -42,7 +42,7 @@ export class AddEditMenu implements OnInit {
     this.menuForm = this.fb.group<AddEditMenuFormInterface>({
       menuId: this.fb.control(this.data?.menuId ?? 0, this.data?.menuId ? Validators.required : null),
       restaurantId: this.fb.control(this.data?.resturantId ?? this.resturantInfo.RESTAURANT_ID, Validators.required),
-      menuName: this.fb.control(this.data?.menuName ?? '', Validators.required),
+      menuName: this.fb.control(this.data?.menuName ?? '', [Validators.required, Validators.maxLength(50)]),
       description: this.fb.control(this.data?.description ?? '')
     });
   }

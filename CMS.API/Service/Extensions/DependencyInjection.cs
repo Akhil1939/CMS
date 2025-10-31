@@ -26,5 +26,15 @@ public static class DependencyInjection
         services.AddScoped<IOrderItemService, OrderItemService>();
         services.AddScoped<ICustomerOrderService, CustomerOrderService>();
         services.AddScoped<IEmailService, EmailService>();
+        services.AddScoped<ICookieService, CookieService>();
+        services.AddTransient(typeof(Lazy<>), typeof(LazyService<>));
+    }
+}
+
+public class LazyService<T> : Lazy<T>
+{
+    public LazyService(IServiceProvider provider)
+        : base(() => provider.GetRequiredService<T>())
+    {
     }
 }

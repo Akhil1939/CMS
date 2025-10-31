@@ -11,7 +11,7 @@
     </div>
 
     @if (tableId) {
-      <div class="cart-section">
+      <div class="cart-section d-flex justify-content-center align-items-center">
         <button mat-icon-button [matBadge]="getTotalItems()" matBadgeColor="warn"
                 [matMenuTriggerFor]="cartMenu" class="me-2 mt-2" [matTooltip]="'View cart'">
           <mat-icon>shopping_cart</mat-icon>
@@ -25,7 +25,7 @@
         <button mat-raised-button color="primary" [matTooltip]="'Get Bill'" (click)="openViewBillDailog()"
                 [disabled]="!isCartUnchanged() || cart.length === 0 || !tableId || !tableName" class="mt-1">
           <mat-icon>receipt_long</mat-icon>
-          Get Bill
+          Bill
         </button>
       </div>
     }
@@ -45,14 +45,14 @@
           <small>₹{{item.price}} x {{item.quantity}}</small>
         </div>
         <div class="d-flex align-items-center">
-          <button mat-icon-button (click)="updateQuantity(item.menuItemId, item.quantity - 1)">
+          <button mat-icon-button (click)="updateQuantity(item.menuItemId, item.quantity - 1); $event.stopPropagation()">
             <mat-icon>remove</mat-icon>
           </button>
           <span class="mx-2">{{item.quantity}}</span>
-          <button mat-icon-button (click)="updateQuantity(item.menuItemId, item.quantity + 1)">
+          <button mat-icon-button (click)="updateQuantity(item.menuItemId, item.quantity + 1); $event.stopPropagation()">
             <mat-icon>add</mat-icon>
           </button>
-          <button mat-icon-button color="warn" (click)="removeFromCart(item.menuItemId)" class="ms-2">
+          <button mat-icon-button color="warn" (click)="removeFromCart(item.menuItemId); $event.stopPropagation()" class="ms-2">
             <mat-icon>delete</mat-icon>
           </button>
         </div>
@@ -88,14 +88,16 @@
                   <td class="fw-medium">{{ menuItem.menuName }}</td>
                   <td class="fw-medium">₹{{ menuItem.price | number:'1.0-2' }}</td>
                   <td class="text-center">
-                    @if (tableId) {
-                      <button mat-icon-button color="primary" (click)="addToCart(menuItem)" class="me-2" [matTooltip]="'Click to add to cart'">
-                        <mat-icon>add_shopping_cart</mat-icon>
+                    <div class="d-flex justify-content-center align-items-center">
+                      @if (tableId) {
+                        <button mat-icon-button color="primary" (click)="addToCart(menuItem)" class="me-2" [matTooltip]="'Click to add to cart'">
+                          <mat-icon>add_shopping_cart</mat-icon>
+                        </button>
+                      }
+                      <button mat-icon-button color="primary" (click)="openRatingDailog(menuItem)" class="me-2" [matTooltip]="'Click to view details'">
+                        <mat-icon>info</mat-icon>
                       </button>
-                    }
-                    <button mat-icon-button color="primary" (click)="openRatingDailog(menuItem)" class="me-2" [matTooltip]="'Click to view details'">
-                      <mat-icon>info</mat-icon>
-                    </button>
+                    </div>
                   </td>
                 </tr>
               }

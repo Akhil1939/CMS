@@ -13,7 +13,7 @@ public static class ConvertTo
         if (readField == null || readField.GetType() == typeof(DBNull))
             return string.Empty;
 
-        return Convert.ToString(readField, CultureInfo.InvariantCulture);
+        return Convert.ToString(readField, CultureInfo.InvariantCulture)?? string.Empty;
     }
 
     /// <summary>

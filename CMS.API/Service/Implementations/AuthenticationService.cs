@@ -12,10 +12,10 @@ using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
-public class AuthenticationService(IAuthenticationRepository repository, IJwtService jwtService, IHttpContextAccessor httpaccessor) : GenericService<User, RegistrationDTO>(repository), IAuthenticationService
+public class AuthenticationService(IAuthenticationRepository repository, IJwtService jwtService, IHttpContextAccessor httpaccessor, ICookieService cookieService) : GenericService<User, RegistrationDTO>(repository), IAuthenticationService
 {
     #region RegisterAsync
-    public async Task<ApiResponse> RegisterAsync(RegistrationDTO dto, CancellationToken cancellationToken)
+    public async Task RegisterAsync(RegistrationDTO dto, CancellationToken cancellationToken)
     {
         IEnumerable<User> users = await GetAllAsync(new Filters<User>()
         {
@@ -32,12 +32,11 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
         user.RoleId = 1;
         user.RestaurantId = 1;
         await AddAsync(user, false, cancellationToken);
-        return new ApiResponse { Message = "User registered successfully", Success = true, StatusCode = (int)HttpStatusCode.OK };
     }        
     #endregion
 
     #region LoginAsync
-    public async Task<ApiResponse> LoginAsync(LoginDTO dto, CancellationToken cancellationToken)
+    public async Task<LoginResponseDTO> LoginAsync(LoginDTO dto, CancellationToken cancellationToken)
     {
         User? user = await GetFirstOrDefaultAsync(
             new Filters<User>() { 
@@ -53,24 +52,19 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
         string accessToken = jwtService.GenerateJwtToken(user.Name, user.Id.ToString(), dto.RememberMe);
         string refreshToken = jwtService.GenerateRefreshTokenJwt(user.Name, user.Id.ToString(), dto.RememberMe);
         string logoUrl = $"{httpaccessor.HttpContext?.Request.Scheme}://{httpaccessor.HttpContext?.Request.Host}/CafeImages/{user.Restaurant?.LogoURL}";
-        return new ApiResponse
-        {
-            Message = "Login successfully",
-            Success = true,
-            StatusCode = (int)HttpStatusCode.OK,
-            Data = new LoginResponseDTO { 
-                AccessToken = accessToken, RefreshToken = refreshToken, RememberMe = true, 
-                ResturantId = user.RestaurantId, ResturantName = user.Restaurant!.Name, ResturantLogo = logoUrl  
-            }
+        cookieService.SetAuthCookies(accessToken, refreshToken, dto.RememberMe);
+        return new LoginResponseDTO { 
+            AccessToken = accessToken, RefreshToken = refreshToken, RememberMe = dto.RememberMe, 
+            ResturantId = user.RestaurantId, ResturantName = user.Restaurant!.Name, ResturantLogo = logoUrl  
         };
     }        
     #endregion
 
     #region RefreshTokenAsync
-    public async Task<ApiResponse> RefreshTokenAsync(RefreshTokenDTO dto, CancellationToken cancellationToken)
+    public async Task<LoginResponseDTO> RefreshTokenAsync(RefreshTokenDTO dto, CancellationToken cancellationToken)
     {
         if (String.IsNullOrEmpty(dto.RefreshToken))
-            throw new NullReferenceException(ErrorMessages.RefreshTokenIsEmpty);
+            throw new UnauthorizedAccessException(ErrorMessages.RefreshTokenIsEmpty);
 
         if (jwtService.IsRefreshTokenValid(dto.RefreshToken))
         {
@@ -85,17 +79,13 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
             string accessToken = jwtService.GenerateJwtToken(user.Name, user.Id.ToString(), dto.RememberMe);
             string refreshToken = jwtService.GenerateRefreshTokenJwt(user.Name, user.Id.ToString(), dto.RememberMe);
             string logoUrl = $"{httpaccessor.HttpContext?.Request.Scheme}://{httpaccessor.HttpContext?.Request.Host}/CafeImages/{user.Restaurant?.LogoURL}";
-            return new ApiResponse
-            {
-                Message = "Refresh token successfull",
-                Success = true,
-                StatusCode = (int)HttpStatusCode.OK,
-                Data = new LoginResponseDTO { 
-                    AccessToken = accessToken, RefreshToken = refreshToken, RememberMe = true,
-                    ResturantId = user.RestaurantId, ResturantName = user.Restaurant!.Name, ResturantLogo = logoUrl  
-                }
+            cookieService.SetAuthCookies(accessToken, refreshToken, dto.RememberMe);
+            return new LoginResponseDTO { 
+                AccessToken = accessToken, RefreshToken = refreshToken, RememberMe = true,
+                ResturantId = user.RestaurantId, ResturantName = user.Restaurant!.Name, ResturantLogo = logoUrl  
             };
         }
+        cookieService.ClearAuthCookies();
         throw new UnauthorizedAccessException(ErrorMessages.InValidRefreshToken);
     }        
     #endregion
@@ -108,9 +98,15 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
         (bool? isValid, bool? isExpired, _) = jwtService.ValidateToken(dto.AccessToken!);
         if ((bool)!isValid! && isExpired == null)
         {
+            cookieService.ClearAuthCookies();
             throw new UnauthorizedAccessException(ErrorMessages.InValidAccessToken);
         }
-        int userId = Int32.Parse(jwtService.GetClaimValue(dto.RefreshToken!, "UserID"));
+        string userIdString = jwtService.GetClaimValue(dto.RefreshToken!, "UserID");
+        if(string.IsNullOrEmpty(userIdString)){
+            cookieService.ClearAuthCookies();
+            throw new UnauthorizedAccessException("Invalid refresh token");
+        }
+        int userId = Int32.Parse(userIdString);
         User? user = await GetFirstOrDefaultAsync(
             new Filters<User>() { 
                 Filter = x => x.Id == userId,
@@ -125,6 +121,6 @@ public class AuthenticationService(IAuthenticationRepository repository, IJwtSer
                 IsValid = isValid, IsExpired = isExpired, IsRememberMe = isRememberMe,
                 ResturantId = user?.RestaurantId, ResturantName = user?.Restaurant!.Name, ResturantLogo = logoUrl  
             }};
-    }        
+    }           
     #endregion
 }
