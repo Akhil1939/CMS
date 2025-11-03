@@ -1,0 +1,101 @@
+<div mat-dialog-title class="ms-3">
+  {{data?.menuItemId ? 'Edit Menu Item' : 'Add Menu Item'}}
+  @if (loading) {
+    <mat-progress-bar mode="indeterminate" class="progress-under-navbar"></mat-progress-bar>
+  }
+</div>
+<form [formGroup]="menuItemForm" (ngSubmit)="submit()">
+  <mat-dialog-content>
+
+    <mat-form-field appearance="outline" class="full-width w-100">
+      <mat-label>{{menuItemFormLabel.MENU_NAME}}</mat-label>
+      <input matInput formControlName="{{menuItemFormControl.MENU_NAME}}" placeholder="Enter title" type="text">
+      @if (menuItemForm.get(menuItemFormControl.MENU_NAME)?.hasError('required')) {
+        <mat-error>Title is required</mat-error>
+      }
+      @if (menuItemForm.get(menuItemFormControl.MENU_NAME)?.errors?.['maxlength']) {
+        <mat-error>Menu Item name cannot be more then 100 character</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="row">
+      <div class="col-6">
+        <mat-form-field appearance="outline" class="full-width w-100">
+          <mat-label>{{menuItemFormLabel.PRICE}}</mat-label>
+          <input matInput formControlName="{{menuItemFormControl.PRICE}}" placeholder="Enter price" type="number">
+          @if (menuItemForm.get(menuItemFormControl.PRICE)?.hasError('required')) {
+            <mat-error>Price is required</mat-error>
+          }
+          @if (menuItemForm.get(menuItemFormControl.PRICE)?.hasError('min')) {
+            <mat-error>Price should be greater then 0</mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-6">
+        <mat-form-field appearance="outline" class="full-width w-100">
+          <mat-label>{{ menuItemFormLabel.MENU_ID || 'Select Menu' }}</mat-label>
+          <mat-select formControlName="{{menuItemFormControl.MENU_ID}}">
+            <mat-option *ngFor="let menu of menuList" [value]="menu.menuId">
+              {{ menu.menuName }}
+            </mat-option>
+          </mat-select>
+          @if (menuItemForm.get(menuItemFormControl.MENU_ID)?.hasError('required')) {
+            <mat-error>Please select a menu</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width w-100">
+      <mat-label>{{menuItemFormLabel.MENU_DESC}}</mat-label>
+      <textarea matInput formControlName="{{menuItemFormControl.MENU_DESC}}" placeholder="Enter menu item description" rows="3"
+        cdkTextareaAutosize cdkAutosizeMinRows="3" cdkAutosizeMaxRows="4">
+      </textarea>
+      @if (menuItemForm.get(menuItemFormControl.MENU_DESC)?.errors?.['maxlength']) {
+        <mat-error>Menu item descrption cannot be more then 200 character</mat-error>
+      }
+      <mat-hint>Describe your menu item in detail</mat-hint>
+    </mat-form-field>
+
+    <mat-slide-toggle labelPosition="before" formControlName ="{{menuItemFormControl.IS_ACTIVE}}" >{{ menuItemFormLabel.IS_ACTIVE }}</mat-slide-toggle>
+
+    <div class="mt-3">
+      <label class="fw-bold">{{ menuItemFormLabel.IMG_URL }}</label>
+      @if (menuItemForm.get(menuItemFormControl.MENU_IMG_LINK)?.value && !previewUrl) {
+        <div class="mb-2">
+          <img
+            [src]="menuItemForm.get(menuItemFormControl.MENU_IMG_LINK)?.value"
+            alt="Menu Item Image"
+            width="120"
+            height="120"
+            style="border-radius: 50%; object-fit: cover;"
+          />
+        </div>
+      }
+      @if (previewUrl) {
+        <div class="mb-2">
+          <img
+            [src]="previewUrl"
+            alt="New Menu Item Preview"
+            width="120"
+            height="120"
+            style="border-radius: 50%; object-fit: cover;"
+          />
+        </div>
+      }
+      <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+    </div>
+    <small class="text-muted">Allowed formats: JPG, PNG, GIF, WEBP.</small>
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="menuItemForm.invalid || isSubmitting">
+      @if (!isSubmitting) {<span>{{ data?.menuId ? 'Save' : 'Add' }}</span>}
+      @if (isSubmitting) {
+        <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
+      }
+    </button>
+  </mat-dialog-actions>
+</form>

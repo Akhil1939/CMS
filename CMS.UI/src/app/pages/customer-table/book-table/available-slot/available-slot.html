@@ -1,0 +1,100 @@
+<h2 mat-dialog-title class="ms-3">
+  Select Time Slot
+</h2>
+<mat-dialog-content>
+  <div class="dialog-content">
+
+    <!-- Booked Slots Section -->
+    <div class="booked-slots-section">
+      <p class="mb-2"><strong>Already Booked Slots:</strong></p>
+      <div class="booked-slots-list">
+        @if (bookedSlots.length === 0) {
+          <p class="no-bookings"><small>No bookings for this date</small></p>
+        } @else {
+          @for (slot of bookedSlots; track $index) {
+            <div class="booked-slot-item">
+              <small>{{slot.startTime | timeFormatPipe:'12hr'}} - {{slot.endTime | timeFormatPipe:'12hr'}}</small>
+            </div>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- Time Input Section -->
+    <div class="time-input-section">
+      <h4>Select Your Time Slot</h4>
+
+      <form [formGroup]="timeForm" class="time-form">
+        <div class="time-inputs">
+          <mat-form-field appearance="outline" class="time-field">
+            <mat-label>Start Time</mat-label>
+            <input matInput type="time" formControlName="startTime" min="10:00" max="21:00" step="900">
+            @if (timeForm.get('startTime')?.hasError('required')) {
+              <mat-error>Start time is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="time-field">
+            <mat-label>End Time</mat-label>
+            <input matInput type="time" formControlName="endTime" min="10:30" max="22:00" step="900">
+            @if (timeForm.get('endTime')?.hasError('required')) {
+              <mat-error>End time is required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- Validation Message -->
+        @if (validationError) {
+          <div class="validation-error">
+            <mat-error>{{ validationError }}</mat-error>
+          </div>
+        }
+
+        <!-- Success Message -->
+        @if (isTimeValid && !validationError) {
+          <div class="validation-success">
+            <mat-icon>check_circle</mat-icon>
+            <span>Time slot is available!</span>
+          </div>
+        }
+
+        <!-- Buffer Note -->
+        <div class="buffer-note">
+          <small><strong>Note:</strong> 15-minute buffer is required before and after existing bookings</small>
+        </div>
+
+        <!-- Buffer Note -->
+        <div class="timming-note">
+          <small><strong>Restaurant Timing:</strong> {{resturantInfo.RESTAURANT_START_TIME | timeFormatPipe:'12hr'}} - {{resturantInfo.RESTAURANT_END_TIME | timeFormatPipe:'12hr'}} </small>
+        </div>
+      </form>
+    </div>
+
+    <!-- Suggested Times -->
+     @if (bookedSlots.length > 0) {
+       <div class="suggested-times">
+         <h5>Suggested Available Times:</h5>
+         <div class="suggestions">
+           @for (suggestion of getSuggestedTimes(); track $index) {
+             <button
+               mat-stroked-button
+               (click)="useSuggestion(suggestion)"
+               class="suggestion-btn"
+               [class.selected]="timeForm.value.startTime === suggestion.startTime && timeForm.value.endTime === suggestion.endTime">
+               {{suggestion.startTime | timeFormatPipe:'12hr'}} - {{suggestion.endTime | timeFormatPipe:'12hr'}}
+             </button>
+           }
+         </div>
+       </div>
+     }
+
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" type="button"
+          (click)="confirmSelection()"
+          [disabled]="timeForm.invalid || !isTimeValid">
+    Confirm
+  </button>
+</mat-dialog-actions>

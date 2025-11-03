@@ -1,0 +1,89 @@
+<h2 mat-dialog-title class="ms-3">
+  Customer Register
+</h2>
+@if (customerOrderId == 0) {
+  <form [formGroup]="customerLoginForm" (ngSubmit)="submit()">
+    <mat-dialog-content>
+      <div>
+        <mat-form-field appearance="outline" class="full-width w-100">
+          <mat-label>{{customerFormLabel.CUSTOMER_EMAIL}}</mat-label>
+          <input matInput formControlName="{{customerFormControl.CUSTOMER_EMAIL}}" placeholder="Enter your email" type="email" >
+          <mat-icon matSuffix>email</mat-icon>
+          <!-- Validation Messages -->
+           @if (customerLoginForm.get(customerFormControl.CUSTOMER_EMAIL)?.hasError('required')) {
+            <mat-error>Email is required</mat-error>
+           }
+           @else if (customerLoginForm.get(customerFormControl.CUSTOMER_EMAIL)?.hasError('email')) {
+            <mat-error>Please enter a valid email address</mat-error>
+           }
+           @else if (customerLoginForm.get(customerFormControl.CUSTOMER_EMAIL)?.errors?.['maxlength']) {
+            <mat-error>Customer email cannot be more then 100 characters</mat-error>
+           }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width w-100">
+          <mat-label>{{customerFormLabel.CUSTOMER_NAME}}</mat-label>
+          <input matInput formControlName="{{customerFormControl.CUSTOMER_NAME}}" placeholder="Enter your name" type="text">
+          <mat-icon matSuffix>person</mat-icon>
+          <!-- Validation Messages -->
+          @if (customerLoginForm.get(customerFormControl.CUSTOMER_NAME)?.hasError('required')) {
+             <mat-error>Name is required</mat-error>
+          }
+          @else if (customerLoginForm.get(customerFormControl.CUSTOMER_NAME)?.errors?.['maxlength']) {
+           <mat-error>Name cannot be more then 70 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width w-100">
+          <mat-label>{{customerFormLabel.CUSTOMER_PHONE_NO}}</mat-label>
+          <input matInput formControlName="{{customerFormControl.CUSTOMER_PHONE_NO}}" placeholder="Enter your phone no." type="text">
+          <mat-icon matSuffix>call</mat-icon>
+          <!-- Validation Messages -->
+          @if (customerLoginForm.get(customerFormControl.CUSTOMER_PHONE_NO)?.hasError('invalidLength')) {
+            <mat-error>Phone number should be of 10 digits</mat-error>
+          }
+          @if (customerLoginForm.get(customerFormControl.CUSTOMER_PHONE_NO)?.hasError('invalidPhone')) {
+            <mat-error>Phone number is invalid</mat-error>
+          }
+          @if (customerLoginForm.get(customerFormControl.CUSTOMER_PHONE_NO)?.hasError('required')) {
+            <mat-error>Phone number is required</mat-error>
+          }
+        </mat-form-field>
+
+      </div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-button type="button" (click)="cancel()">Cancel</button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="customerLoginForm.invalid || isSubmitting">
+        @if (!isSubmitting) {<span>Submit</span>}
+        @else if (isSubmitting) {
+          <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
+        }
+      </button>
+    </mat-dialog-actions>
+  </form>
+}
+
+@else if (customerOrderId != 0) {
+  <form [formGroup]="customerOTPForm" (ngSubmit)="verifyOTP()">
+    <mat-dialog-content>
+      <div>Enter the OTP to verify</div>
+      <div>
+        <mat-form-field appearance="outline" class="full-width w-100">
+          <mat-label>{{customerOtpFormLabel.OTP}}</mat-label>
+          <input matInput formControlName="{{customerOtpFormControl.OTP}}" placeholder="Enter otp here" type="text">
+          <!-- Validation Messages -->
+          @if (customerOTPForm.get(customerOtpFormControl.OTP)?.hasError('required')) {
+            <mat-error>OTP is required</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-button type="button" (click)="cancel()">Cancel</button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="customerOTPForm.invalid">
+        Verify
+      </button>
+    </mat-dialog-actions>
+  </form>
+}

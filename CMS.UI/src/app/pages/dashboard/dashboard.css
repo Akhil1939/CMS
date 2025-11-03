@@ -1,0 +1,29 @@
+.dashboard-card {
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.icon-wrapper {
+  width: 60px;
+  height: 60px;
+}
+
+.text-secondary {
+  letter-spacing: 0.3px;
+}
+
+.total-menu-items-bg {
+  background-color: rgba(255, 151, 151, 0.705);
+}
+
+.available-menu-items-bg {
+  background-color: rgba(122, 196, 122, 0.63);
+}
+
+.table-card-bg {
+  background-color: rgba(233, 233, 139, 0.863);
+}
