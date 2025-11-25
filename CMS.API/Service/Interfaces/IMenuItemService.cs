@@ -13,4 +13,7 @@ public interface IMenuItemService: IGenericService<MenuItem, MenuItemDTO>
     Task<long> GetTotalMenuItem(int restaurantId, CancellationToken cancellationToken);
     Task<long> GetAvailableMenuItem(int restaurantId, CancellationToken cancellationToken);
     Task<List<TopRatedMenuItemDTO>> GetTopRatedMenuItems(int restaurantId, int count, CancellationToken cancellationToken);
+    Task<IEnumerable<MenuItemExcelDTO>> GetAllMenuItems(CancellationToken cancellationToken);
+    Task<byte[]> ExportMenuItemToExcel(CancellationToken cancellationToken);
+    Task<byte[]> ExportMenuItemToPDF(CancellationToken cancellationToken);
 }

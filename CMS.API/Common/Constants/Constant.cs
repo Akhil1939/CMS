@@ -47,6 +47,7 @@ public static class Constant
         public const string MenuIsInActive = "Menu is inactive.";
         public const string MenuDeletedSuccessfully = "Menu deleted successfully.";
         public const string MenuFetchedSuccessfully = "Menu fetched successfully.";
+        public const string MenuItemsFetchedSuccessfully = "Menu item fetched successfully.";
         public const string MenuItemAddedSuccessfully = "Menu item added succesfully.";
         public const string MenuItemEditedSuccessfully = "Menu item edited succesfully.";
         public const string MenuItemDeletedSuccessfully = "Menu item deleted succesfully.";

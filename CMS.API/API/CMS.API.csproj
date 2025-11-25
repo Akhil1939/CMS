@@ -30,4 +30,9 @@
     <ProjectReference Include="..\Common\CMS.Common.csproj" />
     <ProjectReference Include="..\Service\CMS.Service.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Update="libwkhtmltox.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>

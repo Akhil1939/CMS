@@ -62,6 +62,7 @@ export class Dashboard implements OnInit {
     this.http.get<ApiResponse<DashboardResponseInterface>>(`${API_ENDPOINT_CONSTANTS.DASHBOARD.GET}?restaurantId=${this.resturantInfo.RESTAURANT_ID}`).subscribe({
       next: (res) => {
         this.dashboardData = res.data
+        console.log("Dashboard Data - ",this.dashboardData);
         if (this.dashboardData.bookedTableDatas) {
           this.formatBookingTime();
         }

@@ -55,13 +55,4 @@ public class OrderItemService(IOrderItemRepository repository):GenericService<Or
         await RemoveRangeAsync(orderItems, false, cancellationToken);
     }
     #endregion
-
-    #region DeleteOrderItemByTableId
-    public async Task DeleteOrderItemByTableId(int tableId, CancellationToken cancellationToken)
-    {
-        await RemoveRangeAsync(new Filters<OrderItem>() {
-            Filter = x => x.Order.TableId == tableId
-        }, cancellationToken);
-    }
-    #endregion
 }

@@ -2,6 +2,8 @@
 using CMS.Service.DTOs.Dashboard;
 using CMS.Service.Implementations;
 using CMS.Service.Interfaces;
+using DinkToPdf;
+using DinkToPdf.Contracts;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CMS.Service.Extensions;
@@ -27,6 +29,8 @@ public static class DependencyInjection
         services.AddScoped<ICustomerOrderService, CustomerOrderService>();
         services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<ICookieService, CookieService>();
+        services.AddSingleton(typeof(IConverter), new SynchronizedConverter(new PdfTools()));
+        services.AddScoped<IPdfService, PdfService>();
         services.AddTransient(typeof(Lazy<>), typeof(LazyService<>));
     }
 }

@@ -88,4 +88,26 @@ export class Menu implements OnInit {
       error: (err) =>  this.toastrService.error(err.error.error || 'Something went wrong')
     });
   }
+
+  exportMenuItemsToExcel() {
+    this.http.get(`${API_ENDPOINT_CONSTANTS.MENU.EXPORT_MENU_ITEMS}`, { responseType: 'blob' }).subscribe(blob => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'MenuItems.xlsx';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  exportMenuItemsToPDF() {
+    this.http.get(`${API_ENDPOINT_CONSTANTS.MENU.EXPORT_MENU_ITEMS_PDF}`, { responseType: 'blob' }).subscribe(blob => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'MenuItems.pdf';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
 }

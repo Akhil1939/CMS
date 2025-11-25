@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using CMS.API.Extentions;
 using CMS.API.Middlewares;
 using CMS.Repository.Extensions;
@@ -6,6 +7,9 @@ using Microsoft.AspNetCore.Mvc;
 using Serilog;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+
+var wkhtmlPath = Path.Combine(Directory.GetCurrentDirectory(), "libwkhtmltox.dll");
+NativeLibrary.Load(wkhtmlPath);
 
 builder.Services.AddControllers();
 

@@ -12,7 +12,6 @@ export const entryGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   const tokenService = inject(TokenService);
   const { accessToken, refreshToken } = tokenService.getTokens();
-  debugger
   if(!accessToken || !refreshToken) {
     return of(true)
   }

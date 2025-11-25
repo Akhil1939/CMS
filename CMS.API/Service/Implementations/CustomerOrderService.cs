@@ -108,17 +108,4 @@ public class CustomerOrderService(ICustomerOrderRepository repository, IWebHostE
         return;
     }
     #endregion
-
-    #region DeleteCustomerOrderByTableId
-    public async Task DeleteCustomerOrderByTableId(int tableId, CancellationToken cancellationToken)
-    {
-        if(await AnyAsync(x => x.Order != null && x.Order.TableId == tableId && !x.Order.IsComplete, cancellationToken))
-        {
-            throw new NullReferenceException("Order on this table is not completed yet.");
-        }
-        await RemoveRangeAsync(new Filters<CustomerOrder>{
-            Filter = x => x.Order != null && x.Order.TableId == tableId
-        }, cancellationToken);
-    }
-    #endregion
 }

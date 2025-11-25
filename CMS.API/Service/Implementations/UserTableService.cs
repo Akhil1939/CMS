@@ -12,6 +12,7 @@ namespace CMS.Service.Implementations;
 
 public class UserTableService(IBookedTableRepository repository, ITableService tableService): GenericService<BookedTable, BookTableDTO>(repository), IUserTableService
 {
+    #region BookTableAsync
     public async Task BookTableAsync(BookTableDTO dto, CancellationToken cancellationToken)
     {
         bool check = await tableService.CheckTableIsAvailable(dto.RestaurantId, dto.TableId, cancellationToken);
@@ -23,19 +24,21 @@ public class UserTableService(IBookedTableRepository repository, ITableService t
         bookedTable.BookingDate = dto.Bookingdate;
         await AddAsync(bookedTable, false, cancellationToken);
         // await tableService.UpdateTableAvailability(dto.TableId, cancellationToken);
-    }
+    }   
+    #endregion
 
+    #region GetAvailableSlotsAsync
     public async Task<IEnumerable<TimeSlot>> GetAvailableSlotsAsync(int restaurantId, int tableId, DateOnly bookingDate, CancellationToken cancellationToken)
     {
         DateOnly currentDate = DateOnly.FromDateTime(DateTime.Now);
         var currentTime = TimeOnly.FromDateTime(DateTime.Now);
-        Expression<Func<BookedTable, bool>> filter = x => x.Table.RestaurantId == restaurantId && 
+        Expression<Func<BookedTable, bool>> filter = x => x.Table != null && x.Table.RestaurantId == restaurantId && 
                                         x.TableId == tableId && 
                                         x.BookingDate == bookingDate;
 
         if (bookingDate == currentDate)
         {
-            filter = x => x.Table.RestaurantId == restaurantId && 
+            filter = x => x.Table != null && x.Table.RestaurantId == restaurantId && 
                         x.TableId == tableId && 
                         x.BookingDate == bookingDate &&
                         x.EndTime > currentTime;
@@ -57,19 +60,21 @@ public class UserTableService(IBookedTableRepository repository, ITableService t
             EndTime = bt.EndTime
         });
     }
+    #endregion
 
+    #region GetTodaysBooking
     public async Task<List<BookedTableData>> GetTodaysBooking(int restaurantId, CancellationToken cancellationToken)
     {
         DateOnly currentDate = DateOnly.FromDateTime(DateTime.Now);
         IEnumerable<BookedTable> bookedTables = await GetAllAsync(new Filters<BookedTable>{
-            Filter = x => x.Table.RestaurantId == restaurantId && x.BookingDate == currentDate,
+            Filter = x => x.Table != null && x.Table.RestaurantId == restaurantId && x.BookingDate == currentDate,
             Select = x => new BookedTable
             {
                 CustomerPhoneNo = x.CustomerPhoneNo,
                 CustomerName = x.CustomerName,
                 StartTime = x.StartTime,
                 EndTime = x.EndTime,
-                Table = new Table() {
+                Table = x.Table == null ? null : new Table() {
                     TableName = x.Table.TableName
                 }
             },
@@ -77,13 +82,6 @@ public class UserTableService(IBookedTableRepository repository, ITableService t
         }, cancellationToken);
         IEnumerable<BookedTableData> bookedTableList = MapperlyMapper.Map<BookedTable, BookedTableData>(bookedTables);
         return bookedTableList.ToList();
-    }
-
-    public async Task DeleteBookedTableByTableId(int tableId, CancellationToken cancellationToken)
-    {
-        await RemoveRangeAsync(new Filters<BookedTable>() {
-            Filter = x => x.TableId == tableId
-        }, cancellationToken);
-    }
-    
+    }    
+    #endregion
 }

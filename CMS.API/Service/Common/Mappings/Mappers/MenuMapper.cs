@@ -23,7 +23,7 @@ public partial class MapperlyMapper
 
     public static partial IEnumerable<MenuItemListDTO> MapMenuToMenuItemListDTO(IEnumerable<Menu> menus);
 
-
+    public static partial IEnumerable<MenuItemDTO> MapMenuItemToMenuItemDTO(IEnumerable<MenuItem> menuItem);
 
     [MapProperty(nameof(MenuItemListDTO.MenuId), nameof(Menu.Id))]
     [MapProperty(nameof(MenuItemListDTO.MenuName), nameof(Menu.Title))]

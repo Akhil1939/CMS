@@ -59,12 +59,20 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<BookedTable>(entity => {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.CreatedDate).HasDefaultValueSql("now()");
+            entity.HasOne(e => e.Table)
+                .WithMany(t => t.BookedTables)
+                .HasForeignKey(e => e.TableId)
+                .OnDelete(DeleteBehavior.SetNull);
         });
 
         modelBuilder.Entity<Order>(entity => {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.CreatedDate).HasDefaultValueSql("now()");
             entity.Property(e => e.IsComplete).HasDefaultValue(false);
+            entity.HasOne(e => e.Table)
+                .WithMany(t => t.Orders)
+                .HasForeignKey(e => e.TableId)
+                .OnDelete(DeleteBehavior.SetNull);
         });
 
         modelBuilder.Entity<OrderItem>(entity => {

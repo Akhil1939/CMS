@@ -69,7 +69,8 @@ namespace CMS.Repository.Migrations
                     b.Property<TimeOnly>("StartTime")
                         .HasColumnType("time without time zone");
 
-                    b.Property<int>("TableId")
+                    b.Property<int?>("TableId")
+                        .IsRequired()
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -271,7 +272,7 @@ namespace CMS.Repository.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("TableId")
+                    b.Property<int?>("TableId")
                         .HasColumnType("integer");
 
                     b.Property<decimal>("TotalAmount")
@@ -560,7 +561,7 @@ namespace CMS.Repository.Migrations
                     b.HasOne("CMS.Repository.Entities.Table", "Table")
                         .WithMany("BookedTables")
                         .HasForeignKey("TableId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.SetNull)
                         .IsRequired();
 
                     b.Navigation("Table");
@@ -602,8 +603,7 @@ namespace CMS.Repository.Migrations
                     b.HasOne("CMS.Repository.Entities.Table", "Table")
                         .WithMany("Orders")
                         .HasForeignKey("TableId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Table");
                 });

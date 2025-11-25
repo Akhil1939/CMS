@@ -11,5 +11,4 @@ public interface ICustomerOrderService: IGenericService<CustomerOrder, CustomerO
     Task GenerateOTPById(int customerOrderId, CancellationToken cancellationToken);
     Task<bool> CheckIsDiscountApplicable(string customerEmail, CancellationToken cancellationToken);
     Task MarkCustomerOrderIsApplied(string customerEmail, CancellationToken cancellationToken);
-    Task DeleteCustomerOrderByTableId(int tableId, CancellationToken cancellationToken);
 }

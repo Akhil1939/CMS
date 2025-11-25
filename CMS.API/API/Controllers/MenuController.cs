@@ -18,7 +18,7 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
         IEnumerable<MenuItemListDTO> menuItemLists = await menuService.GetMenuAsync(Request.Headers["RefreshToken"].FirstOrDefault()!, cancellationToken);
         return ResponseHandler(new ApiResponse()
         { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = "Menu fetched successfully", Data = menuItemLists });
-    }        
+    }
     #endregion
 
     #region GetMenuList
@@ -28,8 +28,8 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     {
         IEnumerable<MenuDTO> menuList = await menuService.GetAllMenuAsync(Request.Headers["RefreshToken"].FirstOrDefault()!, cancellationToken);
         return ResponseHandler(new ApiResponse()
-            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuFetchedSuccessfully, Data = menuList });
-    }   
+        { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuFetchedSuccessfully, Data = menuList });
+    }
     #endregion
 
     #region AddMenuItem
@@ -39,8 +39,8 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     {
         await menuItemService.AddMenuItemAsync(dto, cancellationToken);
         return ResponseHandler(new ApiResponse()
-            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuItemAddedSuccessfully });
-    }   
+        { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuItemAddedSuccessfully });
+    }
     #endregion
 
     #region EditMenuItem
@@ -50,8 +50,8 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     {
         await menuItemService.EditMenuItemAsync(dto, cancellationToken);
         return ResponseHandler(new ApiResponse()
-            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuItemEditedSuccessfully });
-    }   
+        { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuItemEditedSuccessfully });
+    }
     #endregion
 
     #region DeleteMenuItem
@@ -61,8 +61,8 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     {
         await menuItemService.DeleteMenuItemAsync(menuItemId, cancellationToken);
         return ResponseHandler(new ApiResponse()
-            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuItemDeletedSuccessfully });
-    }   
+        { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuItemDeletedSuccessfully });
+    }
     #endregion
 
     #region AddMenu
@@ -72,7 +72,7 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     {
         await menuService.AddMenuAsync(dto, cancellationToken);
         return ResponseHandler(new ApiResponse() { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuAddedSuccessfully });
-    }   
+    }
     #endregion
 
     #region EditMenu
@@ -82,7 +82,7 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     {
         await menuService.EditMenuAsync(dto, cancellationToken);
         return ResponseHandler(new ApiResponse() { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuEditdSuccessfully });
-    }   
+    }
     #endregion
 
     #region DeleteMenu
@@ -92,7 +92,7 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     {
         await menuService.DeleteMenuAsync(menuId, cancellationToken);
         return ResponseHandler(new ApiResponse() { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = SuccessMessages.MenuDeletedSuccessfully });
-    }    
+    }
     #endregion
 
     #region EditIsActive
@@ -102,7 +102,52 @@ public class MenuController(IMenuService menuService, IMenuItemService menuItemS
     {
         bool activity = await menuService.ChangeMenuActive(menuId, cancellationToken);
         return ResponseHandler(new ApiResponse()
-            { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = activity ? SuccessMessages.MenuIsInActive : SuccessMessages.MenuIsActive });
-    }   
+        { Success = true, StatusCode = (int)HttpStatusCode.OK, Message = activity ? SuccessMessages.MenuIsInActive : SuccessMessages.MenuIsActive });
+    }
     #endregion
+
+    #region GetAllMenuItems
+    [HttpGet("menuItems")]
+    public async Task<IActionResult> GetAllMenuItems(CancellationToken cancellationToken)
+    {
+        IEnumerable<MenuItemExcelDTO> menuItemDTOs = await menuItemService.GetAllMenuItems(cancellationToken);
+        return ResponseHandler(new ApiResponse()
+        {
+            Success = true,
+            StatusCode = (int)HttpStatusCode.OK,
+            Data = menuItemDTOs,
+            Message = SuccessMessages.MenuItemsFetchedSuccessfully
+        });
+    }
+    #endregion
+
+    #region ExportMenuItemsToExcel
+    [HttpGet("exportMenuItems")]
+    public async Task<IActionResult> ExportMenuItems(CancellationToken cancellationToken)
+    {
+        byte[] fileBytes = await menuItemService.ExportMenuItemToExcel(cancellationToken);
+
+        return File(
+            fileBytes,
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "MenuItems.xlsx"
+        );
+    }
+    #endregion
+
+    #region exportMenuItemsPdf
+    [HttpGet("exportMenuItemsPdf")]
+    public async Task<IActionResult> ExportMenuItemsPdf(CancellationToken cancellationToken)
+    {
+        byte[] pdf = await menuItemService.ExportMenuItemToPDF(cancellationToken);
+
+        return File(
+            pdf,
+            "application/pdf",
+            "MenuItems.pdf"
+        );
+    }
+    #endregion
+
 }
+

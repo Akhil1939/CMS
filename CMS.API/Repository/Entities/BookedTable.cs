@@ -14,7 +14,7 @@ public class BookedTable: AuditableEntity<int>
     [Required]
     public string CustomerEmail { get; set; } = string.Empty;
     [Required]
-    public int TableId { get; set; }
+    public int? TableId { get; set; }
     [Required]
     public TimeOnly StartTime { get; set; }
     [Required]
@@ -22,5 +22,5 @@ public class BookedTable: AuditableEntity<int>
     [Required]
     public DateOnly BookingDate { get; set; }
     [ForeignKey("TableId")]
-    public Table Table { get; set; } = null!;
+    public Table? Table { get; set; } = null!;
 }

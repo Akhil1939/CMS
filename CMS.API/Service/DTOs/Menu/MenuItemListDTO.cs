@@ -33,3 +33,12 @@ public sealed record MenuItemDTO
     public bool IsActive { get; set; }
     public decimal AvgRating { get; set; }
 }   
+
+public sealed record MenuItemExcelDTO
+{
+    public int MenuItemId { get; set; }
+    public string MenuName { get; set; } = string.Empty;
+    public string MenuItemName { get; set; } = string.Empty;
+    public string? MenuItemDesc { get; set; }
+    public decimal Price { get; set; }
+}

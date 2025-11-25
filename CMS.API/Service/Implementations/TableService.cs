@@ -10,7 +10,7 @@ using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
-public class TableService(ITableRepository tableRepository, IOrderService orderService): GenericService<Table, TableDTO>(tableRepository), ITableService 
+public class TableService(ITableRepository tableRepository): GenericService<Table, TableDTO>(tableRepository), ITableService 
 {
     #region GetTableAsync
     public async Task<(IEnumerable<TableDTO> tableList, long count)> GetTableAsync(int restaurantId, TableSearchDTO dto, CancellationToken cancellationToken)
@@ -141,13 +141,16 @@ public class TableService(ITableRepository tableRepository, IOrderService orderS
     #region DeleteTableAsync
     public async Task DeleteTableAsync(int tableId, CancellationToken cancellationToken)
     {
-        bool check = await AnyAsync(x => x.Id == tableId && !x.IsDeleted && x.IsAvailable, cancellationToken);
+        bool check = await AnyAsync(x => x.Id == tableId && !x.IsDeleted, cancellationToken);
         if(!check)
         {
             throw new NullReferenceException(ErrorMessages.TableIdNotExists);
         }
-        // await userTableService.DeleteBookedTableByTableId(tableId, cancellationToken);
-        await orderService.DeleteOrderByTableId(tableId, cancellationToken);
+        check = await AnyAsync(x => x.Id == tableId && x.Orders.Any(o => o.TableId == tableId && !o.IsComplete), cancellationToken);
+        if(check)
+        {
+            throw new NullReferenceException("Order on this table is not completed yet.");
+        }
         await RemoveAsync(tableId, cancellationToken);
     }        
     #endregion

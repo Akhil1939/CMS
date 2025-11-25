@@ -40,6 +40,8 @@ export const API_ENDPOINT_CONSTANTS = {
     MENU_LIST: '/api/menu/menuList',
     PATCH_MENU_ITEM: '/api/menu/menuItem',
     POST_MENU_ITEM: '/api/menu/menuItem',
+    EXPORT_MENU_ITEMS: '/api/menu/exportMenuItems',
+    EXPORT_MENU_ITEMS_PDF: '/api/menu/exportMenuItemsPdf'
   },
   TABLE: {
     GET: '/api/table',

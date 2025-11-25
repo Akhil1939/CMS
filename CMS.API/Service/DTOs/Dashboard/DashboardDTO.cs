@@ -6,6 +6,8 @@ public sealed record DashboardDTO
     public long AvailableMenuItems { get; set; }
     public List<TopRatedMenuItemDTO> TopRatedMenuItems { get; set; } = null!;
     public List<BookedTableData> BookedTableDatas { get; set; } = null!;
+    public long TotalOrder { get; set; }
+    public decimal TotalRevenue { get; set; }
 }
 
 public sealed record TopRatedMenuItemDTO

@@ -14,7 +14,7 @@ using static CMS.Common.Constants.Constant;
 
 namespace CMS.Service.Implementations;
 
-public class OrderService(IOrderRepository repository, IOrderItemService orderItemService, ICustomerOrderService customerOrderService, IWebHostEnvironment env, IEmailService emailService, Lazy<IUserTableService> userTableService) : GenericService<Order, AddOrderDTO>(repository), IOrderService
+public class OrderService(IOrderRepository repository, IOrderItemService orderItemService, ICustomerOrderService customerOrderService, IWebHostEnvironment env, IEmailService emailService) : GenericService<Order, AddOrderDTO>(repository), IOrderService
 {
     #region AddOrder
     public async Task<ApiResponse> AddOrderAsync([FromBody] AddOrderDTO dto, int customerOrderId, CancellationToken cancellationToken)
@@ -69,6 +69,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
             };
         }
     }
+
     #endregion
 
     #region GetOrderByTableId
@@ -105,6 +106,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
         }
         return null;
     }
+
     #endregion
 
     #region GetOrderByOrderId
@@ -116,7 +118,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
             Select = x => new()
             {
                 Id = x.Id,
-                Table = new Table()
+                Table = x.Table == null ? null : new Table()
                 {
                     TableName = x.Table.TableName
                 },
@@ -152,6 +154,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
         }
         return billDTO;
     }
+
     #endregion
 
     #region SendBillEmailAsync
@@ -207,6 +210,7 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
 
         return sb.ToString();
     }
+    
     #endregion
 
     #region MarkAsPaidAsync
@@ -228,20 +232,28 @@ public class OrderService(IOrderRepository repository, IOrderItemService orderIt
                 .SetProperty(o => o.TotalAmount, isDiscount ? totalAmount : order.TotalAmount)
         }, cancellationToken);
     }
+
     #endregion
 
-    #region DeleteOrderByTableId
-    public async Task DeleteOrderByTableId(int tableId, CancellationToken cancellationToken)
+    #region GetTotalOrder
+    public async Task<long> GetTotalOrder(CancellationToken cancellationToken)
     {
-        if(await AnyAsync( x => x.TableId == tableId && !x.IsComplete, cancellationToken))
-        {
-            throw new NullReferenceException("Order on this table is not completed yet.");
-        }
-        await customerOrderService.DeleteCustomerOrderByTableId(tableId, cancellationToken);
-        await orderItemService.DeleteOrderItemByTableId(tableId, cancellationToken);
-        await userTableService.Value.DeleteBookedTableByTableId(tableId, cancellationToken);
-        await RemoveAsync(new Filters<Order>(){ Filter = x => x.TableId == tableId }, cancellationToken);
+        return await GetCountAsync(new Filters<Order>() {
+            Filter = x => !x.IsDeleted && x.IsComplete
+        }, cancellationToken);
     }
+
     #endregion
 
+    #region GetTotalRevenue
+    public async Task<decimal> GetTotalRevenue(CancellationToken cancellationToken)
+    {
+        IEnumerable<Order> orders = await GetAllAsync(new Filters<Order>() {
+            Filter = x => !x.IsDeleted && x.IsComplete
+        }, cancellationToken);
+
+        return orders?.Sum(x => x.TotalAmount) ?? 0;
+    }
+    
+    #endregion
 }
